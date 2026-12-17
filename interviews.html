@@ -1,0 +1,2320 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iHRONE HRMS | Quản Lý Lịch Phỏng Vấn & Đánh Giá Ứng Viên</title>
+
+    <!-- Google Fonts: Roboto (iHRONE ERP Standard) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/ihrone-theme.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Roboto', 'Segoe UI', 'Arial', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef6fa',
+                            100: '#d5e9f3',
+                            200: '#add3e7',
+                            300: '#75b4d6',
+                            400: '#3d90be',
+                            500: '#1a6f9c',
+                            600: '#0f5679',
+                            700: '#0c4663',
+                            800: '#093951',
+                            900: '#082f44',
+                            950: '#052030',
+                        }
+                    },
+                    boxShadow: {
+                        'card': '0 1px 3px 0 rgba(15, 23, 42, 0.05), 0 1px 2px -1px rgba(15, 23, 42, 0.03)',
+                        'soft': '0 10px 30px -10px rgba(15, 86, 121, 0.16)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <!-- Shared Recruitment Store & Shell -->
+    <script src="js/hrms-store.js"></script>
+    <script src="js/hrms-shell.js"></script>
+
+    <style>
+        [x-cloak] { display: none !important; }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .week-col-min {
+            min-height: 460px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-600 selection:text-white overflow-x-hidden" x-data="interviewScheduleApp()" x-init="initApp()">
+
+    <div class="min-h-screen flex">
+        <!-- ==================== 1. SHARED RECRUITMENT SIDEBAR ==================== -->
+        <div id="hrms-sidebar-root" class="shrink-0"></div>
+
+        <!-- ==================== 2. MAIN WORKSPACE SHELL ==================== -->
+        <div class="flex-1 flex flex-col min-w-0">
+            <!-- TOP HEADER BAR (Synced with iHRONE Production UI) -->
+            <header class="sticky top-0 z-30 h-14 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-4">
+                <!-- Left: Hamburger & Breadcrumb -->
+                <div class="flex items-center gap-3 min-w-0">
+                    <button type="button" data-sidebar-toggle @click="sidebarOpen = true" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+
+                    <nav class="flex items-center gap-2 text-xs sm:text-[13px] truncate">
+                        <i data-lucide="home" class="w-3.5 h-3.5 text-slate-400 hidden sm:inline"></i>
+                        <span class="text-slate-500 font-medium">Tuyển dụng</span>
+                        <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-300"></i>
+                        <span class="font-bold text-[#0f5679] truncate">Lịch phỏng vấn</span>
+                    </nav>
+                </div>
+
+                <!-- Right: Global Search, Notification, AI, Fullscreen, Language Pill, User Profile -->
+                <div class="flex items-center gap-2 sm:gap-2.5">
+                    <!-- Quick Global Search -->
+                    <div class="hidden md:flex items-center relative w-56">
+                        <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 pointer-events-none"></i>
+                        <input type="text" x-model="filters.keyword" placeholder="Tìm ứng viên, mã hồ sơ, phòng họp..." class="w-full pl-8 pr-3 py-1.5 bg-slate-50 hover:bg-slate-100 focus:bg-white border border-slate-200 focus:border-[#0f5679] rounded-full text-xs text-slate-800 outline-none transition-all">
+                    </div>
+
+                    <!-- Notification Bell -->
+                    <div class="relative" x-data="{ notifOpen: false }">
+                        <button @click="notifOpen = !notifOpen" @click.outside="notifOpen = false" class="relative p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors" aria-label="Thông báo">
+                            <i data-lucide="bell" class="w-4 h-4"></i>
+                            <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white"></span>
+                        </button>
+                        <div x-show="notifOpen" x-transition x-cloak class="absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-2xl border border-slate-200 p-4 z-50">
+                            <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
+                                <span class="text-xs font-bold text-slate-900">Nhắc lịch phỏng vấn hôm nay</span>
+                                <span class="px-2 py-0.5 text-[10px] font-bold bg-brand-50 text-brand-600 rounded-full" x-text="todayCount + ' lịch hẹn'"></span>
+                            </div>
+                            <div class="divide-y divide-slate-100 text-xs mt-1">
+                                <div class="py-2.5 flex items-start gap-2.5">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-500 mt-1.5 shrink-0"></span>
+                                    <div>
+                                        <p class="text-slate-700"><strong>14:00 hôm nay:</strong> Phỏng vấn Chuyên môn <strong>Lê Hoàng Minh</strong> (Senior Frontend Developer).</p>
+                                        <span class="text-[11px] text-slate-400">Hội đồng: Nguyễn Hoàng Phúc, Huỳnh Ngọc Yến</span>
+                                    </div>
+                                </div>
+                                <div class="py-2.5 flex items-start gap-2.5">
+                                    <span class="w-2 h-2 rounded-full bg-amber-500 mt-1.5 shrink-0"></span>
+                                    <div>
+                                        <p class="text-slate-700"><strong>Hoàng Thị Mai Anh</strong> chưa xác nhận thư mời phỏng vấn ngày mai (18/12).</p>
+                                        <span class="text-[11px] text-slate-400">Nhấn để gửi nhắc lịch qua Email</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" data-shell-ai class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors" title="Trợ lý AI iHRONE">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    </button>
+
+                    <button type="button" data-shell-fullscreen class="hidden sm:inline-flex p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors" title="Toàn màn hình">
+                        <i data-lucide="maximize" class="w-4 h-4"></i>
+                    </button>
+
+                    <!-- Language Pill -->
+                    <div class="relative" x-data="{ langOpen: false }">
+                        <button @click="langOpen = !langOpen" @click.outside="langOpen = false" class="flex items-center gap-1.5 px-3 py-1 rounded-full border border-slate-300 hover:bg-slate-50 text-xs font-medium text-slate-700 transition-colors">
+                            <span x-text="currentLang === 'VI' ? 'Tiếng Việt' : (currentLang === 'EN' ? 'English' : '한국어')"></span>
+                            <i data-lucide="globe" class="w-3.5 h-3.5 text-slate-600"></i>
+                        </button>
+                        <div x-show="langOpen" x-transition x-cloak class="absolute right-0 mt-2 w-36 bg-white rounded-xl shadow-xl border border-slate-200 py-1.5 z-50 text-xs">
+                            <button @click="currentLang = 'VI'; langOpen = false; showToast('Ngôn ngữ hiển thị: Tiếng Việt')" class="w-full px-3.5 py-2 text-left hover:bg-brand-50 flex items-center justify-between font-medium">
+                                <span>Tiếng Việt</span>
+                                <span x-show="currentLang === 'VI'" class="text-brand-600 font-bold">✓</span>
+                            </button>
+                            <button @click="currentLang = 'EN'; langOpen = false; showToast('UI Language switched to English')" class="w-full px-3.5 py-2 text-left hover:bg-brand-50 flex items-center justify-between font-medium">
+                                <span>English</span>
+                                <span x-show="currentLang === 'EN'" class="text-brand-600 font-bold">✓</span>
+                            </button>
+                            <button @click="currentLang = 'KR'; langOpen = false; showToast('시스템 언어가 한국어로 설정되었습니다')" class="w-full px-3.5 py-2 text-left hover:bg-brand-50 flex items-center justify-between font-medium">
+                                <span>한국어</span>
+                                <span x-show="currentLang === 'KR'" class="text-brand-600 font-bold">✓</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- User Profile -->
+                    <div class="flex items-center gap-2 pl-2 border-l border-slate-200">
+                        <div class="w-7 h-7 rounded-full bg-[#0f5679] text-white font-bold text-[11px] flex items-center justify-center shrink-0">HY</div>
+                        <span class="hidden sm:inline text-xs font-bold text-slate-800 uppercase tracking-tight">HUỲNH NGỌC YẾN</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- ==================== 3. WORKSPACE BODY ==================== -->
+            <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1600px] w-full mx-auto space-y-6">
+
+                <!-- Modern Banner Header Card -->
+                <section class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-white via-[#F5F8FF] to-[#E6EEFF] border border-slate-200/80 shadow-card px-5 py-5 sm:px-7 sm:py-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                    <div class="pointer-events-none absolute -right-12 -top-12 w-60 h-60 rounded-full bg-brand-400/10 blur-2xl"></div>
+                    <div class="pointer-events-none absolute right-48 -bottom-14 w-48 h-48 rounded-full bg-blue-400/10 blur-xl"></div>
+
+                    <!-- Left: Icon Box + Title & Subtitle -->
+                    <div class="relative z-10 flex items-start sm:items-center gap-4 min-w-0 max-w-2xl">
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-brand-50 border border-brand-100 text-brand-600 flex items-center justify-center shrink-0 shadow-2xs">
+                            <i data-lucide="calendar-days" class="w-6 h-6 sm:w-7 sm:h-7"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <h1 class="text-lg sm:text-xl lg:text-2xl font-extrabold text-slate-900 tracking-tight" x-text="uiText.pageTitle"></h1>
+                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-xs font-bold">
+                                    Hôm nay: Thứ Năm, 17/12/2026
+                                </span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed" x-text="uiText.pageSubtitle"></p>
+                        </div>
+                    </div>
+
+                    <!-- Right: Bespoke Flat-3D SVG Vector Illustration (Interview Scheduling, Calendar, Video Call & Scorecard) -->
+                    <div class="relative z-10 hidden xl:block w-[275px] h-[110px] -my-3.5 shrink-0 pointer-events-none select-none" aria-hidden="true">
+                        <svg viewBox="0 0 320 128" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                            <defs>
+                                <linearGradient id="ivwFrameGrad" x1="65" y1="16" x2="245" y2="108" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#4F46E5"/>
+                                    <stop offset="100%" stop-color="#2563EB"/>
+                                </linearGradient>
+                                <linearGradient id="ivwScreenGrad" x1="72" y1="22" x2="238" y2="102" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#FFFFFF"/>
+                                    <stop offset="100%" stop-color="#EEF2FF"/>
+                                </linearGradient>
+                                <linearGradient id="ivwLeafGrad" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#818CF8"/>
+                                    <stop offset="100%" stop-color="#3B82F6"/>
+                                </linearGradient>
+                                <linearGradient id="ivwGoldStar" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#FDE047"/>
+                                    <stop offset="100%" stop-color="#F59E0B"/>
+                                </linearGradient>
+                                <filter id="ivwShadow" x="-10%" y="-10%" width="120%" height="125%">
+                                    <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#1E1B4B" flood-opacity="0.14"/>
+                                </filter>
+                            </defs>
+
+                            <!-- Ground Shadow -->
+                            <ellipse cx="160" cy="116" rx="122" ry="8" fill="#C7D2FE" fill-opacity="0.72"/>
+                            <ellipse cx="160" cy="115" rx="92" ry="5" fill="#93C5FD" fill-opacity="0.45"/>
+
+                            <!-- Decorative Botanical Leaves -->
+                            <path d="M44 104C32 90 30 70 40 56C49 68 51 88 44 104Z" fill="url(#ivwLeafGrad)" fill-opacity="0.75"/>
+                            <path d="M55 106C47 95 48 80 57 71C63 81 62 96 55 106Z" fill="#6366F1" fill-opacity="0.65"/>
+                            <path d="M276 103C288 89 288 68 276 54C267 68 267 88 276 103Z" fill="url(#ivwLeafGrad)" fill-opacity="0.8"/>
+                            <path d="M265 106C273 95 272 80 263 70C257 80 258 96 265 106Z" fill="#3B82F6" fill-opacity="0.65"/>
+
+                            <!-- Main Video Interview & Schedule Portal Window -->
+                            <g filter="url(#ivwShadow)">
+                                <rect x="68" y="18" width="184" height="88" rx="12" fill="url(#ivwFrameGrad)"/>
+                                <rect x="74" y="24" width="172" height="76" rx="8" fill="url(#ivwScreenGrad)"/>
+
+                                <!-- Window Header Bar -->
+                                <rect x="74" y="24" width="172" height="11" rx="4" fill="#FFFFFF"/>
+                                <circle cx="82" cy="29.5" r="2" fill="#F87171"/>
+                                <circle cx="89" cy="29.5" r="2" fill="#FBBF24"/>
+                                <circle cx="96" cy="29.5" r="2" fill="#34D399"/>
+                                <rect x="106" y="27.5" width="58" height="4" rx="2" fill="#E0E7FF"/>
+
+                                <!-- Split Video Call Panel 1 (Interviewer) -->
+                                <rect x="81" y="40" width="76" height="42" rx="6" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/>
+                                <circle cx="119" cy="56" r="8" fill="#4F46E5"/>
+                                <path d="M107 74C107 68.5 112.4 65.5 119 65.5C125.6 65.5 131 68.5 131 74" fill="#4F46E5"/>
+                                <rect x="86" y="75" width="24" height="4" rx="2" fill="#312E81" fill-opacity="0.75"/>
+                                <circle cx="149" cy="46" r="3" fill="#10B981"/>
+
+                                <!-- Split Video Call Panel 2 (Candidate) -->
+                                <rect x="163" y="40" width="76" height="42" rx="6" fill="#FFFFFF" stroke="#DBEAFE" stroke-width="1"/>
+                                <circle cx="201" cy="56" r="8" fill="#2563EB"/>
+                                <path d="M189 74C189 68.5 194.4 65.5 201 65.5C207.6 65.5 213 68.5 213 74" fill="#2563EB"/>
+                                <rect x="168" y="75" width="28" height="4" rx="2" fill="#1E3A8A" fill-opacity="0.7"/>
+                                <rect x="214" y="44" width="19" height="6" rx="3" fill="#D1FAE5"/>
+
+                                <!-- Bottom Meeting Control Bar (Mic, Video, End Call) -->
+                                <rect x="122" y="86" width="76" height="10" rx="5" fill="#1E1B4B"/>
+                                <circle cx="142" cy="91" r="2.6" fill="#34D399"/>
+                                <circle cx="160" cy="91" r="2.6" fill="#60A5FA"/>
+                                <rect x="173" y="89" width="12" height="4" rx="2" fill="#F43F5E"/>
+                            </g>
+
+                            <!-- Floating Left Calendar Schedule Card -->
+                            <g filter="url(#ivwShadow)">
+                                <rect x="34" y="36" width="52" height="56" rx="9" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.4"/>
+                                <path d="M34 44C34 39.58 37.58 36 42 36H78C82.42 36 86 39.58 86 44V49H34V44Z" fill="#4F46E5"/>
+                                <rect x="45" y="32" width="4" height="8" rx="2" fill="#1E1B4B"/>
+                                <rect x="71" y="32" width="4" height="8" rx="2" fill="#1E1B4B"/>
+                                <!-- Calendar Slots -->
+                                <rect x="41" y="54" width="10" height="8" rx="2" fill="#EEF2FF"/>
+                                <rect x="55" y="54" width="10" height="8" rx="2" fill="#10B981"/>
+                                <rect x="69" y="54" width="10" height="8" rx="2" fill="#DBEAFE"/>
+                                <rect x="41" y="66" width="10" height="8" rx="2" fill="#4F46E5"/>
+                                <rect x="55" y="66" width="10" height="8" rx="2" fill="#EEF2FF"/>
+                                <rect x="69" y="66" width="10" height="8" rx="2" fill="#FDE68A"/>
+                                <rect x="41" y="79" width="38" height="4" rx="2" fill="#CBD5E1"/>
+                            </g>
+
+                            <!-- Floating Top-Right Scorecard & Time Badge -->
+                            <g filter="url(#ivwShadow)">
+                                <rect x="218" y="10" width="68" height="32" rx="9" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.4"/>
+                                <path d="M231 18L232.5 21.1L235.9 21.6L233.4 24L234 27.4L231 25.8L228 27.4L228.6 24L226.1 21.6L229.5 21.1L231 18Z" fill="url(#ivwGoldStar)"/>
+                                <text x="240" y="25" fill="#0F172A" font-family="Inter, sans-serif" font-size="9" font-weight="800">4.8/5</text>
+                                <rect x="240" y="29" width="34" height="3.5" rx="1.75" fill="#10B981"/>
+                            </g>
+
+                            <!-- Floating Bottom-Right Clock / Confirmed Badge -->
+                            <g filter="url(#ivwShadow)">
+                                <circle cx="256" cy="84" r="18" fill="#FFFFFF" stroke="#10B981" stroke-width="3"/>
+                                <circle cx="256" cy="84" r="12" fill="#ECFDF5"/>
+                                <path d="M256 77V84L261 87" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </g>
+                        </svg>
+                    </div>
+                </section>
+
+                <!-- ==================== 4. 4 KPI SUMMARY CARDS ==================== -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                    <!-- KPI 1: Today's Interviews -->
+                    <div @click="filters.statusTab = 'today'" class="cursor-pointer bg-white rounded-2xl p-5 border border-slate-200/80 hover:border-brand-400 shadow-card transition-all group">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Lịch phỏng vấn hôm nay</span>
+                            <div class="w-9 h-9 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center group-hover:scale-105 transition-transform">
+                                <i data-lucide="calendar-check-2" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-baseline justify-between">
+                            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900" x-text="todayCount"></div>
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-brand-50 text-brand-700 text-xs font-bold">
+                                <span class="w-1.5 h-1.5 rounded-full bg-brand-600 animate-ping"></span>
+                                Sắp tới: 14:00
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-1.5">Ngày 17/12/2026 • Đã sẵn sàng phòng họp</p>
+                    </div>
+
+                    <!-- KPI 2: Weekly Total -->
+                    <div @click="filters.statusTab = 'all'" class="cursor-pointer bg-white rounded-2xl p-5 border border-slate-200/80 hover:border-sky-400 shadow-card transition-all group">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Tổng lịch trong tuần</span>
+                            <div class="w-9 h-9 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center group-hover:scale-105 transition-transform">
+                                <i data-lucide="calendar-range" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-baseline justify-between">
+                            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900" x-text="interviews.length"></div>
+                            <span class="px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 text-xs font-semibold">
+                                V1: <span x-text="countByRound('Vòng 1 (HR)')"></span> • V2: <span x-text="countByRound('Vòng 2 (Chuyên môn)')"></span> • BGĐ: <span x-text="countByRound('Ban Giám đốc')"></span>
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-1.5">Tuần 14/12 – 19/12/2026</p>
+                    </div>
+
+                    <!-- KPI 3: Pending Candidate Confirmation -->
+                    <div @click="filters.statusTab = 'pending_confirm'" class="cursor-pointer bg-white rounded-2xl p-5 border border-slate-200/80 hover:border-amber-400 shadow-card transition-all group">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Chờ ứng viên xác nhận</span>
+                            <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center group-hover:scale-105 transition-transform">
+                                <i data-lucide="clock-alert" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-baseline justify-between">
+                            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900" x-text="countByStatus('pending_confirm')"></div>
+                            <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 text-xs font-bold">
+                                Cần nhắc lịch
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-1.5">Tự động cập nhật khi ứng viên phản hồi Email</p>
+                    </div>
+
+                    <!-- KPI 4: Completed / Awaiting Scorecard -->
+                    <div @click="filters.statusTab = 'completed'" class="cursor-pointer bg-white rounded-2xl p-5 border border-slate-200/80 hover:border-emerald-400 shadow-card transition-all group">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Chờ chấm điểm &amp; Đánh giá</span>
+                            <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:scale-105 transition-transform">
+                                <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-baseline justify-between">
+                            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900" x-text="countByStatus('completed')"></div>
+                            <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">
+                                Hoàn thành PV
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-1.5">Tổng hợp phiếu đánh giá Hội đồng</p>
+                    </div>
+                </div>
+
+                <!-- ==================== 5. FILTER TOOLBAR & VIEW SWITCHER ==================== -->
+                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-card space-y-4">
+                    <!-- Top Row: Status Pills + View Mode Switcher -->
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                        <!-- Status Filter Pills -->
+                        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 custom-scrollbar">
+                            <button @click="filters.statusTab = 'all'" :class="filters.statusTab === 'all' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200/70'" class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors">
+                                Tất cả (<span x-text="interviews.length"></span>)
+                            </button>
+
+                            <button @click="filters.statusTab = 'today'" :class="filters.statusTab === 'today' ? 'bg-brand-600 text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200/70'" class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full" :class="filters.statusTab === 'today' ? 'bg-white' : 'bg-brand-600'"></span>
+                                <span>Hôm nay</span>
+                                <span class="opacity-85" x-text="'(' + todayCount + ')'"></span>
+                            </button>
+
+                            <button @click="filters.statusTab = 'confirmed'" :class="filters.statusTab === 'confirmed' ? 'bg-emerald-600 text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200/70'" class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full" :class="filters.statusTab === 'confirmed' ? 'bg-white' : 'bg-emerald-500'"></span>
+                                <span>Đã xác nhận</span>
+                                <span class="opacity-85" x-text="'(' + countByStatus('confirmed') + ')'"></span>
+                            </button>
+
+                            <button @click="filters.statusTab = 'pending_confirm'" :class="filters.statusTab === 'pending_confirm' ? 'bg-amber-500 text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200/70'" class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full" :class="filters.statusTab === 'pending_confirm' ? 'bg-white' : 'bg-amber-500'"></span>
+                                <span>Chờ xác nhận</span>
+                                <span class="opacity-85" x-text="'(' + countByStatus('pending_confirm') + ')'"></span>
+                            </button>
+
+                            <button @click="filters.statusTab = 'completed'" :class="filters.statusTab === 'completed' ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200/70'" class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full" :class="filters.statusTab === 'completed' ? 'bg-white' : 'bg-indigo-500'"></span>
+                                <span>Hoàn thành / Chờ chấm điểm</span>
+                                <span class="opacity-85" x-text="'(' + countByStatus('completed') + ')'"></span>
+                            </button>
+
+                            <button @click="filters.statusTab = 'cancelled'" :class="filters.statusTab === 'cancelled' ? 'bg-rose-600 text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200/70'" class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full" :class="filters.statusTab === 'cancelled' ? 'bg-white' : 'bg-rose-500'"></span>
+                                <span>Đã hủy / Dời lịch</span>
+                                <span class="opacity-85" x-text="'(' + countByStatus('cancelled') + ')'"></span>
+                            </button>
+
+                            <button x-show="hasActiveFilters()" @click="resetFilters()" class="ml-1 px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold whitespace-nowrap flex items-center gap-1 transition-colors">
+                                <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
+                                <span>Đặt lại</span>
+                            </button>
+                        </div>
+
+                        <!-- Right Controls: View Mode Switcher -->
+                        <div class="inline-flex flex-wrap p-1 rounded-xl bg-slate-100 border border-slate-200/80 self-start lg:self-auto shrink-0">
+                            <button @click="viewMode = 'list'; $nextTick(() => refreshIcons())" :class="viewMode === 'list' ? 'bg-white text-brand-600 shadow-xs' : 'text-slate-600 hover:text-slate-900'" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all">
+                                <i data-lucide="list-checks" class="w-3.5 h-3.5"></i>
+                                <span>Danh sách</span>
+                            </button>
+                            <button @click="viewMode = 'weekly'; $nextTick(() => refreshIcons())" :class="viewMode === 'weekly' ? 'bg-white text-brand-600 shadow-xs' : 'text-slate-600 hover:text-slate-900'" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all">
+                                <i data-lucide="calendar-range" class="w-3.5 h-3.5"></i>
+                                <span>Lịch tuần</span>
+                            </button>
+                            <button @click="viewMode = 'monthly'; $nextTick(() => refreshIcons())" :class="viewMode === 'monthly' ? 'bg-white text-brand-600 shadow-xs' : 'text-slate-600 hover:text-slate-900'" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all">
+                                <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i>
+                                <span>Lịch tháng</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Row: Detailed Dropdown Filters + Primary CTA Buttons -->
+                    <div class="pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
+                        <!-- Position Filter -->
+                        <div class="lg:col-span-3 relative">
+                            <select x-model="filters.position" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-700 focus:bg-white focus:border-brand-500 outline-none appearance-none cursor-pointer">
+                                <option value="all">Tất cả vị trí ứng tuyển</option>
+                                <template x-for="pos in positionsList" :key="pos">
+                                    <option :value="pos" x-text="pos"></option>
+                                </template>
+                            </select>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        </div>
+
+                        <!-- Round Filter -->
+                        <div class="lg:col-span-2 relative">
+                            <select x-model="filters.round" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-700 focus:bg-white focus:border-brand-500 outline-none appearance-none cursor-pointer">
+                                <option value="all">Tất cả vòng PV</option>
+                                <option value="Vòng 1 (HR)">Phỏng vấn Vòng 1 (HR)</option>
+                                <option value="Vòng 2 (Chuyên môn)">Phỏng vấn Chuyên môn (Vòng 2)</option>
+                                <option value="Ban Giám đốc">Phỏng vấn Ban Giám đốc</option>
+                            </select>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        </div>
+
+                        <!-- Format Filter -->
+                        <div class="lg:col-span-2 relative">
+                            <select x-model="filters.format" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-700 focus:bg-white focus:border-brand-500 outline-none appearance-none cursor-pointer">
+                                <option value="all">Tất cả hình thức</option>
+                                <option value="online">Trực tuyến (Google Meet)</option>
+                                <option value="offline">Trực tiếp tại Văn phòng</option>
+                            </select>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        </div>
+
+                        <!-- Interviewer Filter -->
+                        <div class="lg:col-span-2 relative">
+                            <select x-model="filters.interviewer" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-700 focus:bg-white focus:border-brand-500 outline-none appearance-none cursor-pointer">
+                                <option value="all">Tất cả người PV</option>
+                                <template x-for="iv in interviewersList" :key="iv">
+                                    <option :value="iv" x-text="iv"></option>
+                                </template>
+                            </select>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        </div>
+
+                        <!-- Primary Action Buttons -->
+                        <div class="sm:col-span-2 lg:col-span-3 flex flex-wrap sm:flex-nowrap items-center justify-end gap-2">
+                            <button @click="exportToCSV()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200/90 text-xs font-bold shadow-2xs transition-all active:scale-95 whitespace-nowrap">
+                                <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-600"></i>
+                                <span>Xuất lịch Excel/CSV</span>
+                            </button>
+
+                            <button @click="openScheduleModal()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-md shadow-brand-600/20 transition-all active:scale-95 whitespace-nowrap">
+                                <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                                <span>+ Tạo lịch phỏng vấn</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== 6A. VIEW A: DANH SÁCH LỊCH HẸN (TABLE VIEW) ==================== -->
+                <div x-show="viewMode === 'list'" class="bg-white rounded-2xl border border-slate-200/80 shadow-card overflow-hidden">
+                    <div class="overflow-x-auto custom-scrollbar">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50/90 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                    <th class="py-3.5 pl-4 pr-3">Ứng viên &amp; Liên hệ</th>
+                                    <th class="py-3.5 px-3">Vị trí &amp; Vòng phỏng vấn</th>
+                                    <th class="py-3.5 px-3">Ngày &amp; Khung giờ</th>
+                                    <th class="py-3.5 px-3">Hình thức &amp; Phòng họp / Link</th>
+                                    <th class="py-3.5 px-3">Hội đồng phỏng vấn</th>
+                                    <th class="py-3.5 px-3">Trạng thái</th>
+                                    <th class="py-3.5 pl-3 pr-4 text-right">Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-sm">
+                                <template x-for="iv in filteredInterviews" :key="iv.id">
+                                    <tr @click="openDetailDrawer(iv)" class="hover:bg-slate-50/90 transition-colors cursor-pointer group">
+                                        <!-- Candidate Info -->
+                                        <td class="py-3.5 pl-4 pr-3">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-10 h-10 rounded-xl font-bold text-xs flex items-center justify-center shrink-0 text-white shadow-xs" :class="iv.avatarBg" x-text="getInitials(iv.candidateName)"></div>
+                                                <div class="min-w-0">
+                                                    <div class="flex items-center gap-1.5">
+                                                        <span class="font-bold text-slate-900 group-hover:text-brand-600 transition-colors truncate" x-text="iv.candidateName"></span>
+                                                        <span x-show="iv.date === todayDate" class="px-1.5 py-0.5 text-[10px] font-extrabold bg-brand-100 text-brand-700 rounded">Hôm nay</span>
+                                                    </div>
+                                                    <div class="text-xs text-slate-500 flex items-center gap-1.5 mt-0.5">
+                                                        <span class="font-mono text-[11px] font-semibold text-brand-600" x-text="iv.candidateCode"></span>
+                                                        <span>•</span>
+                                                        <span x-text="iv.phone"></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+
+                                        <!-- Position & Round Badge -->
+                                        <td class="py-3.5 px-3">
+                                            <div class="font-semibold text-slate-800 text-xs sm:text-sm" x-text="iv.position"></div>
+                                            <div class="mt-1 flex items-center gap-1.5">
+                                                <span :class="getRoundBadgeClass(iv.round)" class="px-2 py-0.5 rounded-md text-[11px] font-bold border" x-text="iv.round"></span>
+                                                <span class="text-[11px] text-slate-400" x-text="iv.department"></span>
+                                            </div>
+                                        </td>
+
+                                        <!-- Date & Time Slot -->
+                                        <td class="py-3.5 px-3 whitespace-nowrap">
+                                            <div class="font-bold text-slate-900 text-xs sm:text-sm flex items-center gap-1.5">
+                                                <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-600"></i>
+                                                <span x-text="iv.startTime + ' – ' + iv.endTime"></span>
+                                            </div>
+                                            <div class="text-xs text-slate-500 mt-0.5" x-text="iv.dayLabel + ', ' + formatDateVN(iv.date)"></div>
+                                        </td>
+
+                                        <!-- Format & Location / Meet Link -->
+                                        <td class="py-3.5 px-3" @click.stop>
+                                            <template x-if="iv.format === 'online'">
+                                                <div class="space-y-1">
+                                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 text-[11px] font-bold">
+                                                        <i data-lucide="video" class="w-3 h-3"></i>
+                                                        <span>Google Meet</span>
+                                                    </span>
+                                                    <div class="flex items-center gap-1.5">
+                                                        <a :href="iv.meetingLink" target="_blank" @click.prevent="showToast('Đang mở phòng họp ' + iv.meetingLink)" class="text-xs font-mono text-brand-600 hover:underline truncate max-w-[165px]" x-text="iv.meetingLink.replace('https://', '')"></a>
+                                                        <button @click="copyMeetLink(iv.meetingLink)" class="p-1 rounded-md hover:bg-slate-200/70 text-slate-500 hover:text-brand-600 transition-colors" title="Sao chép link Google Meet">
+                                                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </template>
+                                            <template x-if="iv.format === 'offline'">
+                                                <div class="space-y-1">
+                                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-purple-50 text-purple-700 text-[11px] font-bold">
+                                                        <i data-lucide="building-2" class="w-3 h-3"></i>
+                                                        <span>Trực tiếp Văn phòng</span>
+                                                    </span>
+                                                    <div class="text-xs text-slate-600 font-medium truncate max-w-[200px]" x-text="iv.locationRoom" :title="iv.locationRoom"></div>
+                                                </div>
+                                            </template>
+                                            <div x-show="iv.prepNote" class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-50 text-amber-800 text-[10px] font-semibold max-w-[200px] truncate" :title="iv.prepNote">
+                                                <i data-lucide="notebook-pen" class="w-3 h-3 shrink-0"></i>
+                                                <span class="truncate" x-text="iv.prepNote"></span>
+                                            </div>
+                                        </td>
+
+                                        <!-- Interview Panel -->
+                                        <td class="py-3.5 px-3">
+                                            <div class="flex flex-wrap gap-1 max-w-[200px]">
+                                                <template x-for="member in iv.interviewers" :key="member">
+                                                    <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-medium" x-text="member"></span>
+                                                </template>
+                                            </div>
+                                        </td>
+
+                                        <!-- Status Quick Select -->
+                                        <td class="py-3.5 px-3" @click.stop>
+                                            <select :value="iv.status" @change="updateInterviewStatus(iv, $event.target.value)" :class="getStatusMeta(iv.status).badgeClass" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border outline-none cursor-pointer transition-all">
+                                                <option value="confirmed" class="bg-white text-slate-800">Đã xác nhận</option>
+                                                <option value="pending_confirm" class="bg-white text-slate-800">Chờ xác nhận</option>
+                                                <option value="completed" class="bg-white text-slate-800">Hoàn thành PV</option>
+                                                <option value="cancelled" class="bg-white text-slate-800">Đã hủy / Dời lịch</option>
+                                            </select>
+                                            <div x-show="iv.status === 'completed'" class="flex items-center gap-1 mt-1 text-[11px] text-amber-600 font-bold">
+                                                <i data-lucide="star" class="w-3 h-3 fill-amber-400"></i>
+                                                <span>Điểm: <span x-text="getAverageScore(iv) + '/5.0'"></span></span>
+                                            </div>
+                                        </td>
+
+                                        <!-- Action Buttons -->
+                                        <td class="py-3.5 pl-3 pr-4 text-right whitespace-nowrap" @click.stop>
+                                            <div class="inline-flex items-center gap-1">
+                                                <button @click="openDetailDrawer(iv)" class="p-2 rounded-lg text-slate-500 hover:text-brand-600 hover:bg-brand-50 transition-colors" title="Xem chi tiết & Chấm điểm">
+                                                    <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+                                                </button>
+                                                <button @click="sendReminderEmail(iv)" class="p-2 rounded-lg text-slate-500 hover:text-emerald-600 hover:bg-emerald-50 transition-colors" title="Gửi lại thư mời / nhắc lịch">
+                                                    <i data-lucide="mail" class="w-4 h-4"></i>
+                                                </button>
+                                                <button @click="openRescheduleModal(iv)" class="p-2 rounded-lg text-slate-500 hover:text-amber-600 hover:bg-amber-50 transition-colors" title="Dời lịch phỏng vấn">
+                                                    <i data-lucide="calendar-clock" class="w-4 h-4"></i>
+                                                </button>
+                                                <button @click="cancelInterview(iv)" :disabled="iv.status === 'cancelled'" class="p-2 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 disabled:opacity-30 transition-colors" title="Hủy lịch phỏng vấn">
+                                                    <i data-lucide="calendar-x" class="w-4 h-4"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div x-show="filteredInterviews.length === 0" x-cloak class="p-12 text-center">
+                        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="calendar-off" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-sm font-bold text-slate-900">Không tìm thấy lịch phỏng vấn phù hợp</h3>
+                        <p class="text-xs text-slate-500 mt-1 mb-4">Thử điều chỉnh điều kiện lọc hoặc tạo lịch hẹn phỏng vấn mới cho ứng viên.</p>
+                        <div class="flex items-center justify-center gap-2">
+                            <button @click="resetFilters()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Đặt lại bộ lọc</button>
+                            <button @click="openScheduleModal()" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold">+ Tạo lịch phỏng vấn</button>
+                        </div>
+                    </div>
+
+                    <!-- Footer Summary -->
+                    <div x-show="filteredInterviews.length > 0" class="px-4 py-3 bg-slate-50 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+                        <div>
+                            Hiển thị <strong class="text-slate-800" x-text="filteredInterviews.length"></strong> trên tổng số <strong class="text-slate-800" x-text="interviews.length"></strong> lịch hẹn phỏng vấn
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 font-semibold text-slate-700" x-text="currentWeekRangeText"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== 6B. VIEW B: LỊCH TUẦN TRỰC QUAN (WEEKLY SCHEDULE GRID WITH NEXT/PREV) ==================== -->
+                <div x-show="viewMode === 'weekly'" x-cloak class="space-y-4">
+                    <!-- Weekly Navigation Bar -->
+                    <div class="bg-white rounded-2xl p-3.5 sm:px-5 border border-slate-200/80 shadow-card flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center">
+                                <i data-lucide="calendar-range" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm font-extrabold text-slate-900" x-text="currentWeekRangeText"></div>
+                                <div class="text-xs text-slate-500">
+                                    Có <strong class="text-brand-600" x-text="currentWeekInterviewsCount"></strong> lịch phỏng vấn trong tuần này
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" @click="shiftWeek(-1)" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors">
+                                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                                <span>Tuần trước</span>
+                            </button>
+                            <button type="button" @click="resetToCurrentWeek()" :class="weekOffset === 0 ? 'bg-brand-600 text-white' : 'bg-brand-50 hover:bg-brand-100 text-brand-700'" class="px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">
+                                Tuần này
+                            </button>
+                            <button type="button" @click="shiftWeek(1)" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors">
+                                <span>Tuần sau</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto pb-4 custom-scrollbar">
+                        <div class="grid grid-cols-6 gap-3.5 min-w-[1260px]">
+                            <template x-for="day in currentWeekDays" :key="day.date">
+                                <div :class="day.date === todayDate ? 'ring-2 ring-brand-500 bg-brand-50/30 border-brand-200' : 'bg-slate-100/80 border-slate-200/80'" class="rounded-2xl border p-3 flex flex-col">
+                                    <!-- Day Column Header -->
+                                    <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-200/80">
+                                        <div>
+                                            <div class="flex items-center gap-1.5">
+                                                <span class="text-xs font-extrabold uppercase tracking-wider" :class="day.date === todayDate ? 'text-brand-700' : 'text-slate-800'" x-text="day.dayName"></span>
+                                                <span x-show="day.date === todayDate" class="px-1.5 py-0.5 rounded bg-brand-600 text-white text-[9px] font-extrabold uppercase">Hôm nay</span>
+                                            </div>
+                                            <div class="text-xs text-slate-500 font-medium mt-0.5" x-text="day.displayDate"></div>
+                                        </div>
+                                        <span class="w-6 h-6 rounded-full bg-white text-slate-700 text-xs font-extrabold border border-slate-200 flex items-center justify-center" x-text="getInterviewsByDate(day.date).length"></span>
+                                    </div>
+
+                                    <!-- Day Cards Stack -->
+                                    <div class="space-y-2.5 flex-1 week-col-min">
+                                        <template x-for="iv in getInterviewsByDate(day.date)" :key="iv.id">
+                                            <div @click="openDetailDrawer(iv)" class="bg-white rounded-xl p-3.5 border border-slate-200/90 hover:border-brand-400 shadow-xs hover:shadow-md transition-all cursor-pointer group space-y-2.5">
+                                                <!-- Time & Format Badge -->
+                                                <div class="flex items-center justify-between gap-1.5">
+                                                    <span class="inline-flex items-center gap-1 text-xs font-extrabold text-brand-700 bg-brand-50 px-2 py-0.5 rounded-md">
+                                                        <i data-lucide="clock" class="w-3 h-3"></i>
+                                                        <span x-text="iv.startTime + ' - ' + iv.endTime"></span>
+                                                    </span>
+                                                    <span :class="iv.format === 'online' ? 'bg-sky-50 text-sky-700' : 'bg-purple-50 text-purple-700'" class="px-1.5 py-0.5 rounded text-[10px] font-bold" x-text="iv.format === 'online' ? 'Online' : 'Offline'"></span>
+                                                </div>
+
+                                                <!-- Candidate -->
+                                                <div class="flex items-center gap-2">
+                                                    <div class="w-7 h-7 rounded-lg text-[10px] font-bold text-white flex items-center justify-center shrink-0" :class="iv.avatarBg" x-text="getInitials(iv.candidateName)"></div>
+                                                    <div class="min-w-0">
+                                                        <div class="text-xs font-bold text-slate-900 group-hover:text-brand-600 truncate" x-text="iv.candidateName"></div>
+                                                        <div class="text-[11px] text-slate-500 truncate" x-text="iv.position"></div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Round Pill -->
+                                                <div class="flex items-center justify-between gap-1">
+                                                    <span :class="getRoundBadgeClass(iv.round)" class="inline-block px-2 py-0.5 rounded text-[10px] font-bold border" x-text="iv.round"></span>
+                                                    <span x-show="iv.prepNote" class="text-amber-600" :title="iv.prepNote"><i data-lucide="notebook-pen" class="w-3.5 h-3.5"></i></span>
+                                                </div>
+
+                                                <!-- Footer Status & Panel -->
+                                                <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[10px]">
+                                                    <span class="text-slate-500 truncate max-w-[115px]" x-text="'HĐ: ' + iv.interviewers[0] + (iv.interviewers.length > 1 ? ' +' + (iv.interviewers.length - 1) : '')"></span>
+                                                    <span :class="getStatusMeta(iv.status).badgeClass" class="px-1.5 py-0.5 rounded border font-bold" x-text="getStatusMeta(iv.status).shortLabel"></span>
+                                                </div>
+                                            </div>
+                                        </template>
+
+                                        <!-- Quick Add Slot Button -->
+                                        <button @click="openScheduleModal(day.date)" class="w-full py-2.5 rounded-xl border-2 border-dashed border-slate-200 hover:border-brand-400 hover:bg-white text-slate-400 hover:text-brand-600 text-xs font-bold transition-all flex items-center justify-center gap-1">
+                                            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                            <span>Thêm lịch</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== 6C. VIEW C: LỊCH THÁNG TRỰC QUAN (MONTHLY CALENDAR GRID) ==================== -->
+                <div x-show="viewMode === 'monthly'" x-cloak class="space-y-4">
+                    <!-- Monthly Navigation Bar -->
+                    <div class="bg-white rounded-2xl p-3.5 sm:px-5 border border-slate-200/80 shadow-card flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center">
+                                <i data-lucide="calendar-days" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm font-extrabold text-slate-900" x-text="currentMonthTitle"></div>
+                                <div class="text-xs text-slate-500">
+                                    Tổng cộng <strong class="text-brand-600" x-text="currentMonthInterviewsCount"></strong> lịch phỏng vấn trong tháng
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" @click="shiftMonth(-1)" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors">
+                                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                                <span>Tháng trước</span>
+                            </button>
+                            <button type="button" @click="resetToCurrentMonth()" :class="(monthCursor.year === 2026 && monthCursor.monthIndex === 11) ? 'bg-brand-600 text-white' : 'bg-brand-50 hover:bg-brand-100 text-brand-700'" class="px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">
+                                Tháng này
+                            </button>
+                            <button type="button" @click="shiftMonth(1)" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors">
+                                <span>Tháng sau</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 7-Column Calendar Matrix -->
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-card overflow-x-auto custom-scrollbar">
+                        <div class="min-w-[980px]">
+                            <!-- Weekday Header -->
+                            <div class="grid grid-cols-7 bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+                                <div class="py-3 px-3 text-center">Thứ 2</div>
+                                <div class="py-3 px-3 text-center">Thứ 3</div>
+                                <div class="py-3 px-3 text-center">Thứ 4</div>
+                                <div class="py-3 px-3 text-center">Thứ 5</div>
+                                <div class="py-3 px-3 text-center">Thứ 6</div>
+                                <div class="py-3 px-3 text-center">Thứ 7</div>
+                                <div class="py-3 px-3 text-center text-rose-500">Chủ nhật</div>
+                            </div>
+
+                            <!-- 42 Day Cells -->
+                            <div class="grid grid-cols-7 divide-x divide-y divide-slate-100">
+                                <template x-for="cell in monthlyCalendarCells" :key="cell.date">
+                                    <div
+                                        :class="[
+                                            cell.inCurrentMonth ? 'bg-white' : 'bg-slate-50/70 text-slate-400',
+                                            cell.date === todayDate ? 'ring-2 ring-inset ring-brand-500 bg-brand-50/20' : ''
+                                        ]"
+                                        class="min-h-[126px] p-2 flex flex-col justify-between gap-1.5 group transition-colors hover:bg-slate-50/80"
+                                    >
+                                        <!-- Cell Top Row -->
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex items-center gap-1">
+                                                <span
+                                                    :class="cell.date === todayDate ? 'w-6 h-6 rounded-full bg-brand-600 text-white flex items-center justify-center' : ''"
+                                                    class="text-xs font-extrabold"
+                                                    x-text="cell.dayNumber"
+                                                ></span>
+                                                <span x-show="cell.date === todayDate" class="text-[9px] font-extrabold uppercase text-brand-600">Hôm nay</span>
+                                            </div>
+                                            <button
+                                                type="button"
+                                                @click="openScheduleModal(cell.date)"
+                                                class="opacity-0 group-hover:opacity-100 p-1 rounded-md hover:bg-brand-100 text-brand-600 transition-opacity"
+                                                title="Thêm lịch phỏng vấn ngày này"
+                                            >
+                                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                            </button>
+                                        </div>
+
+                                        <!-- Events (Max 2 shown + overflow button) -->
+                                        <div class="space-y-1 flex-1">
+                                            <template x-for="iv in getInterviewsByDate(cell.date).slice(0, 2)" :key="iv.id">
+                                                <button
+                                                    type="button"
+                                                    @click="openDetailDrawer(iv)"
+                                                    :class="iv.status === 'cancelled' ? 'bg-rose-50 border-rose-200 text-rose-700 line-through' : (iv.format === 'online' ? 'bg-sky-50 hover:bg-sky-100 border-sky-200 text-sky-900' : 'bg-purple-50 hover:bg-purple-100 border-purple-200 text-purple-900')"
+                                                    class="w-full px-1.5 py-1 rounded-lg border text-left text-[10px] leading-tight transition-colors block truncate"
+                                                >
+                                                    <span class="font-extrabold" x-text="iv.startTime"></span>
+                                                    <span class="font-semibold" x-text="' ' + iv.candidateName"></span>
+                                                </button>
+                                            </template>
+                                            <button
+                                                type="button"
+                                                x-show="getInterviewsByDate(cell.date).length > 2"
+                                                @click="dayAgendaDate = cell.date; $nextTick(() => refreshIcons())"
+                                                class="w-full text-center py-0.5 rounded bg-slate-100 hover:bg-brand-50 text-[10px] font-bold text-brand-700"
+                                                x-text="'+' + (getInterviewsByDate(cell.date).length - 2) + ' lịch khác'"
+                                            ></button>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- ==================== 7. SLIDE-OVER DRAWER: INTERVIEW DETAIL & SCORECARD ==================== -->
+    <div x-show="activeInterview !== null" x-cloak class="fixed inset-0 z-50 overflow-hidden" role="dialog" aria-modal="true">
+        <div x-show="activeInterview !== null" x-transition.opacity @click="activeInterview = null" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs"></div>
+
+        <div class="fixed inset-y-0 right-0 max-w-full flex pl-10">
+            <div x-show="activeInterview !== null" x-transition:enter="transform transition ease-in-out duration-300" x-transition:enter-start="translate-x-full" x-transition:enter-end="translate-x-0" x-transition:leave="transform transition ease-in-out duration-200" x-transition:leave-start="translate-x-0" x-transition:leave-end="translate-x-full" class="w-screen max-w-2xl bg-white shadow-2xl border-l border-slate-200 flex flex-col">
+                <template x-if="activeInterview">
+                    <div class="flex flex-col h-full">
+                        <!-- Drawer Top Header -->
+                        <div class="px-6 py-5 bg-gradient-to-r from-brand-950 to-brand-800 text-white shrink-0">
+                            <div class="flex items-start justify-between gap-4">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-14 h-14 rounded-2xl font-extrabold text-lg flex items-center justify-center text-white shadow-lg border border-white/20" :class="activeInterview.avatarBg" x-text="getInitials(activeInterview.candidateName)"></div>
+                                    <div>
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <h2 class="text-xl font-extrabold tracking-tight" x-text="activeInterview.candidateName"></h2>
+                                            <span class="px-2 py-0.5 rounded bg-white/15 text-brand-200 text-xs font-mono" x-text="activeInterview.candidateCode"></span>
+                                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-400/30 text-emerald-200 text-xs font-bold" x-text="'AI Match ' + activeInterview.aiMatch + '%'"></span>
+                                        </div>
+                                        <p class="text-sm text-brand-200 font-medium mt-0.5" x-text="activeInterview.position + ' • ' + activeInterview.department"></p>
+                                        <div class="flex flex-wrap items-center gap-3 mt-2 text-xs text-brand-100">
+                                            <span class="inline-flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5 text-emerald-300"></i> <strong class="text-white" x-text="activeInterview.dayLabel + ', ' + formatDateVN(activeInterview.date)"></strong></span>
+                                            <span>•</span>
+                                            <span class="inline-flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-amber-300"></i> <strong class="text-white" x-text="activeInterview.startTime + ' – ' + activeInterview.endTime"></strong></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button @click="activeInterview = null" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors">
+                                    <i data-lucide="x" class="w-5 h-5"></i>
+                                </button>
+                            </div>
+
+                            <!-- Status Control Bar inside Drawer -->
+                            <div class="mt-5 pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs text-brand-200">Trạng thái lịch hẹn:</span>
+                                    <select :value="activeInterview.status" @change="updateInterviewStatus(activeInterview, $event.target.value)" class="px-3 py-1 rounded-lg bg-white text-slate-900 text-xs font-bold outline-none cursor-pointer">
+                                        <option value="confirmed">Đã xác nhận</option>
+                                        <option value="pending_confirm">Chờ xác nhận</option>
+                                        <option value="completed">Hoàn thành phỏng vấn</option>
+                                        <option value="cancelled">Đã hủy / Dời lịch</option>
+                                    </select>
+                                </div>
+
+                                <div class="flex items-center gap-2">
+                                    <button @click="const iv = activeInterview; activeInterview = null; openRescheduleModal(iv)" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition-colors">
+                                        Dời lịch
+                                    </button>
+                                    <button @click="updateInterviewStatus(activeInterview, 'completed')" x-show="activeInterview.status !== 'completed'" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold shadow-sm transition-colors">
+                                        Đánh dấu Hoàn thành
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Drawer Scrollable Body -->
+                        <div class="flex-1 overflow-y-auto p-6 space-y-6 custom-scrollbar text-sm">
+                            <!-- 1. Interview Logistics Card -->
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Thông tin buổi phỏng vấn</span>
+                                    <span :class="getRoundBadgeClass(activeInterview.round)" class="px-2.5 py-0.5 rounded-md text-xs font-bold border" x-text="activeInterview.round"></span>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                                    <div>
+                                        <span class="text-slate-400 font-medium">Liên hệ ứng viên:</span>
+                                        <div class="font-bold text-slate-800 mt-0.5" x-text="activeInterview.phone + ' • ' + activeInterview.email"></div>
+                                    </div>
+                                    <div>
+                                        <span class="text-slate-400 font-medium">Hội đồng phỏng vấn:</span>
+                                        <div class="font-bold text-brand-700 mt-0.5" x-text="activeInterview.interviewers.join(', ')"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Online Meet vs Offline Room Box -->
+                                <div class="pt-2 border-t border-slate-200/80">
+                                    <template x-if="activeInterview.format === 'online'">
+                                        <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-xl border border-sky-200">
+                                            <div class="flex items-center gap-2.5 min-w-0">
+                                                <div class="w-8 h-8 rounded-lg bg-sky-100 text-sky-600 flex items-center justify-center shrink-0">
+                                                    <i data-lucide="video" class="w-4 h-4"></i>
+                                                </div>
+                                                <div class="min-w-0">
+                                                    <div class="text-[11px] font-bold text-sky-700">Phỏng vấn Trực tuyến (Google Meet)</div>
+                                                    <div class="text-xs font-mono text-slate-700 truncate" x-text="activeInterview.meetingLink"></div>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-center gap-1.5">
+                                                <button @click="copyMeetLink(activeInterview.meetingLink)" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Copy Link</button>
+                                                <button @click="showToast('Đang kết nối phòng họp trực tuyến Google Meet...')" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold">Vào phòng họp</button>
+                                            </div>
+                                        </div>
+                                    </template>
+
+                                    <template x-if="activeInterview.format === 'offline'">
+                                        <div class="flex items-center gap-3 bg-white p-3 rounded-xl border border-purple-200">
+                                            <div class="w-8 h-8 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center shrink-0">
+                                                <i data-lucide="building-2" class="w-4 h-4"></i>
+                                            </div>
+                                            <div>
+                                                <div class="text-[11px] font-bold text-purple-700">Phỏng vấn Trực tiếp tại Văn phòng</div>
+                                                <div class="text-xs font-bold text-slate-800" x-text="activeInterview.locationRoom"></div>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+
+                                <!-- Candidate Preparation Note Display inside Drawer -->
+                                <div x-show="activeInterview.prepNote" class="pt-2 border-t border-slate-200/80">
+                                    <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200/90 text-xs">
+                                        <div class="font-extrabold text-amber-900 flex items-center gap-1.5 mb-1">
+                                            <i data-lucide="notebook-pen" class="w-3.5 h-3.5 text-amber-600"></i>
+                                            <span>Ghi chú &amp; Dặn dò ứng viên chuẩn bị:</span>
+                                        </div>
+                                        <p class="text-slate-700 leading-relaxed" x-text="activeInterview.prepNote"></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 2. Candidate CV Summary -->
+                            <div class="p-4 rounded-2xl bg-brand-50/50 border border-brand-100 space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-extrabold text-brand-900 flex items-center gap-1.5">
+                                        <i data-lucide="file-text" class="w-4 h-4 text-brand-600"></i>
+                                        <span>Tóm tắt hồ sơ năng lực ứng viên</span>
+                                    </span>
+                                    <button @click="showToast('Đang mở tệp CV PDF của ứng viên ' + activeInterview.candidateName)" class="text-xs font-bold text-brand-600 hover:underline">Xem CV đầy đủ →</button>
+                                </div>
+                                <p class="text-xs text-slate-600 leading-relaxed" x-text="activeInterview.cvSummary"></p>
+                            </div>
+
+                            <!-- 3. 4-Criteria Interview Scorecard -->
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between bg-amber-50/90 border border-amber-200 rounded-2xl p-4">
+                                    <div>
+                                        <div class="text-xs font-extrabold text-amber-900 uppercase">Phiếu chấm điểm phỏng vấn (Scorecard)</div>
+                                        <p class="text-xs text-amber-700 mt-0.5">Nhấp vào số sao để chấm điểm đánh giá sau phỏng vấn</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="text-2xl sm:text-3xl font-extrabold text-amber-600" x-text="getAverageScore(activeInterview)"></span>
+                                        <span class="text-xs font-bold text-amber-700">/ 5.0</span>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-2.5">
+                                    <template x-for="crit in criteriaList" :key="crit.key">
+                                        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                                            <div>
+                                                <div class="font-bold text-slate-800 text-xs sm:text-sm" x-text="crit.label"></div>
+                                                <div class="text-[11px] text-slate-500" x-text="crit.desc"></div>
+                                            </div>
+                                            <div class="flex items-center gap-1">
+                                                <template x-for="star in [1, 2, 3, 4, 5]" :key="star">
+                                                    <button type="button" @click="setScore(activeInterview, crit.key, star)" class="p-0.5 hover:scale-110 transition-transform">
+                                                        <i data-lucide="star" class="w-5 h-5" :class="star <= activeInterview.scores[crit.key] ? 'text-amber-400 fill-amber-400' : 'text-slate-300'"></i>
+                                                    </button>
+                                                </template>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+
+                                <!-- Recommendation Selector -->
+                                <div class="pt-1">
+                                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Kết luận &amp; Đề xuất của Hội đồng phỏng vấn</label>
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                        <button type="button" @click="activeInterview.recommendation = 'offer'; showToast('Đã cập nhật đề xuất: Đề xuất Offer / Chuyển vòng tiếp')" :class="activeInterview.recommendation === 'offer' ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs' : 'bg-white text-slate-700 border-slate-200 hover:bg-emerald-50'" class="py-2.5 px-3 rounded-xl border text-xs font-bold transition-all">
+                                            ✓ Đề xuất Offer / Vòng tiếp
+                                        </button>
+                                        <button type="button" @click="activeInterview.recommendation = 'consider'; showToast('Đã cập nhật đề xuất: Cân nhắc thêm')" :class="activeInterview.recommendation === 'consider' ? 'bg-amber-500 text-white border-amber-500 shadow-xs' : 'bg-white text-slate-700 border-slate-200 hover:bg-amber-50'" class="py-2.5 px-3 rounded-xl border text-xs font-bold transition-all">
+                                            ? Cân nhắc thêm
+                                        </button>
+                                        <button type="button" @click="activeInterview.recommendation = 'reject'; showToast('Đã cập nhật đề xuất: Không đạt')" :class="activeInterview.recommendation === 'reject' ? 'bg-rose-600 text-white border-rose-600 shadow-xs' : 'bg-white text-slate-700 border-slate-200 hover:bg-rose-50'" class="py-2.5 px-3 rounded-xl border text-xs font-bold transition-all">
+                                            ✕ Không đạt
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 4. Interviewer Notes -->
+                            <div class="space-y-2.5">
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Nhận xét chi tiết của Người phỏng vấn</h4>
+                                <textarea x-model="activeInterview.notes" rows="3" placeholder="Ghi nhận điểm mạnh, điểm cần lưu ý hoặc mức lương đề xuất sau phỏng vấn..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:bg-white focus:border-brand-500 outline-none resize-none"></textarea>
+                                <div class="flex justify-end">
+                                    <button type="button" @click="showToast('Đã lưu phiếu đánh giá phỏng vấn của ' + activeInterview.candidateName)" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-xs">
+                                        Lưu kết quả đánh giá
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- 5. 1-Click Email Triggers -->
+                            <div class="pt-2 border-t border-slate-200 space-y-2.5">
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Gửi thông báo Email nhanh cho ứng viên</h4>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                    <button type="button" @click="sendEmailAction(activeInterview, 'Thư mời phỏng vấn')" class="p-2.5 rounded-xl border border-slate-200 hover:border-brand-400 hover:bg-brand-50/60 text-left transition-colors">
+                                        <div class="text-xs font-bold text-slate-800">Gửi thư mời PV</div>
+                                        <div class="text-[10px] text-slate-500">Kèm lịch &amp; link Meet</div>
+                                    </button>
+                                    <button type="button" @click="sendEmailAction(activeInterview, 'Email nhắc lịch phỏng vấn')" class="p-2.5 rounded-xl border border-slate-200 hover:border-amber-400 hover:bg-amber-50/60 text-left transition-colors">
+                                        <div class="text-xs font-bold text-slate-800">Gửi nhắc lịch</div>
+                                        <div class="text-[10px] text-slate-500">Nhắc trước giờ hẹn</div>
+                                    </button>
+                                    <button type="button" @click="sendEmailAction(activeInterview, 'Thư cảm ơn ứng tuyển')" class="p-2.5 rounded-xl border border-slate-200 hover:border-rose-400 hover:bg-rose-50/60 text-left transition-colors">
+                                        <div class="text-xs font-bold text-slate-800">Gửi thư cảm ơn</div>
+                                        <div class="text-[10px] text-slate-500">Lưu Talent Pool</div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Drawer Footer -->
+                        <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end shrink-0">
+                            <button @click="activeInterview = null" class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors">
+                                Đóng
+                            </button>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 8. MODAL: CREATE / RESCHEDULE INTERVIEW ==================== -->
+    <div x-show="scheduleModalOpen" x-cloak class="fixed inset-0 z-50 overflow-y-auto" role="dialog" aria-modal="true">
+        <div @click="scheduleModalOpen = false" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"></div>
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div class="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-6">
+                <!-- Header -->
+                <div class="px-6 py-4 bg-brand-950 text-white flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center">
+                            <i data-lucide="calendar-plus" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base sm:text-lg font-extrabold" x-text="isRescheduling ? 'Dời lịch phỏng vấn ứng viên' : 'Tạo lịch phỏng vấn mới'"></h3>
+                            <p class="text-xs text-brand-200">Tự động đồng bộ Google Meet / Phòng họp và gửi Email mời tham dự</p>
+                        </div>
+                    </div>
+                    <button @click="scheduleModalOpen = false" class="p-1.5 rounded-lg text-brand-200 hover:text-white hover:bg-white/10">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- Form -->
+                <form @submit.prevent="saveSchedule()" class="p-6 space-y-4 max-h-[78vh] overflow-y-auto custom-scrollbar text-sm">
+                    <!-- Candidate Selection Mode -->
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <label class="text-xs font-extrabold uppercase tracking-wider text-slate-700">1. Chọn ứng viên từ hệ thống ATS</label>
+                            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 cursor-pointer">
+                                <input type="checkbox" x-model="scheduleForm.isNewCandidate" class="rounded text-brand-600">
+                                <span>Nhập ứng viên ngoài danh sách</span>
+                            </label>
+                        </div>
+
+                        <template x-if="!scheduleForm.isNewCandidate">
+                            <div>
+                                <select x-model="scheduleForm.selectedCandidateCode" @change="onCandidateSelected()" required class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 outline-none focus:border-brand-600">
+                                    <template x-for="cand in atsCandidates" :key="cand.code">
+                                        <option :value="cand.code" x-text="cand.fullName + ' (' + cand.code + ') — ' + cand.position"></option>
+                                    </template>
+                                </select>
+                            </div>
+                        </template>
+
+                        <template x-if="scheduleForm.isNewCandidate">
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <input type="text" x-model="scheduleForm.candidateName" required placeholder="Họ và tên ứng viên *" class="px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm outline-none focus:border-brand-600">
+                                <input type="tel" x-model="scheduleForm.phone" required placeholder="Số điện thoại *" class="px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm outline-none focus:border-brand-600">
+                                <input type="email" x-model="scheduleForm.email" required placeholder="Email ứng viên *" class="px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm outline-none focus:border-brand-600">
+                            </div>
+                        </template>
+
+                        <!-- Position & Department (Auto-filled) -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-500 mb-1">Vị trí ứng tuyển</label>
+                                <select x-model="scheduleForm.position" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 outline-none">
+                                    <template x-for="pos in positionsList" :key="pos">
+                                        <option :value="pos" x-text="pos"></option>
+                                    </template>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-500 mb-1">Phòng ban</label>
+                                <input type="text" x-model="scheduleForm.department" class="w-full px-3 py-2 bg-slate-100 border border-slate-200 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 outline-none" readonly>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Round & Time -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Vòng phỏng vấn *</label>
+                            <select x-model="scheduleForm.round" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 outline-none focus:bg-white focus:border-brand-600">
+                                <option value="Vòng 1 (HR)">Phỏng vấn Vòng 1 (HR)</option>
+                                <option value="Vòng 2 (Chuyên môn)">Phỏng vấn Chuyên môn (Vòng 2)</option>
+                                <option value="Ban Giám đốc">Phỏng vấn Ban Giám đốc</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Ngày phỏng vấn *</label>
+                            <input type="date" x-model="scheduleForm.date" required class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-800 outline-none focus:bg-white focus:border-brand-600">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Bắt đầu *</label>
+                                <input type="time" x-model="scheduleForm.startTime" required class="w-full px-2.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-800 outline-none focus:bg-white focus:border-brand-600">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Kết thúc *</label>
+                                <input type="time" x-model="scheduleForm.endTime" required class="w-full px-2.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-800 outline-none focus:bg-white focus:border-brand-600">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Format: Online vs Offline -->
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <label class="text-xs font-bold text-slate-800">Hình thức tổ chức phỏng vấn</label>
+                            <div class="flex items-center gap-4 text-xs font-bold">
+                                <label class="flex items-center gap-1.5 cursor-pointer text-sky-700">
+                                    <input type="radio" value="online" x-model="scheduleForm.format" class="text-brand-600">
+                                    <span>Trực tuyến (Google Meet)</span>
+                                </label>
+                                <label class="flex items-center gap-1.5 cursor-pointer text-purple-700">
+                                    <input type="radio" value="offline" x-model="scheduleForm.format" class="text-brand-600">
+                                    <span>Trực tiếp tại Văn phòng</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div x-show="scheduleForm.format === 'online'" class="flex items-center gap-2">
+                            <input type="url" x-model="scheduleForm.meetingLink" class="flex-1 px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm font-mono text-brand-700 outline-none">
+                            <button type="button" @click="regenerateMeetLink()" class="px-3 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-700 text-xs font-bold whitespace-nowrap">
+                                Tạo link mới
+                            </button>
+                        </div>
+
+                        <div x-show="scheduleForm.format === 'offline'" class="space-y-2.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <label class="text-[11px] font-bold text-slate-600">Địa điểm / Phòng họp phỏng vấn</label>
+                                <div class="inline-flex p-0.5 rounded-lg bg-slate-200/70 text-[11px] font-bold">
+                                    <button type="button" @click="scheduleForm.useCustomLocation = false" :class="!scheduleForm.useCustomLocation ? 'bg-white text-brand-700 shadow-2xs' : 'text-slate-600'" class="px-2.5 py-1 rounded-md transition-all">
+                                        Chọn từ danh sách
+                                    </button>
+                                    <button type="button" @click="scheduleForm.useCustomLocation = true" :class="scheduleForm.useCustomLocation ? 'bg-white text-brand-700 shadow-2xs' : 'text-slate-600'" class="px-2.5 py-1 rounded-md transition-all">
+                                        Nhập địa điểm mới
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div x-show="!scheduleForm.useCustomLocation">
+                                <select x-model="scheduleForm.locationRoom" class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-800 outline-none focus:border-brand-600">
+                                    <template x-for="loc in offlineLocationsList" :key="loc">
+                                        <option :value="loc" x-text="loc"></option>
+                                    </template>
+                                </select>
+                            </div>
+
+                            <div x-show="scheduleForm.useCustomLocation" class="space-y-1.5">
+                                <input
+                                    type="text"
+                                    x-model="scheduleForm.customLocationText"
+                                    placeholder="Nhập tên phòng họp, địa chỉ tòa nhà hoặc địa điểm phỏng vấn tùy chỉnh..."
+                                    class="w-full px-3.5 py-2.5 bg-white border border-brand-300 rounded-xl text-xs sm:text-sm text-slate-800 outline-none focus:border-brand-600"
+                                >
+                                <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                                    <span class="text-slate-400">Gợi ý nhanh:</span>
+                                    <template x-for="loc in offlineLocationsList.slice(0, 2)" :key="loc">
+                                        <button type="button" @click="scheduleForm.customLocationText = loc" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-brand-50 text-slate-600 hover:text-brand-700 font-medium truncate max-w-[230px]" x-text="loc"></button>
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Candidate Preparation Note Input + Quick Chips -->
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <label class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                                <i data-lucide="notebook-pen" class="w-4 h-4 text-amber-600"></i>
+                                <span>Ghi chú / Dặn dò ứng viên trước khi đến phỏng vấn</span>
+                            </label>
+                            <span class="text-[11px] text-slate-400">Lưu vào chi tiết &amp; thư mời</span>
+                        </div>
+
+                        <textarea
+                            x-model="scheduleForm.prepNote"
+                            rows="2"
+                            placeholder="VD: Mang theo CV bản cứng, CCCD, laptop cá nhân; có mặt trước 10 phút tại quầy Lễ tân..."
+                            class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-800 focus:border-brand-600 outline-none resize-none leading-relaxed"
+                        ></textarea>
+
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="text-[11px] font-semibold text-slate-500 mr-0.5">Chèn nhanh:</span>
+                            <template x-for="tip in prepNoteSuggestions" :key="tip">
+                                <button
+                                    type="button"
+                                    @click="appendPrepTip(tip)"
+                                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-800 border border-slate-200 hover:border-amber-300 text-[11px] font-semibold transition-colors"
+                                >
+                                    <i data-lucide="plus" class="w-3 h-3"></i>
+                                    <span x-text="tip"></span>
+                                </button>
+                            </template>
+                        </div>
+                    </div>
+
+                    <!-- Multi-select Interviewers via Employee Picker Popup -->
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <label class="text-xs font-bold text-slate-800 block">
+                                    Hội đồng người phỏng vấn (Chọn ít nhất 1 nhân viên) *
+                                </label>
+                                <span class="text-[11px] text-slate-500">Đã chọn <strong class="text-brand-700" x-text="scheduleForm.interviewers.length"></strong> nhân sự tham gia</span>
+                            </div>
+                            <button
+                                type="button"
+                                @click="openStaffPickerModal()"
+                                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-xs transition-all active:scale-95"
+                            >
+                                <i data-lucide="users" class="w-3.5 h-3.5"></i>
+                                <span>Chọn từ DS nhân viên</span>
+                            </button>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2">
+                            <template x-for="empName in scheduleForm.interviewers" :key="empName">
+                                <span class="inline-flex items-center gap-2 pl-2.5 pr-2 py-1.5 rounded-xl bg-white border border-brand-200 text-slate-800 text-xs font-bold shadow-2xs">
+                                    <span class="w-5 h-5 rounded-md bg-brand-600 text-white text-[10px] flex items-center justify-center" x-text="getInitials(empName)"></span>
+                                    <span x-text="empName"></span>
+                                    <button type="button" @click="removeInterviewer(empName)" class="p-0.5 rounded hover:bg-rose-50 text-slate-400 hover:text-rose-600" title="Bỏ chọn">
+                                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                </span>
+                            </template>
+                            <div x-show="scheduleForm.interviewers.length === 0" class="text-xs text-rose-600 font-semibold">
+                                Chưa chọn người phỏng vấn nào. Nhấn "Chọn từ DS nhân viên" để thêm.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Auto Email Checkbox -->
+                    <label class="flex items-center gap-2.5 p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80 cursor-pointer">
+                        <input type="checkbox" x-model="scheduleForm.sendAutoEmail" class="w-4 h-4 rounded text-emerald-600">
+                        <span class="text-xs font-semibold text-emerald-950">
+                            Tự động gửi Email Thư mời phỏng vấn &amp; Calendar Invite cho ứng viên và Hội đồng phỏng vấn
+                        </span>
+                    </label>
+
+                    <!-- Footer -->
+                    <div class="pt-2 flex items-center justify-end gap-2.5">
+                        <button type="button" @click="scheduleModalOpen = false" class="px-4 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 text-xs font-bold">Hủy bỏ</button>
+                        <button type="submit" class="px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold shadow-md">
+                            <span x-text="isRescheduling ? 'Cập nhật lịch phỏng vấn' : 'Xác nhận & Lưu lịch'"></span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 9. POPUP MODAL: EMPLOYEE PICKER FOR INTERVIEW PANEL ==================== -->
+    <div x-show="staffPickerModalOpen" x-cloak class="fixed inset-0 z-[70] overflow-y-auto" role="dialog" aria-modal="true">
+        <div @click="staffPickerModalOpen = false" class="fixed inset-0 bg-slate-950/65 backdrop-blur-xs"></div>
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div class="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+                <!-- Popup Header -->
+                <div class="px-6 py-4 bg-gradient-to-r from-brand-950 to-brand-800 text-white flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-white/15 text-white flex items-center justify-center">
+                            <i data-lucide="users" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-extrabold">Chọn Hội đồng người phỏng vấn</h3>
+                            <p class="text-xs text-brand-200">Chọn một hoặc nhiều nhân sự từ danh sách nhân viên iHRONE</p>
+                        </div>
+                    </div>
+                    <button type="button" @click="staffPickerModalOpen = false" class="p-1.5 rounded-lg text-brand-200 hover:text-white hover:bg-white/10">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- Search & Department Filter -->
+                <div class="p-4 sm:px-6 bg-slate-50 border-b border-slate-200 space-y-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                        <div class="sm:col-span-7 relative">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            <input
+                                type="text"
+                                x-model="staffSearchQuery"
+                                placeholder="Tìm theo mã NV, họ tên, chức vụ..."
+                                class="w-full pl-9 pr-3 py-2 bg-white border border-slate-200 focus:border-brand-600 rounded-xl text-xs sm:text-sm outline-none"
+                            >
+                        </div>
+                        <div class="sm:col-span-5">
+                            <select x-model="staffDeptFilter" class="w-full px-3 py-2 bg-white border border-slate-200 focus:border-brand-600 rounded-xl text-xs sm:text-sm outline-none">
+                                <option value="all">Tất cả phòng ban</option>
+                                <template x-for="dept in staffDepartments" :key="dept">
+                                    <option :value="dept" x-text="dept"></option>
+                                </template>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span class="text-slate-600">
+                            Đang chọn <strong class="text-brand-700" x-text="staffPickerDraft.length"></strong> nhân viên
+                        </span>
+                        <div class="flex items-center gap-2">
+                            <button type="button" @click="selectAllFilteredStaff()" class="px-2.5 py-1 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 font-bold">Chọn tất cả đang lọc</button>
+                            <button type="button" @click="staffPickerDraft = []" class="px-2.5 py-1 rounded-lg bg-slate-200/70 hover:bg-slate-200 text-slate-700 font-bold">Bỏ chọn hết</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Employee Multi-Select List -->
+                <div class="p-4 sm:p-6 max-h-[52vh] overflow-y-auto custom-scrollbar grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <template x-for="emp in filteredStaffDirectory" :key="emp.empCode">
+                        <button
+                            type="button"
+                            @click="toggleDraftInterviewer(emp.name)"
+                            :class="staffPickerDraft.includes(emp.name)
+                                ? 'bg-brand-50 border-brand-500 ring-1 ring-brand-500'
+                                : 'bg-white hover:bg-slate-50 border-slate-200'"
+                            class="p-3 rounded-2xl border text-left transition-all flex items-center justify-between gap-3"
+                        >
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <div :class="staffPickerDraft.includes(emp.name) ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-700'" class="w-9 h-9 rounded-xl font-bold text-xs flex items-center justify-center shrink-0" x-text="getInitials(emp.name)"></div>
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="text-xs sm:text-sm font-extrabold text-slate-900 truncate" x-text="emp.name"></span>
+                                        <span class="text-[10px] font-mono text-slate-400" x-text="emp.empCode"></span>
+                                    </div>
+                                    <div class="text-[11px] text-slate-500 truncate" x-text="emp.role + ' • ' + emp.dept"></div>
+                                </div>
+                            </div>
+                            <div :class="staffPickerDraft.includes(emp.name) ? 'bg-brand-600 border-brand-600 text-white' : 'bg-white border-slate-300 text-transparent'" class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0">
+                                <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                            </div>
+                        </button>
+                    </template>
+                    <div x-show="filteredStaffDirectory.length === 0" class="sm:col-span-2 py-8 text-center text-xs text-slate-400">
+                        Không tìm thấy nhân viên phù hợp với từ khóa.
+                    </div>
+                </div>
+
+                <!-- Popup Footer -->
+                <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2.5">
+                    <button type="button" @click="staffPickerModalOpen = false" class="px-4 py-2 rounded-xl text-slate-600 hover:bg-slate-200/70 text-xs font-bold">Hủy</button>
+                    <button type="button" @click="confirmStaffSelection()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold shadow-sm">
+                        Xác nhận chọn (<span x-text="staffPickerDraft.length"></span> người)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 10. DAY AGENDA POPUP (FOR MONTHLY OVERFLOW) ==================== -->
+    <div x-show="dayAgendaDate !== null" x-cloak class="fixed inset-0 z-[65] overflow-y-auto" role="dialog" aria-modal="true">
+        <div @click="dayAgendaDate = null" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"></div>
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div class="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+                <div class="px-6 py-4 bg-brand-950 text-white flex items-center justify-between">
+                    <div>
+                        <h3 class="text-base font-extrabold" x-text="'Lịch phỏng vấn ngày ' + formatDateVN(dayAgendaDate)"></h3>
+                        <p class="text-xs text-brand-200" x-text="getInterviewsByDate(dayAgendaDate).length + ' lịch hẹn trong ngày'"></p>
+                    </div>
+                    <button type="button" @click="dayAgendaDate = null" class="p-1.5 rounded-lg text-brand-200 hover:text-white hover:bg-white/10">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <div class="p-5 max-h-[60vh] overflow-y-auto custom-scrollbar space-y-2.5">
+                    <template x-for="iv in getInterviewsByDate(dayAgendaDate)" :key="iv.id">
+                        <div @click="dayAgendaDate = null; openDetailDrawer(iv)" class="p-3.5 rounded-2xl border border-slate-200 hover:border-brand-400 hover:bg-brand-50/30 cursor-pointer transition-all flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <div class="text-xs font-extrabold text-brand-700" x-text="iv.startTime + ' – ' + iv.endTime + ' • ' + iv.round"></div>
+                                <div class="text-sm font-bold text-slate-900 truncate mt-0.5" x-text="iv.candidateName"></div>
+                                <div class="text-xs text-slate-500 truncate" x-text="iv.position"></div>
+                            </div>
+                            <span :class="getStatusMeta(iv.status).badgeClass" class="px-2 py-1 rounded-lg border text-[11px] font-bold shrink-0" x-text="getStatusMeta(iv.status).shortLabel"></span>
+                        </div>
+                    </template>
+                </div>
+                <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+                    <button type="button" @click="const d = dayAgendaDate; dayAgendaDate = null; openScheduleModal(d)" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold">+ Tạo lịch ngày này</button>
+                    <button type="button" @click="dayAgendaDate = null" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-800 text-xs font-bold">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div x-show="toast.show" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-3" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 translate-y-3" x-cloak class="fixed bottom-5 right-5 z-[60] flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-medium shadow-2xl border border-slate-700">
+        <div class="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+            <i data-lucide="check" class="w-4 h-4"></i>
+        </div>
+        <span x-text="toast.message"></span>
+    </div>
+
+    <!-- ==================== ALPINE.JS STATE & LOGIC ==================== -->
+    <script>
+        function interviewScheduleApp() {
+            return {
+                sidebarOpen: false,
+                currentLang: 'VI',
+                viewMode: 'list', // 'list' | 'weekly' | 'monthly'
+                todayDate: '2026-12-17', // Thursday, Dec 17, 2026
+                weekOffset: 0, // 0 = 14/12 - 19/12/2026
+                monthCursor: { year: 2026, monthIndex: 11 }, // Dec 2026
+                dayAgendaDate: null,
+                activeInterview: null,
+                scheduleModalOpen: false,
+                staffPickerModalOpen: false,
+                staffPickerDraft: [],
+                staffSearchQuery: '',
+                staffDeptFilter: 'all',
+                isRescheduling: false,
+                editingId: null,
+                toast: {
+                    show: false,
+                    message: ''
+                },
+                filters: {
+                    statusTab: 'all',
+                    keyword: '',
+                    position: 'all',
+                    round: 'all',
+                    format: 'all',
+                    interviewer: 'all'
+                },
+                positionsList: [
+                    'Senior Frontend Developer',
+                    'Senior Business Analyst (HRMS)',
+                    'Chuyên viên C&B',
+                    'Chuyên viên Kinh doanh B2B',
+                    'Kế toán tổng hợp',
+                    'Full-stack Developer (.NET Core)'
+                ],
+                staffDirectory: [
+                    { empCode: 'NV001', name: 'Huỳnh Ngọc Yến', role: 'Talent Acquisition Lead', dept: 'Nhân sự' },
+                    { empCode: 'NV008', name: 'Nguyễn Hoàng Phúc', role: 'Tech Lead / GĐ Khối CNTT', dept: 'Kỹ thuật / IT' },
+                    { empCode: 'NV014', name: 'Trần Thị Nhi', role: 'HR & C&B Specialist', dept: 'Nhân sự & C&B' },
+                    { empCode: 'NV022', name: 'Park Sung Min', role: 'Production & QA Manager', dept: 'Sản xuất & Kỹ thuật' },
+                    { empCode: 'NV002', name: 'Choi Jong Sou', role: 'Giám đốc Điều hành', dept: 'Ban Giám đốc' },
+                    { empCode: 'NV031', name: 'Đặng Quốc Bảo', role: 'B2B Sales Manager', dept: 'Kinh doanh B2B' },
+                    { empCode: 'NV019', name: 'Lê Thị Thu Hà', role: 'Kế toán trưởng', dept: 'Tài chính - Kế toán' },
+                    { empCode: 'NV045', name: 'Lê Minh Quân', role: 'Senior IT Recruiter', dept: 'Nhân sự' }
+                ],
+                offlineLocationsList: [
+                    'Phòng họp Seoul - Tầng 12, Enterprise Tower, TP.HCM',
+                    'Phòng họp Busan - Tầng 12, Enterprise Tower, TP.HCM',
+                    'Phòng họp Keangnam - Tầng 24, Landmark 72, Hà Nội',
+                    'Phòng họp Nhà máy - Lô B12, KCN Amata, Đồng Nai',
+                    'Chi nhánh Đà Nẵng - Tầng 8, Tòa nhà Indochina Riverside, Đà Nẵng'
+                ],
+                prepNoteSuggestions: [
+                    'Mang theo CV bản cứng & CCCD',
+                    'Mang theo Laptop cá nhân',
+                    'Chuẩn bị Portfolio / Case Study',
+                    'Có mặt trước 10 phút tại Lễ tân'
+                ],
+                criteriaList: [
+                    { key: 'tech', label: 'Năng lực chuyên môn', desc: 'Kiến thức nền tảng, xử lý tình huống kỹ thuật & nghiệp vụ' },
+                    { key: 'attitude', label: 'Thái độ & Cầu tiến', desc: 'Tinh thần chủ động, trách nhiệm và sẵn sàng học hỏi' },
+                    { key: 'culture', label: 'Phù hợp văn hóa', desc: 'Sự hòa nhập với môi trường THLOne & tinh thần đồng đội' },
+                    { key: 'language', label: 'Giao tiếp & Ngoại ngữ', desc: 'Khả năng trình bày mạch lạc, đọc hiểu Tiếng Anh / Hàn' }
+                ],
+                atsCandidates: [
+                    { code: 'APP-2026-84921', fullName: 'Lê Hoàng Minh', email: 'hoangminh.dev@gmail.com', phone: '0908 451 229', position: 'Senior Frontend Developer', department: 'Kỹ thuật / IT', aiMatch: 94, avatarBg: 'bg-brand-600' },
+                    { code: 'APP-2026-84918', fullName: 'Nguyễn Thị Thanh Thảo', email: 'thanhthao.hr@gmail.com', phone: '0912 784 310', position: 'Chuyên viên C&B', department: 'Nhân sự & C&B', aiMatch: 91, avatarBg: 'bg-emerald-600' },
+                    { code: 'APP-2026-84910', fullName: 'Phạm Quốc Đạt', email: 'quocdat.ba@outlook.com', phone: '0938 992 104', position: 'Senior Business Analyst (HRMS)', department: 'Sản phẩm / BA', aiMatch: 96, avatarBg: 'bg-indigo-600' },
+                    { code: 'APP-2026-84899', fullName: 'Vũ Đức Mạnh', email: 'ducmanh.sales@gmail.com', phone: '0903 661 882', position: 'Chuyên viên Kinh doanh B2B', department: 'Kinh doanh B2B', aiMatch: 86, avatarBg: 'bg-amber-600' },
+                    { code: 'APP-2026-84892', fullName: 'Đặng Minh Tuấn', email: 'minhtuan.dotnet@gmail.com', phone: '0984 112 779', position: 'Full-stack Developer (.NET Core)', department: 'Kỹ thuật / IT', aiMatch: 88, avatarBg: 'bg-sky-600' },
+                    { code: 'APP-2026-84885', fullName: 'Hoàng Thị Mai Anh', email: 'maianh.ba@gmail.com', phone: '0945 209 441', position: 'Senior Business Analyst (HRMS)', department: 'Sản phẩm / BA', aiMatch: 82, avatarBg: 'bg-purple-600' },
+                    { code: 'APP-2026-84862', fullName: 'Ngô Thành Trung', email: 'thanhtrung.net@gmail.com', phone: '0918 334 908', position: 'Full-stack Developer (.NET Core)', department: 'Kỹ thuật / IT', aiMatch: 92, avatarBg: 'bg-cyan-600' }
+                ],
+                scheduleForm: {
+                    isNewCandidate: false,
+                    selectedCandidateCode: 'APP-2026-84921',
+                    candidateName: 'Lê Hoàng Minh',
+                    email: 'hoangminh.dev@gmail.com',
+                    phone: '0908 451 229',
+                    position: 'Senior Frontend Developer',
+                    department: 'Kỹ thuật / IT',
+                    round: 'Vòng 2 (Chuyên môn)',
+                    date: '2026-12-18',
+                    startTime: '10:00',
+                    endTime: '11:00',
+                    format: 'online',
+                    meetingLink: 'https://meet.google.com/thl-ivw-2026',
+                    useCustomLocation: false,
+                    locationRoom: 'Phòng họp Seoul - Tầng 12, Enterprise Tower, TP.HCM',
+                    customLocationText: '',
+                    prepNote: 'Mang theo CV bản cứng & CCCD; có mặt trước 10 phút tại Lễ tân.',
+                    interviewers: ['Huỳnh Ngọc Yến', 'Nguyễn Hoàng Phúc'],
+                    sendAutoEmail: true
+                },
+                interviews: [
+                    {
+                        id: 1,
+                        candidateCode: 'APP-2026-84921',
+                        candidateName: 'Lê Hoàng Minh',
+                        email: 'hoangminh.dev@gmail.com',
+                        phone: '0908 451 229',
+                        position: 'Senior Frontend Developer',
+                        department: 'Kỹ thuật / IT',
+                        round: 'Vòng 2 (Chuyên môn)',
+                        date: '2026-12-17',
+                        dayLabel: 'Thứ 5',
+                        startTime: '14:00',
+                        endTime: '15:00',
+                        format: 'online',
+                        meetingLink: 'https://meet.google.com/thl-fe-84921',
+                        locationRoom: '',
+                        interviewers: ['Nguyễn Hoàng Phúc', 'Huỳnh Ngọc Yến'],
+                        status: 'confirmed',
+                        aiMatch: 94,
+                        avatarBg: 'bg-brand-600',
+                        scores: { tech: 5, attitude: 5, culture: 4, language: 4 },
+                        recommendation: 'offer',
+                        cvSummary: '4.5 năm phát triển hệ thống Enterprise SaaS & ERP Dashboard bằng ReactJS, TypeScript. Tối ưu hiệu năng bảng dữ liệu 50.000 dòng xuống dưới 120ms.',
+                        notes: 'Ứng viên đã xác nhận tham gia qua Email. Chuẩn bị bài kiểm tra kiến trúc Component & State Management.'
+                    },
+                    {
+                        id: 2,
+                        candidateCode: 'APP-2026-84862',
+                        candidateName: 'Ngô Thành Trung',
+                        email: 'thanhtrung.net@gmail.com',
+                        phone: '0918 334 908',
+                        position: 'Full-stack Developer (.NET Core)',
+                        department: 'Kỹ thuật / IT',
+                        round: 'Vòng 2 (Chuyên môn)',
+                        date: '2026-12-17',
+                        dayLabel: 'Thứ 5',
+                        startTime: '15:30',
+                        endTime: '16:30',
+                        format: 'offline',
+                        meetingLink: '',
+                        locationRoom: 'Phòng họp Seoul - Tầng 12, Enterprise Tower, TP.HCM',
+                        interviewers: ['Nguyễn Hoàng Phúc', 'Park Sung Min'],
+                        status: 'confirmed',
+                        aiMatch: 92,
+                        avatarBg: 'bg-cyan-600',
+                        scores: { tech: 5, attitude: 4, culture: 5, language: 4 },
+                        recommendation: 'offer',
+                        cvSummary: '4 năm xây dựng hệ thống ERP & Kế toán trên nền tảng .NET Core, Microservices và SQL Server. Bài test kỹ thuật đạt 95/100 điểm.',
+                        notes: 'Lễ tân tầng 12 đã được báo trước để tiếp đón ứng viên.'
+                    },
+                    {
+                        id: 3,
+                        candidateCode: 'APP-2026-84892',
+                        candidateName: 'Đặng Minh Tuấn',
+                        email: 'minhtuan.dotnet@gmail.com',
+                        phone: '0984 112 779',
+                        position: 'Full-stack Developer (.NET Core)',
+                        department: 'Kỹ thuật / IT',
+                        round: 'Vòng 1 (HR)',
+                        date: '2026-12-17',
+                        dayLabel: 'Thứ 5',
+                        startTime: '09:30',
+                        endTime: '10:15',
+                        format: 'online',
+                        meetingLink: 'https://meet.google.com/thl-hr-84892',
+                        locationRoom: '',
+                        interviewers: ['Huỳnh Ngọc Yến'],
+                        status: 'completed',
+                        aiMatch: 88,
+                        avatarBg: 'bg-sky-600',
+                        scores: { tech: 4, attitude: 5, culture: 4, language: 4 },
+                        recommendation: 'offer',
+                        cvSummary: '3 năm phát triển Backend .NET 8 và ReactJS, có kinh nghiệm xử lý dữ liệu máy chấm công thời gian thực.',
+                        notes: 'Giao tiếp rõ ràng, định hướng gắn bó sản phẩm HRMS lâu dài. Đề xuất chuyển Vòng 2 với Tech Lead.'
+                    },
+                    {
+                        id: 4,
+                        candidateCode: 'APP-2026-84910',
+                        candidateName: 'Phạm Quốc Đạt',
+                        email: 'quocdat.ba@outlook.com',
+                        phone: '0938 992 104',
+                        position: 'Senior Business Analyst (HRMS)',
+                        department: 'Sản phẩm / BA',
+                        round: 'Ban Giám đốc',
+                        date: '2026-12-16',
+                        dayLabel: 'Thứ 4',
+                        startTime: '10:00',
+                        endTime: '11:00',
+                        format: 'offline',
+                        meetingLink: '',
+                        locationRoom: 'Phòng họp Busan - Tầng 12, Enterprise Tower, TP.HCM',
+                        interviewers: ['Choi Jong Sou', 'Huỳnh Ngọc Yến'],
+                        status: 'completed',
+                        aiMatch: 96,
+                        avatarBg: 'bg-indigo-600',
+                        scores: { tech: 5, attitude: 5, culture: 5, language: 5 },
+                        recommendation: 'offer',
+                        cvSummary: '5 năm làm Product BA cho giải pháp ERP & HRM. Trực tiếp triển khai thành công 12 dự án chấm công & E-Approval cho doanh nghiệp FDI Hàn Quốc.',
+                        notes: 'Giám đốc Choi Jong Sou đánh giá xuất sắc (5.0/5.0). Đề xuất phát hành Offer Letter ngay.'
+                    },
+                    {
+                        id: 5,
+                        candidateCode: 'APP-2026-84918',
+                        candidateName: 'Nguyễn Thị Thanh Thảo',
+                        email: 'thanhthao.hr@gmail.com',
+                        phone: '0912 784 310',
+                        position: 'Chuyên viên C&B',
+                        department: 'Nhân sự & C&B',
+                        round: 'Vòng 2 (Chuyên môn)',
+                        date: '2026-12-18',
+                        dayLabel: 'Thứ 6',
+                        startTime: '09:30',
+                        endTime: '10:30',
+                        format: 'offline',
+                        meetingLink: '',
+                        locationRoom: 'Phòng họp Seoul - Tầng 12, Enterprise Tower, TP.HCM',
+                        interviewers: ['Trần Thị Nhi', 'Huỳnh Ngọc Yến'],
+                        status: 'confirmed',
+                        aiMatch: 91,
+                        avatarBg: 'bg-emerald-600',
+                        scores: { tech: 5, attitude: 5, culture: 5, language: 4 },
+                        recommendation: 'offer',
+                        cvSummary: '3 năm phụ trách trọn gói C&B cho nhà máy 600 nhân sự. Thành thạo quyết toán thuế TNCN, BHXH điện tử và cấu hình công thức lương.',
+                        notes: 'Ứng viên xác nhận có mặt lúc 09:20 sáng Thứ 6.'
+                    },
+                    {
+                        id: 6,
+                        candidateCode: 'APP-2026-84885',
+                        candidateName: 'Hoàng Thị Mai Anh',
+                        email: 'maianh.ba@gmail.com',
+                        phone: '0945 209 441',
+                        position: 'Senior Business Analyst (HRMS)',
+                        department: 'Sản phẩm / BA',
+                        round: 'Vòng 1 (HR)',
+                        date: '2026-12-18',
+                        dayLabel: 'Thứ 6',
+                        startTime: '14:30',
+                        endTime: '15:15',
+                        format: 'online',
+                        meetingLink: 'https://meet.google.com/thl-ba-84885',
+                        locationRoom: '',
+                        interviewers: ['Trần Thị Nhi'],
+                        status: 'pending_confirm',
+                        aiMatch: 82,
+                        avatarBg: 'bg-purple-600',
+                        scores: { tech: 4, attitude: 4, culture: 4, language: 4 },
+                        recommendation: 'consider',
+                        cvSummary: '2.5 năm kinh nghiệm BA trong lĩnh vực cổng thông tin nội bộ doanh nghiệp, thành thạo SRS, Figma và BPMN.',
+                        notes: 'Đã gửi email mời phỏng vấn sáng nay, đang chờ ứng viên xác nhận lịch.'
+                    },
+                    {
+                        id: 7,
+                        candidateCode: 'APP-2026-84899',
+                        candidateName: 'Vũ Đức Mạnh',
+                        email: 'ducmanh.sales@gmail.com',
+                        phone: '0903 661 882',
+                        position: 'Chuyên viên Kinh doanh B2B',
+                        department: 'Kinh doanh B2B',
+                        round: 'Vòng 2 (Chuyên môn)',
+                        date: '2026-12-19',
+                        dayLabel: 'Thứ 7',
+                        startTime: '10:00',
+                        endTime: '11:00',
+                        format: 'online',
+                        meetingLink: 'https://meet.google.com/thl-b2b-84899',
+                        locationRoom: '',
+                        interviewers: ['Huỳnh Ngọc Yến', 'Choi Jong Sou'],
+                        status: 'pending_confirm',
+                        aiMatch: 86,
+                        avatarBg: 'bg-amber-600',
+                        scores: { tech: 4, attitude: 5, culture: 4, language: 4 },
+                        recommendation: 'offer',
+                        cvSummary: '3.5 năm kinh nghiệm bán giải pháp SaaS / ERP cho khách hàng doanh nghiệp tại TP.HCM, đạt 125% KPI doanh số.',
+                        notes: 'Ứng viên chuẩn bị phần Demo thuyết trình giải pháp iHRONE trong 15 phút.'
+                    },
+                    {
+                        id: 8,
+                        candidateCode: 'APP-2026-84870',
+                        candidateName: 'Đỗ Ngọc Hân',
+                        email: 'ngochan.b2b@gmail.com',
+                        phone: '0932 817 553',
+                        position: 'Chuyên viên Kinh doanh B2B',
+                        department: 'Kinh doanh B2B',
+                        round: 'Vòng 1 (HR)',
+                        date: '2026-12-15',
+                        dayLabel: 'Thứ 3',
+                        startTime: '15:00',
+                        endTime: '15:45',
+                        format: 'online',
+                        meetingLink: 'https://meet.google.com/thl-b2b-84870',
+                        locationRoom: '',
+                        interviewers: ['Trần Thị Nhi'],
+                        status: 'cancelled',
+                        aiMatch: 84,
+                        avatarBg: 'bg-rose-600',
+                        scores: { tech: 4, attitude: 4, culture: 4, language: 4 },
+                        recommendation: 'consider',
+                        cvSummary: '2 năm làm Account Executive mảng dịch vụ nhân sự & giải pháp HR Tech.',
+                        notes: 'Ứng viên xin dời lịch sang tuần sau do công tác đột xuất.'
+                    }
+                ],
+
+                initApp() {
+                    if (window.IHRONE_STORE) {
+                        this.interviews = IHRONE_STORE.getInterviews();
+                        this.currentLang = IHRONE_STORE.getLang();
+                        const apps = IHRONE_STORE.getApplications();
+                        if (apps.length) {
+                            this.atsCandidates = apps.map(a => ({
+                                code: a.code,
+                                fullName: a.fullName,
+                                email: a.email,
+                                phone: a.phone,
+                                position: a.position,
+                                department: a.department,
+                                aiMatch: a.aiMatch,
+                                avatarBg: a.avatarBg || 'bg-brand-600'
+                            }));
+                        }
+                    }
+                    if (window.IHRONE_SHELL) {
+                        IHRONE_SHELL.init({ activeMenu: 'interviews' });
+                    }
+                    this.$watch('interviews', (val) => {
+                        if (window.IHRONE_STORE) {
+                            IHRONE_STORE.setInterviews(JSON.parse(JSON.stringify(val)));
+                        }
+                    }, { deep: true });
+                    this.$watch('currentLang', (val) => {
+                        if (window.IHRONE_STORE) {
+                            IHRONE_STORE.setLang(val);
+                            if (window.IHRONE_SHELL) IHRONE_SHELL.refresh();
+                        }
+                    });
+                    this.$nextTick(() => {
+                        if (window.lucide) lucide.createIcons();
+                    });
+                },
+
+                refreshIcons() {
+                    this.$nextTick(() => {
+                        if (window.lucide) lucide.createIcons();
+                    });
+                },
+
+                get interviewersList() {
+                    return this.staffDirectory.map(s => s.name);
+                },
+
+                get staffDepartments() {
+                    return [...new Set(this.staffDirectory.map(s => s.dept))];
+                },
+
+                get filteredStaffDirectory() {
+                    const q = (this.staffSearchQuery || '').trim().toLowerCase();
+                    return this.staffDirectory.filter(s => {
+                        const matchDept = this.staffDeptFilter === 'all' || s.dept === this.staffDeptFilter;
+                        const matchQ = !q ||
+                            s.name.toLowerCase().includes(q) ||
+                            s.empCode.toLowerCase().includes(q) ||
+                            s.role.toLowerCase().includes(q) ||
+                            s.dept.toLowerCase().includes(q);
+                        return matchDept && matchQ;
+                    });
+                },
+
+                toIsoLocal(d) {
+                    const pad = n => String(n).padStart(2, '0');
+                    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+                },
+
+                /* Weekly Grid Navigation (Mon - Sat, supports prev/next week) */
+                get currentWeekDays() {
+                    const baseMonday = new Date(2026, 11, 14 + (this.weekOffset * 7));
+                    const dayNames = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
+                    const pad = n => String(n).padStart(2, '0');
+                    const list = [];
+                    for (let i = 0; i < 6; i++) {
+                        const dt = new Date(baseMonday.getFullYear(), baseMonday.getMonth(), baseMonday.getDate() + i);
+                        list.push({
+                            date: this.toIsoLocal(dt),
+                            dayName: dayNames[i],
+                            displayDate: `${pad(dt.getDate())}/${pad(dt.getMonth() + 1)}/${dt.getFullYear()}`
+                        });
+                    }
+                    return list;
+                },
+
+                get currentWeekRangeText() {
+                    const days = this.currentWeekDays;
+                    if (!days.length) return '';
+                    return `Tuần ${days[0].displayDate} – ${days[days.length - 1].displayDate}`;
+                },
+
+                get currentWeekInterviewsCount() {
+                    const set = new Set(this.currentWeekDays.map(d => d.date));
+                    return this.filteredInterviews.filter(i => set.has(i.date) && i.status !== 'cancelled').length;
+                },
+
+                shiftWeek(delta) {
+                    this.weekOffset += delta;
+                    this.refreshIcons();
+                },
+
+                resetToCurrentWeek() {
+                    this.weekOffset = 0;
+                    this.refreshIcons();
+                },
+
+                /* Monthly Grid Navigation (Mon - Sun 7-column matrix) */
+                get currentMonthTitle() {
+                    return `Tháng ${this.monthCursor.monthIndex + 1}, ${this.monthCursor.year}`;
+                },
+
+                get currentMonthInterviewsCount() {
+                    const prefix = `${this.monthCursor.year}-${String(this.monthCursor.monthIndex + 1).padStart(2, '0')}-`;
+                    return this.filteredInterviews.filter(i => i.date.startsWith(prefix) && i.status !== 'cancelled').length;
+                },
+
+                get monthlyCalendarCells() {
+                    const { year, monthIndex } = this.monthCursor;
+                    const firstOfMonth = new Date(year, monthIndex, 1);
+                    const startOffset = (firstOfMonth.getDay() + 6) % 7;
+                    const gridStart = new Date(year, monthIndex, 1 - startOffset);
+                    const cells = [];
+                    for (let i = 0; i < 42; i++) {
+                        const dt = new Date(gridStart.getFullYear(), gridStart.getMonth(), gridStart.getDate() + i);
+                        cells.push({
+                            date: this.toIsoLocal(dt),
+                            dayNumber: dt.getDate(),
+                            inCurrentMonth: dt.getMonth() === monthIndex
+                        });
+                    }
+                    return cells;
+                },
+
+                shiftMonth(delta) {
+                    const next = new Date(this.monthCursor.year, this.monthCursor.monthIndex + delta, 1);
+                    this.monthCursor = { year: next.getFullYear(), monthIndex: next.getMonth() };
+                    this.refreshIcons();
+                },
+
+                resetToCurrentMonth() {
+                    this.monthCursor = { year: 2026, monthIndex: 11 };
+                    this.refreshIcons();
+                },
+
+                get uiText() {
+                    const dict = {
+                        VI: {
+                            pageTitle: 'Quản lý Lịch Phỏng Vấn',
+                            pageSubtitle: 'Điều phối lịch hẹn phỏng vấn đa vòng, kết nối phòng họp Google Meet và tổng hợp phiếu chấm điểm Hội đồng.'
+                        },
+                        EN: {
+                            pageTitle: 'Interview Schedule Management',
+                            pageSubtitle: 'Coordinate multi-round interviews, sync Google Meet rooms, and manage panel evaluation scorecards.'
+                        },
+                        KR: {
+                            pageTitle: '면접 일정 및 평가 관리',
+                            pageSubtitle: '다단계 면접 일정 조율, 화상 면접 링크 연동 및 면접관 평가표(Scorecard)를 통합 관리합니다.'
+                        }
+                    };
+                    return dict[this.currentLang] || dict.VI;
+                },
+
+                get todayCount() {
+                    return this.interviews.filter(i => i.date === this.todayDate && i.status !== 'cancelled').length;
+                },
+
+                countByStatus(statusKey) {
+                    return this.interviews.filter(i => i.status === statusKey).length;
+                },
+
+                countByRound(roundName) {
+                    return this.interviews.filter(i => i.round === roundName && i.status !== 'cancelled').length;
+                },
+
+                get filteredInterviews() {
+                    return this.interviews.filter(iv => {
+                        if (this.filters.statusTab === 'today' && iv.date !== this.todayDate) return false;
+                        if (['confirmed', 'pending_confirm', 'completed', 'cancelled'].includes(this.filters.statusTab) && iv.status !== this.filters.statusTab) return false;
+
+                        const kw = this.filters.keyword.trim().toLowerCase();
+                        const matchKw = !kw ||
+                            iv.candidateName.toLowerCase().includes(kw) ||
+                            iv.candidateCode.toLowerCase().includes(kw) ||
+                            iv.position.toLowerCase().includes(kw) ||
+                            (iv.locationRoom && iv.locationRoom.toLowerCase().includes(kw)) ||
+                            (iv.prepNote && iv.prepNote.toLowerCase().includes(kw));
+
+                        const matchPos = this.filters.position === 'all' || iv.position === this.filters.position;
+                        const matchRound = this.filters.round === 'all' || iv.round === this.filters.round;
+                        const matchFormat = this.filters.format === 'all' || iv.format === this.filters.format;
+                        const matchInterviewer = this.filters.interviewer === 'all' || iv.interviewers.includes(this.filters.interviewer);
+
+                        return matchKw && matchPos && matchRound && matchFormat && matchInterviewer;
+                    });
+                },
+
+                getInterviewsByDate(dateStr) {
+                    return this.filteredInterviews
+                        .filter(iv => iv.date === dateStr)
+                        .sort((a, b) => a.startTime.localeCompare(b.startTime));
+                },
+
+                hasActiveFilters() {
+                    return this.filters.statusTab !== 'all' ||
+                        this.filters.keyword.trim() !== '' ||
+                        this.filters.position !== 'all' ||
+                        this.filters.round !== 'all' ||
+                        this.filters.format !== 'all' ||
+                        this.filters.interviewer !== 'all';
+                },
+
+                resetFilters() {
+                    this.filters = {
+                        statusTab: 'all',
+                        keyword: '',
+                        position: 'all',
+                        round: 'all',
+                        format: 'all',
+                        interviewer: 'all'
+                    };
+                },
+
+                getInitials(name) {
+                    const parts = (name || '').trim().split(' ');
+                    if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+                    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+                },
+
+                formatDateVN(isoDate) {
+                    if (!isoDate) return '';
+                    const p = isoDate.split('-');
+                    return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : isoDate;
+                },
+
+                getDayLabelFromDate(isoDate) {
+                    if (!isoDate) return 'Trong tuần';
+                    const parts = isoDate.split('-');
+                    if (parts.length !== 3) return 'Trong tuần';
+                    const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+                    const days = ['Chủ nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
+                    return isNaN(dt.getTime()) ? 'Trong tuần' : days[dt.getDay()];
+                },
+
+                getRoundBadgeClass(round) {
+                    if (round === 'Vòng 1 (HR)') return 'bg-sky-50 text-sky-700 border-sky-200';
+                    if (round === 'Vòng 2 (Chuyên môn)') return 'bg-brand-50 text-brand-700 border-brand-200';
+                    return 'bg-purple-50 text-purple-700 border-purple-200';
+                },
+
+                getStatusMeta(status) {
+                    const map = {
+                        confirmed: { label: 'Đã xác nhận', shortLabel: 'Xác nhận', badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+                        pending_confirm: { label: 'Chờ xác nhận', shortLabel: 'Chờ XN', badgeClass: 'bg-amber-50 text-amber-700 border-amber-200' },
+                        completed: { label: 'Hoàn thành PV', shortLabel: 'Hoàn thành', badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
+                        cancelled: { label: 'Đã hủy / Dời lịch', shortLabel: 'Đã hủy', badgeClass: 'bg-rose-50 text-rose-700 border-rose-200' }
+                    };
+                    return map[status] || map.confirmed;
+                },
+
+                getAverageScore(iv) {
+                    const s = iv.scores;
+                    return ((s.tech + s.attitude + s.culture + s.language) / 4).toFixed(1);
+                },
+
+                setScore(iv, key, val) {
+                    iv.scores[key] = val;
+                    this.showToast(`Đã cập nhật điểm đánh giá (${this.getAverageScore(iv)}/5.0)`);
+                    this.$nextTick(() => {
+                        if (window.lucide) lucide.createIcons();
+                    });
+                },
+
+                updateInterviewStatus(iv, newStatus) {
+                    iv.status = newStatus;
+                    this.showToast(`Đã cập nhật trạng thái lịch hẹn của ${iv.candidateName} sang "${this.getStatusMeta(newStatus).label}"`);
+                    this.$nextTick(() => {
+                        if (window.lucide) lucide.createIcons();
+                    });
+                },
+
+                openDetailDrawer(iv) {
+                    this.activeInterview = iv;
+                    this.$nextTick(() => {
+                        if (window.lucide) lucide.createIcons();
+                    });
+                },
+
+                copyMeetLink(link) {
+                    const temp = document.createElement('textarea');
+                    temp.value = link;
+                    document.body.appendChild(temp);
+                    temp.select();
+                    try {
+                        document.execCommand('copy');
+                        this.showToast('Đã sao chép đường dẫn phòng họp Google Meet!');
+                    } catch (e) {
+                        this.showToast('Không thể sao chép liên kết.');
+                    }
+                    document.body.removeChild(temp);
+                },
+
+                sendReminderEmail(iv) {
+                    this.showToast(`Đã gửi lại thư mời & nhắc lịch phỏng vấn tới ${iv.email}`);
+                },
+
+                sendEmailAction(iv, templateLabel) {
+                    this.showToast(`Đã gửi "${templateLabel}" tới ứng viên ${iv.candidateName} (${iv.email})`);
+                },
+
+                cancelInterview(iv) {
+                    iv.status = 'cancelled';
+                    this.showToast(`Đã hủy lịch phỏng vấn của ứng viên ${iv.candidateName}`);
+                },
+
+                regenerateMeetLink() {
+                    const rand = Math.random().toString(36).substring(2, 7);
+                    this.scheduleForm.meetingLink = `https://meet.google.com/thl-${rand}-2026`;
+                },
+
+                onCandidateSelected() {
+                    const cand = this.atsCandidates.find(c => c.code === this.scheduleForm.selectedCandidateCode);
+                    if (cand) {
+                        this.scheduleForm.candidateName = cand.fullName;
+                        this.scheduleForm.email = cand.email;
+                        this.scheduleForm.phone = cand.phone;
+                        this.scheduleForm.position = cand.position;
+                        this.scheduleForm.department = cand.department;
+                    }
+                },
+
+                appendPrepTip(tip) {
+                    const current = (this.scheduleForm.prepNote || '').trim();
+                    if (!current) {
+                        this.scheduleForm.prepNote = tip + '.';
+                    } else if (!current.toLowerCase().includes(tip.toLowerCase())) {
+                        this.scheduleForm.prepNote = `${current.replace(/[.]+$/, '')}; ${tip.toLowerCase()}.`;
+                    }
+                },
+
+                openStaffPickerModal() {
+                    this.staffSearchQuery = '';
+                    this.staffDeptFilter = 'all';
+                    this.staffPickerDraft = [...this.scheduleForm.interviewers];
+                    this.staffPickerModalOpen = true;
+                    this.refreshIcons();
+                },
+
+                toggleDraftInterviewer(name) {
+                    const idx = this.staffPickerDraft.indexOf(name);
+                    if (idx !== -1) {
+                        this.staffPickerDraft.splice(idx, 1);
+                    } else {
+                        this.staffPickerDraft.push(name);
+                    }
+                    this.refreshIcons();
+                },
+
+                selectAllFilteredStaff() {
+                    this.filteredStaffDirectory.forEach(emp => {
+                        if (!this.staffPickerDraft.includes(emp.name)) {
+                            this.staffPickerDraft.push(emp.name);
+                        }
+                    });
+                    this.refreshIcons();
+                },
+
+                confirmStaffSelection() {
+                    if (this.staffPickerDraft.length === 0) {
+                        this.showToast('Vui lòng chọn ít nhất 1 nhân viên vào Hội đồng phỏng vấn!');
+                        return;
+                    }
+                    this.scheduleForm.interviewers = [...this.staffPickerDraft];
+                    this.staffPickerModalOpen = false;
+                    this.showToast(`Đã chọn ${this.scheduleForm.interviewers.length} thành viên Hội đồng phỏng vấn!`);
+                    this.refreshIcons();
+                },
+
+                removeInterviewer(name) {
+                    if (this.scheduleForm.interviewers.length <= 1) {
+                        this.showToast('Cần giữ lại ít nhất 1 người phỏng vấn trong Hội đồng!');
+                        return;
+                    }
+                    this.scheduleForm.interviewers = this.scheduleForm.interviewers.filter(n => n !== name);
+                    this.refreshIcons();
+                },
+
+                openScheduleModal(presetDate = null) {
+                    this.isRescheduling = false;
+                    this.editingId = null;
+                    this.scheduleForm = {
+                        isNewCandidate: false,
+                        selectedCandidateCode: 'APP-2026-84921',
+                        candidateName: 'Lê Hoàng Minh',
+                        email: 'hoangminh.dev@gmail.com',
+                        phone: '0908 451 229',
+                        position: 'Senior Frontend Developer',
+                        department: 'Kỹ thuật / IT',
+                        round: 'Vòng 2 (Chuyên môn)',
+                        date: presetDate || '2026-12-18',
+                        startTime: '10:00',
+                        endTime: '11:00',
+                        format: 'online',
+                        meetingLink: 'https://meet.google.com/thl-ivw-' + Math.floor(100 + Math.random() * 899),
+                        useCustomLocation: false,
+                        locationRoom: this.offlineLocationsList[0],
+                        customLocationText: '',
+                        prepNote: 'Mang theo CV bản cứng & CCCD; có mặt trước 10 phút tại Lễ tân.',
+                        interviewers: ['Huỳnh Ngọc Yến', 'Nguyễn Hoàng Phúc'],
+                        sendAutoEmail: true
+                    };
+                    this.scheduleModalOpen = true;
+                    this.refreshIcons();
+                },
+
+                openRescheduleModal(iv) {
+                    this.isRescheduling = true;
+                    this.editingId = iv.id;
+                    const isPresetLoc = !iv.locationRoom || this.offlineLocationsList.includes(iv.locationRoom);
+                    this.scheduleForm = {
+                        isNewCandidate: false,
+                        selectedCandidateCode: iv.candidateCode,
+                        candidateName: iv.candidateName,
+                        email: iv.email,
+                        phone: iv.phone,
+                        position: iv.position,
+                        department: iv.department,
+                        round: iv.round,
+                        date: iv.date,
+                        startTime: iv.startTime,
+                        endTime: iv.endTime,
+                        format: iv.format,
+                        meetingLink: iv.meetingLink || 'https://meet.google.com/thl-ivw-2026',
+                        useCustomLocation: !isPresetLoc,
+                        locationRoom: isPresetLoc && iv.locationRoom ? iv.locationRoom : this.offlineLocationsList[0],
+                        customLocationText: !isPresetLoc ? iv.locationRoom : '',
+                        prepNote: iv.prepNote || '',
+                        interviewers: [...iv.interviewers],
+                        sendAutoEmail: true
+                    };
+                    this.scheduleModalOpen = true;
+                    this.refreshIcons();
+                },
+
+                saveSchedule() {
+                    if (this.scheduleForm.interviewers.length === 0) {
+                        this.showToast('Vui lòng chọn ít nhất 1 nhân viên trong Hội đồng phỏng vấn!');
+                        return;
+                    }
+
+                    const resolvedOfflineLocation = this.scheduleForm.useCustomLocation
+                        ? ((this.scheduleForm.customLocationText || '').trim() || this.scheduleForm.locationRoom)
+                        : this.scheduleForm.locationRoom;
+
+                    if (this.scheduleForm.format === 'offline' && this.scheduleForm.useCustomLocation && (this.scheduleForm.customLocationText || '').trim()) {
+                        const exists = this.offlineLocationsList.some(l => l.toLowerCase() === this.scheduleForm.customLocationText.trim().toLowerCase());
+                        if (!exists) {
+                            this.offlineLocationsList.unshift(this.scheduleForm.customLocationText.trim());
+                        }
+                    }
+
+                    const candObj = this.atsCandidates.find(c => c.code === this.scheduleForm.selectedCandidateCode);
+                    const code = this.scheduleForm.isNewCandidate
+                        ? 'APP-2026-' + Math.floor(85000 + Math.random() * 9000)
+                        : this.scheduleForm.selectedCandidateCode;
+
+                    const payload = {
+                        candidateCode: code,
+                        candidateName: this.scheduleForm.candidateName,
+                        email: this.scheduleForm.email,
+                        phone: this.scheduleForm.phone,
+                        position: this.scheduleForm.position,
+                        department: this.scheduleForm.department,
+                        round: this.scheduleForm.round,
+                        date: this.scheduleForm.date,
+                        dayLabel: this.getDayLabelFromDate(this.scheduleForm.date),
+                        startTime: this.scheduleForm.startTime,
+                        endTime: this.scheduleForm.endTime,
+                        format: this.scheduleForm.format,
+                        meetingLink: this.scheduleForm.format === 'online' ? this.scheduleForm.meetingLink : '',
+                        locationRoom: this.scheduleForm.format === 'offline' ? resolvedOfflineLocation : '',
+                        prepNote: (this.scheduleForm.prepNote || '').trim(),
+                        interviewers: [...this.scheduleForm.interviewers],
+                        status: 'pending_confirm',
+                        aiMatch: candObj ? candObj.aiMatch : 85,
+                        avatarBg: candObj ? candObj.avatarBg : 'bg-brand-600'
+                    };
+
+                    if (this.isRescheduling && this.editingId) {
+                        const idx = this.interviews.findIndex(i => i.id === this.editingId);
+                        if (idx !== -1) {
+                            this.interviews[idx] = { ...this.interviews[idx], ...payload };
+                        }
+                        this.showToast(`Đã dời lịch phỏng vấn cho ${payload.candidateName} sang ${this.formatDateVN(payload.date)} (${payload.startTime})!`);
+                    } else {
+                        this.interviews.unshift({
+                            id: Date.now(),
+                            ...payload,
+                            scores: { tech: 4, attitude: 4, culture: 4, language: 4 },
+                            recommendation: 'consider',
+                            cvSummary: `Hồ sơ ứng viên ${payload.candidateName} ứng tuyển vị trí ${payload.position} (${payload.department}).`,
+                            notes: 'Lịch phỏng vấn mới được tạo trên hệ thống iHRONE HRMS.'
+                        });
+                        this.showToast(
+                            this.scheduleForm.sendAutoEmail
+                                ? `Đã tạo lịch phỏng vấn & gửi Email mời tới ${payload.candidateName}!`
+                                : `Đã tạo lịch phỏng vấn cho ${payload.candidateName}!`
+                        );
+                    }
+
+                    this.scheduleModalOpen = false;
+                    this.refreshIcons();
+                },
+
+                exportToCSV() {
+                    const headers = ['Mã hồ sơ', 'Ứng viên', 'Email', 'Số điện thoại', 'Vị trí', 'Phòng ban', 'Vòng PV', 'Ngày', 'Giờ bắt đầu', 'Giờ kết thúc', 'Hình thức', 'Địa điểm / Link Meet', 'Ghi chú ứng viên', 'Hội đồng PV', 'Trạng thái'];
+                    const rows = this.filteredInterviews.map(iv => [
+                        iv.candidateCode,
+                        iv.candidateName,
+                        iv.email,
+                        iv.phone,
+                        iv.position,
+                        iv.department,
+                        iv.round,
+                        this.formatDateVN(iv.date),
+                        iv.startTime,
+                        iv.endTime,
+                        iv.format === 'online' ? 'Trực tuyến (Google Meet)' : 'Trực tiếp Văn phòng',
+                        iv.format === 'online' ? iv.meetingLink : iv.locationRoom,
+                        iv.prepNote || '',
+                        iv.interviewers.join(' | '),
+                        this.getStatusMeta(iv.status).label
+                    ]);
+
+                    const csvContent = '\uFEFF' + [headers, ...rows]
+                        .map(row => row.map(val => `"${String(val).replace(/"/g, '""')}"`).join(','))
+                        .join('\n');
+
+                    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.setAttribute('download', 'Lich_Phong_Van_iHRONE_HRMS.csv');
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+
+                    this.showToast(`Đã xuất file Excel/CSV (${this.filteredInterviews.length} lịch phỏng vấn)!`);
+                },
+
+                showToast(msg) {
+                    this.toast.message = msg;
+                    this.toast.show = true;
+                    setTimeout(() => {
+                        this.toast.show = false;
+                    }, 3200);
+                }
+            }
+        }
+    </script>
+</body>
+</html>

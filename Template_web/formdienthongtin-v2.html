@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THLOne Careers | Chi Tiết Tuyển Dụng & Ứng Tuyển Trực Tuyến</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            300: '#a5b4fc',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            800: '#3730a3',
+                            900: '#312e81',
+                            950: '#1e1b4b',
+                        }
+                    },
+                    boxShadow: {
+                        'card': '0 1px 3px 0 rgba(15, 23, 42, 0.05), 0 1px 2px -1px rgba(15, 23, 42, 0.03)',
+                        'soft': '0 12px 35px -10px rgba(79, 70, 229, 0.16)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <style>
+        [x-cloak] { display: none !important; }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-600 selection:text-white" x-data="candidateApplyApp()" x-init="initApp()">
+
+    <!-- ==================== 1. TOP PORTAL NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <!-- Brand Identity -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-700 flex items-center justify-center text-white shadow-md shadow-brand-600/25 group-hover:scale-105 transition-transform">
+                    <i data-lucide="layers" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="font-extrabold text-lg text-slate-900 tracking-tight">THLOne</span>
+                        <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-brand-100 text-brand-700 rounded-md">Careers</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 -mt-0.5">iHRONE Enterprise Recruitment Portal</p>
+                </div>
+            </a>
+
+            <!-- Right Status & Quick Apply CTA -->
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <div class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200/80 text-emerald-700 text-xs font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>Đồng bộ trực tiếp iHRONE ATS</span>
+                </div>
+
+                <button
+                    type="button"
+                    @click="openApplyModal()"
+                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-all active:scale-95"
+                >
+                    <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                    <span>Ứng tuyển ngay</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. JOB POSITION HERO BANNER & SWITCHER ==================== -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-brand-950 via-brand-900 to-indigo-950 text-white border-b border-brand-800">
+        <!-- Ambient Orbs -->
+        <div class="pointer-events-none absolute -right-16 -top-20 w-80 h-80 rounded-full bg-brand-500/20 blur-3xl"></div>
+        <div class="pointer-events-none absolute left-10 -bottom-24 w-72 h-72 rounded-full bg-emerald-500/15 blur-3xl"></div>
+
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+            <!-- Breadcrumb & Position Quick Switcher -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-white/10">
+                <nav class="flex items-center gap-2 text-xs text-brand-200">
+                    <span>THLOne Careers</span>
+                    <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-brand-400"></i>
+                    <span>Cơ hội nghề nghiệp</span>
+                    <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-brand-400"></i>
+                    <span class="text-white font-semibold" x-text="currentJob.title"></span>
+                </nav>
+
+                <!-- Quick Job Switcher -->
+                <div class="flex items-center gap-2">
+                    <label for="quickPositionSwitch" class="text-xs text-brand-200 whitespace-nowrap font-medium">Đổi vị trí tuyển dụng:</label>
+                    <div class="relative flex-1 sm:w-80">
+                        <select
+                            id="quickPositionSwitch"
+                            x-model="form.position"
+                            @change="onPositionChange()"
+                            class="w-full pl-3.5 pr-9 py-2 bg-white/10 hover:bg-white/15 border border-white/20 rounded-xl text-xs sm:text-sm font-bold text-white outline-none focus:border-emerald-400 appearance-none cursor-pointer transition-colors"
+                        >
+                            <template x-for="job in jobOpenings" :key="job.title">
+                                <option :value="job.title" x-text="job.title + ' (' + job.department + ')'" class="bg-slate-900 text-white"></option>
+                            </template>
+                        </select>
+                        <i data-lucide="chevrons-up-down" class="w-4 h-4 text-brand-200 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Selected Job Overview Card -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-8 space-y-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-3 py-1 rounded-lg bg-brand-600/80 border border-brand-400/30 text-white text-xs font-bold" x-text="currentJob.department"></span>
+                        <span class="px-3 py-1 rounded-lg bg-white/10 text-brand-100 text-xs font-semibold" x-text="currentJob.level"></span>
+                        <span class="px-3 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-bold flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                            Đang nhận hồ sơ
+                        </span>
+                    </div>
+
+                    <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white" x-text="currentJob.title"></h1>
+
+                    <p class="text-xs sm:text-sm text-brand-200 leading-relaxed max-w-2xl" x-text="currentJob.summary"></p>
+
+                    <!-- Meta Info Row -->
+                    <div class="pt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm">
+                        <div class="flex items-center gap-2 font-bold text-emerald-400">
+                            <i data-lucide="banknote" class="w-4 h-4"></i>
+                            <span x-text="currentJob.salaryRange"></span>
+                        </div>
+                        <div class="flex items-center gap-1.5 text-brand-100">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-brand-300"></i>
+                            <span x-text="currentJob.location"></span>
+                        </div>
+                        <div class="flex items-center gap-1.5 text-brand-100">
+                            <i data-lucide="clock" class="w-4 h-4 text-brand-300"></i>
+                            <span x-text="currentJob.workMode"></span>
+                        </div>
+                        <div class="flex items-center gap-1.5 text-brand-100">
+                            <i data-lucide="user-check" class="w-4 h-4 text-brand-300"></i>
+                            <span>HR phụ trách: <strong class="text-white" x-text="currentJob.hrPic"></strong></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Apply Trigger & Quick Actions Card -->
+                <div class="lg:col-span-4 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 space-y-3.5">
+                    <div class="space-y-2">
+                        <div class="text-xs font-bold uppercase tracking-wider text-brand-200">Phúc lợi nổi bật</div>
+                        <ul class="space-y-1.5 text-xs text-white/90">
+                            <template x-for="(ben, idx) in currentJob.benefits" :key="idx">
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                                    <span x-text="ben"></span>
+                                </li>
+                            </template>
+                        </ul>
+                    </div>
+
+                    <div class="pt-1 space-y-2.5">
+                        <!-- Primary Apply Button (Opens Popup Form) -->
+                        <button
+                            type="button"
+                            @click="openApplyModal()"
+                            class="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-600/30 transition-all flex items-center justify-center gap-2 active:scale-95"
+                        >
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span>Ứng tuyển vị trí này ngay</span>
+                        </button>
+
+                        <!-- Quick Action: View JD Modal -->
+                        <button
+                            type="button"
+                            @click="jdModalOpen = true; $nextTick(() => lucide.createIcons())"
+                            class="w-full py-2.5 px-4 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/20 font-bold text-xs transition-all flex items-center justify-center gap-2"
+                        >
+                            <i data-lucide="file-text" class="w-4 h-4 text-brand-200"></i>
+                            <span>Xem mô tả công việc (JD)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. JOB ARTICLE / DESCRIPTION MAIN CONTENT ==================== -->
+  
+    <!-- ==================== MODAL 1: POPUP APPLICATION FORM (4-BLOCK FORM) ==================== -->
+    <div x-show="applyModalOpen" x-cloak class="fixed inset-0 z-50 overflow-y-auto" role="dialog" aria-modal="true">
+        <!-- Backdrop -->
+        <div
+            x-show="applyModalOpen"
+            x-transition.opacity
+            @click="applyModalOpen = false"
+            class="fixed inset-0 bg-slate-950/65 backdrop-blur-xs"
+        ></div>
+
+        <!-- Popup Dialog -->
+        <div class="flex min-h-full items-center justify-center p-3 sm:p-6">
+            <div
+                x-show="applyModalOpen"
+                x-transition
+                class="relative w-full max-w-4xl bg-slate-50 rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-4"
+            >
+                <!-- Popup Top Header -->
+                <div class="px-6 py-4 sm:px-8 sm:py-5 bg-gradient-to-r from-brand-950 via-brand-900 to-indigo-950 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <!-- <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold">THLOne Careers Portal</span> -->
+                            <span class="text-xs text-brand-200 font-mono" x-text="'#' + previewCode"></span>
+                        </div>
+                        <h2 class="text-lg sm:text-xl font-extrabold tracking-tight mt-1">
+                            Ứng tuyển: <span class="text-emerald-300" x-text="form.position"></span>
+                        </h2>
+                        <p class="text-xs text-brand-200 mt-0.5" x-text="'Phòng ban: ' + form.department + ' • Địa điểm: ' + currentJob.location"></p>
+                    </div>
+
+                    <!-- 2 Quick Action Buttons Inside Form Popup + Close Button -->
+                    <div class="flex flex-wrap items-center gap-2 self-end sm:self-center">
+                        <button
+                            type="button"
+                            @click="fillSampleCandidate()"
+                            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold shadow-sm transition-all active:scale-95"
+                            title="Tự động điền dữ liệu mẫu gợi ý cách nhập chuẩn"
+                        >
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                            <span>Điền mẫu nhanh</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            @click="jdModalOpen = true; $nextTick(() => lucide.createIcons())"
+                            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/20 text-xs font-bold transition-colors"
+                        >
+                            <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                            <span>Xem mô tả công việc (JD)</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            @click="applyModalOpen = false"
+                            class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors ml-1"
+                            aria-label="Đóng biểu mẫu"
+                        >
+                            <i data-lucide="x" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Scrollable 4-Block Form Body -->
+                <form @submit.prevent="submitApplication()" novalidate>
+                    <div class="p-4 sm:p-7 max-h-[75vh] overflow-y-auto custom-scrollbar space-y-5">
+
+                        <!-- ========== KHỐI 1: THÔNG TIN CÁ NHÂN ========== -->
+                        <section class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-card space-y-4">
+                            <div class="flex items-center justify-between pb-3.5 border-b border-slate-100">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-xl bg-brand-600 text-white font-extrabold text-sm flex items-center justify-center shadow-xs">1</div>
+                                    <div>
+                                        <h3 class="text-base font-extrabold text-slate-900">Thông tin cá nhân</h3>
+                                        <p class="text-xs text-slate-500">Thông tin liên hệ cơ bản đồng bộ vào hồ sơ ứng viên</p>
+                                    </div>
+                                </div>
+                                <span class="text-[11px] font-semibold text-slate-400">Bắt buộc (*)</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <!-- fullName -->
+                                <div class="sm:col-span-2">
+                                    <label class="block text-xs font-bold text-slate-700 mb-1.5">
+                                        Họ và tên ứng viên <span class="text-rose-500">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                        <input
+                                            type="text"
+                                            x-model.trim="form.fullName"
+                                            @input="clearError('fullName')"
+                                            placeholder="Ví dụ: Lê Hoàng Minh"
+                                            :class="errors.fullName ? 'border-rose-400 bg-rose-50/40' : 'border-slate-200 bg-slate-50 focus:bg-white focus:border-brand-600'"
+                                            class="w-full pl-10 pr-4 py-2.5 border rounded-xl text-sm text-slate-900 font-medium outline-none transition-all"
+                                        >
+                                    </div>
+                                    <p x-show="errors.fullName" x-text="errors.fullName" class="text-xs text-rose-600 font-medium mt-1"></p>
+                                </div>
+
+                                <!-- email -->
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1.5">
+                                        Email liên hệ <span class="text-rose-500">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                        <input
+                                            type="email"
+                                            x-model.trim="form.email"
+                                            @input="clearError('email')"
+                                            placeholder="hoangminh.dev@gmail.com"
+                                            :class="errors.email ? 'border-rose-400 bg-rose-50/40' : 'border-slate-200 bg-slate-50 focus:bg-white focus:border-brand-600'"
+                                            class="w-full pl-10 pr-4 py-2.5 border rounded-xl text-sm text-slate-900 outline-none transition-all"
+                                        >
+                                    </div>
+                                    <p x-show="errors.email" x-text="errors.email" class="text-xs text-rose-600 font-medium mt-1"></p>
+                                </div>
+
+                                <!-- phone -->
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1.5">
+                                        Số điện thoại <span class="text-rose-500">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <i data-lucide="phone" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                        <input
+                                            type="tel"
+                                            x-model.trim="form.phone"
+                                            @input="clearError('phone')"
+                                            placeholder="0908 451 229"
+                                            :class="errors.phone ? 'border-rose-400 bg-rose-50/40' : 'border-slate-200 bg-slate-50 focus:bg-white focus:border-brand-600'"
+                                            class="w-full pl-10 pr-4 py-2.5 border rounded-xl text-sm text-slate-900 outline-none transition-all"
+                                        >
+                                    </div>
+                                    <p x-show="errors.phone" x-text="errors.phone" class="text-xs text-rose-600 font-medium mt-1"></p>
+                                </div>
+
+                                <!-- City / Work Region -->
+                                <div class="sm:col-span-2">
+                                    <label class="block text-xs font-bold text-slate-700 mb-1.5">
+                                        Khu vực sinh sống
+                                    </label>
+                                    <div class="relative">
+                                        <i data-lucide="map-pin" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                        <select
+                                            x-model="form.city"
+                                            class="w-full pl-10 pr-9 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:bg-white focus:border-brand-600 outline-none appearance-none cursor-pointer transition-all"
+                                        >
+                                            <option value="TP. Hồ Chí Minh">TP. Hồ Chí Minh (Văn phòng chính - TP. Thủ Đức)</option>
+                                            <option value="Hà Nội">Hà Nội (Chi nhánh Keangnam Landmark 72)</option>
+                                            <option value="Đà Nẵng">Đà Nẵng (Chi nhánh Hải Châu)</option>
+                                            <option value="Đồng Nai / Bình Dương">Đồng Nai / Bình Dương (Khu vực Nhà máy)</option>
+                                            <option value="Remote (Làm việc từ xa)">Remote (Làm việc từ xa toàn quốc)</option>
+                                        </select>
+                                        <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- ========== KHỐI 2: THÔNG TIN ỨNG TUYỂN & KỲ VỌNG ========== -->
+                        <section class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-card space-y-4">
+                            <div class="flex items-center justify-between pb-3.5 border-b border-slate-100">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-xl bg-brand-600 text-white font-extrabold text-sm flex items-center justify-center shadow-xs">2</div>
+                                    <div>
+                                        <h3 class="text-base font-extrabold text-slate-900">Thông tin ứng tuyển & Kỳ vọng</h3>
+                                        <p class="text-xs text-slate-500">Nhập thông tin ứng tuyển</p>
+                                    </div>
+                                </div>
+                                <!-- <span class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 text-[11px] font-bold">
+                                    <i data-lucide="git-merge" class="w-3.5 h-3.5"></i> Auto-Map Phòng ban
+                                </span> -->
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <!-- position -->
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1.5">
+                                        Vị trí ứng tuyển <span class="text-rose-500">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <select
+                                            x-model="form.position"
+                                            @change="onPositionChange(); clearError('position')"
+                                            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 font-semibold focus:bg-white focus:border-brand-600 outline-none appearance-none cursor-pointer transition-all"
+                                        >
+                                            <template x-for="job in jobOpenings" :key="job.title">
+                                                <option :value="job.title" x-text="job.title"></option>
+                                            </template>
+                                        </select>
+                                        <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                    </div>
+                                </div>
+
+                                <!-- department (Auto-mapped read-only badge) -->
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1.5">
+                                        Phòng ban tiếp nhận <span class="text-[11px] font-normal text-brand-600"></span>
+                                    </label>
+                                    <div class="w-full px-3.5 py-2.5 bg-brand-50/70 border border-brand-200/80 rounded-xl text-sm font-bold text-brand-800 flex items-center justify-between">
+                                        <span x-text="form.department"></span>
+                                        <i data-lucide="lock" class="w-3.5 h-3.5 text-brand-500"></i>
+                                    </div>
+                                </div>
+
+                                <!-- experience -->
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1.5">
+                                        Số năm kinh nghiệm <span class="text-rose-500">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <select
+                                            x-model="form.experience"
+                                            @change="clearError('experience')"
+                                            :class="errors.experience ? 'border-rose-400 bg-rose-50/40' : 'border-slate-200 bg-slate-50 focus:bg-white focus:border-brand-600'"
+                                            class="w-full px-3.5 py-2.5 border rounded-xl text-sm text-slate-800 outline-none appearance-none cursor-pointer transition-all"
+                                        >
+                                            <option value="">-- Chọn kinh nghiệm --</option>
+                                            <option value="Dưới 1 năm / Fresher">Dưới 1 năm / Fresher</option>
+                                            <option value="1 năm">1 năm</option>
+                                            <option value="2 năm">2 năm</option>
+                                            <option value="3 năm">3 năm</option>
+                                            <option value="4 năm">4 năm</option>
+                                            <option value="4.5 năm">4.5 năm</option>
+                                            <option value="5+ năm">5+ năm</option>
+                                        </select>
+                                        <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                    </div>
+                                    <p x-show="errors.experience" x-text="errors.experience" class="text-xs text-rose-600 font-medium mt-1"></p>
+                                </div>
+
+                                <!-- expectedSalary -->
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1.5">
+                                        Mức lương kỳ vọng <span class="text-rose-500">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <i data-lucide="banknote" class="w-4 h-4 text-emerald-600 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                        <input
+                                            type="text"
+                                            x-model.trim="form.expectedSalary"
+                                            @input="clearError('expectedSalary')"
+                                            placeholder="Ví dụ: 34 Triệu VNĐ (hoặc 20 Triệu + Hoa hồng)"
+                                            :class="errors.expectedSalary ? 'border-rose-400 bg-rose-50/40' : 'border-slate-200 bg-slate-50 focus:bg-white focus:border-brand-600'"
+                                            class="w-full pl-10 pr-4 py-2.5 border rounded-xl text-sm text-slate-900 font-semibold outline-none transition-all"
+                                        >
+                                    </div>
+                                    <p x-show="errors.expectedSalary" x-text="errors.expectedSalary" class="text-xs text-rose-600 font-medium mt-1"></p>
+                                </div>
+
+                                <!-- availableDate -->
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1.5">
+                                        Ngày có thể nhận việc <span class="text-rose-500">*</span>
+                                    </label>
+                                    <div class="flex items-center gap-2">
+                                        <input
+                                            type="date"
+                                            x-model="form.availableDateRaw"
+                                            @change="syncFormattedAvailableDate(); clearError('availableDate')"
+                                            :disabled="form.canStartImmediately"
+                                            class="flex-1 px-3.5 py-2.5 bg-slate-50 border border-slate-200 disabled:opacity-50 rounded-xl text-sm text-slate-800 focus:bg-white focus:border-brand-600 outline-none transition-all"
+                                        >
+                                        <label class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold cursor-pointer whitespace-nowrap">
+                                            <input type="checkbox" x-model="form.canStartImmediately" @change="syncFormattedAvailableDate(); clearError('availableDate')" class="rounded text-emerald-600">
+                                            <span>Nhận việc ngay</span>
+                                        </label>
+                                    </div>
+                                    <p x-show="errors.availableDate" x-text="errors.availableDate" class="text-xs text-rose-600 font-medium mt-1"></p>
+                                </div>
+
+                                <!-- source -->
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1.5">
+                                        Nguồn biết đến tin tuyển dụng
+                                    </label>
+                                    <div class="relative">
+                                        <select
+                                            x-model="form.source"
+                                            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:bg-white focus:border-brand-600 outline-none appearance-none cursor-pointer transition-all"
+                                        >
+                                            <option value="Careers Portal">Careers Portal (Website chính thức THLOne)</option>
+                                            <option value="LinkedIn">LinkedIn</option>
+                                            <option value="TopCV">TopCV</option>
+                                            <option value="Giới thiệu nội bộ">Giới thiệu nội bộ (Nhân viên THLOne)</option>
+                                        </select>
+                                        <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- ========== KHỐI 3: HỒ SƠ NĂNG LỰC & CV ========== -->
+                        <section class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-card space-y-4">
+                            <div class="flex items-center justify-between pb-3.5 border-b border-slate-100">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-xl bg-brand-600 text-white font-extrabold text-sm flex items-center justify-center shadow-xs">3</div>
+                                    <div>
+                                        <h3 class="text-base font-extrabold text-slate-900">Hồ sơ năng lực & CV</h3>
+                                        <p class="text-xs text-slate-500">Tải lên CV và chọn thẻ kỹ năng chuyên môn</p>
+                                    </div>
+                                </div>
+                                <!-- <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-extrabold">
+                                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                                    AI Match: <span x-text="estimatedAiMatch + '%'"></span> -->
+                                </span>
+                            </div>
+
+                            <!-- Drag & Drop CV Upload -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">
+                                    Tệp CV / Hồ sơ năng lực <span class="text-rose-500">*</span>
+                                </label>
+
+                                <div
+                                    @dragover.prevent="isDragging = true"
+                                    @dragleave.prevent="isDragging = false"
+                                    @drop.prevent="handleFileDrop($event)"
+                                    @click="$refs.cvInput.click()"
+                                    :class="isDragging
+                                        ? 'border-brand-600 bg-brand-50/70'
+                                        : (form.cvFileName
+                                            ? 'border-emerald-400 bg-emerald-50/40'
+                                            : (errors.cvFile ? 'border-rose-400 bg-rose-50/40' : 'border-slate-300 bg-slate-50 hover:bg-slate-100/70'))"
+                                    class="relative border-2 border-dashed rounded-2xl p-5 text-center transition-all cursor-pointer"
+                                >
+                                    <input
+                                        type="file"
+                                        x-ref="cvInput"
+                                        accept=".pdf,.doc,.docx"
+                                        class="hidden"
+                                        @change="handleFileSelect($event)"
+                                    >
+
+                                    <template x-if="!form.cvFileName">
+                                        <div class="space-y-1.5">
+                                            <div class="w-11 h-11 rounded-2xl bg-brand-100 text-brand-600 flex items-center justify-center mx-auto">
+                                                <i data-lucide="upload-cloud" class="w-5 h-5"></i>
+                                            </div>
+                                            <div class="text-sm font-bold text-slate-800">
+                                                Kéo thả tệp CV vào đây hoặc <span class="text-brand-600 underline">chọn từ máy tính</span>
+                                            </div>
+                                            <p class="text-xs text-slate-400">Hỗ trợ định dạng PDF, DOC, DOCX • Dung lượng tối đa 10MB</p>
+                                        </div>
+                                    </template>
+
+                                    <template x-if="form.cvFileName">
+                                        <div @click.stop class="flex items-center justify-between bg-white p-3.5 rounded-xl border border-emerald-200 shadow-xs">
+                                            <div class="flex items-center gap-3 text-left min-w-0">
+                                                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                                                    <i data-lucide="file-check" class="w-5 h-5"></i>
+                                                </div>
+                                                <div class="min-w-0">
+                                                    <div class="text-sm font-bold text-slate-900 truncate" x-text="form.cvFileName"></div>
+                                                    <div class="text-xs text-emerald-600 font-semibold" x-text="form.cvFileSize + ' • Sẵn sàng đồng bộ sang iHRONE ATS'"></div>
+                                                </div>
+                                            </div>
+                                            <button
+                                                type="button"
+                                                @click="removeCvFile()"
+                                                class="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                                                title="Xóa tệp CV"
+                                            >
+                                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                            </button>
+                                        </div>
+                                    </template>
+                                </div>
+                                <p x-show="errors.cvFile" x-text="errors.cvFile" class="text-xs text-rose-600 font-medium mt-1"></p>
+                            </div>
+
+                            <!-- Interactive Skills Tag Input & Position Suggestions -->
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <label class="block text-xs font-bold text-slate-700">
+                                        Thẻ kỹ năng chuyên môn 
+                                    </label>
+                                    <span class="text-[11px] text-slate-400">Nhấn Enter hoặc dấu phẩy để thêm thẻ</span>
+                                </div>
+
+                                <!-- Selected Skill Chips Container -->
+                                <div class="p-2.5 bg-slate-50 border border-slate-200 focus-within:bg-white focus-within:border-brand-600 rounded-xl flex flex-wrap items-center gap-2 transition-all">
+                                    <template x-for="(skill, index) in form.skills" :key="skill">
+                                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-brand-600 text-white text-xs font-semibold shadow-2xs">
+                                            <span x-text="skill"></span>
+                                            <button type="button" @click="removeSkill(index)" class="hover:text-brand-200 transition-colors">
+                                                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                                            </button>
+                                        </span>
+                                    </template>
+
+                                    <input
+                                        type="text"
+                                        x-model="skillInput"
+                                        @keydown.enter.prevent="addSkillFromInput()"
+                                        @keydown.,.prevent="addSkillFromInput()"
+                                        placeholder="Nhập kỹ năng (VD: ReactJS, TypeScript, SQL)..."
+                                        class="flex-1 min-w-[180px] bg-transparent text-sm text-slate-800 placeholder-slate-400 outline-none py-1 px-1.5"
+                                    >
+                                </div>
+
+                                <!-- Suggested Skills for Current Position -->
+                                <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                                    <span class="text-[11px] font-semibold text-slate-500 mr-1">Gợi ý cho vị trí này:</span>
+                                    <template x-for="sug in currentJob.suggestedSkills" :key="sug">
+                                        <button
+                                            type="button"
+                                            @click="toggleSuggestedSkill(sug)"
+                                            :class="form.skills.includes(sug)
+                                                ? 'bg-emerald-50 text-emerald-700 border-emerald-300 font-bold'
+                                                : 'bg-white hover:bg-brand-50 text-slate-600 hover:text-brand-700 border-slate-200'"
+                                            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs transition-colors"
+                                        >
+                                            <i :data-lucide="form.skills.includes(sug) ? 'check' : 'plus'" class="w-3 h-3"></i>
+                                            <span x-text="sug"></span>
+                                        </button>
+                                    </template>
+                                </div>
+                            </div>
+
+                            <!-- cvSummary -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">
+                                    Tóm tắt mục tiêu & Kinh nghiệm nổi bật (<code class="text-brand-600">cvSummary</code>)
+                                </label>
+                                <textarea
+                                    x-model.trim="form.cvSummary"
+                                    rows="3"
+                                    placeholder="Tóm tắt ngắn gọn số năm kinh nghiệm, dự án tiêu biểu, thành tích nổi bật hoặc định hướng phát triển của bạn..."
+                                    class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:bg-white focus:border-brand-600 outline-none transition-all resize-none leading-relaxed"
+                                ></textarea>
+                            </div>
+
+                            <!-- Portfolio / LinkedIn / GitHub URL -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">
+                                    Liên kết Portfolio / LinkedIn / GitHub <span class="text-slate-400 font-normal">(Tùy chọn)</span>
+                                </label>
+                                <div class="relative">
+                                    <i data-lucide="link" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                    <input
+                                        type="url"
+                                        x-model.trim="form.portfolio"
+                                        placeholder="https://linkedin.com/in/your-profile hoặc https://github.com/username"
+                                        class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:bg-white focus:border-brand-600 outline-none transition-all"
+                                    >
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- ========== KHỐI 4: CAM KẾT BẢO MẬT DỮ LIỆU CÁ NHÂN ========== -->
+                        <section class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-card space-y-3.5">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-extrabold text-sm flex items-center justify-center shadow-xs">4</div>
+                                <div>
+                                    <h3 class="text-base font-extrabold text-slate-900">Cam kết bảo mật dữ liệu cá nhân</h3>
+                                    <p class="text-xs text-slate-500">Tuân thủ Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân</p>
+                                </div>
+                            </div>
+
+                            <label
+                                :class="errors.consent ? 'border-rose-400 bg-rose-50/50' : 'border-slate-200 bg-slate-50/80 hover:bg-brand-50/30'"
+                                class="flex items-start gap-3.5 p-4 rounded-xl border cursor-pointer transition-colors"
+                            >
+                                <input
+                                    type="checkbox"
+                                    x-model="form.consent"
+                                    @change="clearError('consent')"
+                                    class="mt-0.5 w-4 h-4 rounded text-brand-600 border-slate-300 focus:ring-brand-600 cursor-pointer"
+                                >
+                                <span class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                    Tôi xác nhận các thông tin cung cấp trên là chính xác và đồng ý cho phép <strong>THLOne</strong> thu thập, lưu trữ và xử lý dữ liệu cá nhân trong hồ sơ ứng tuyển trên hệ thống <strong>iHRONE HRMS</strong> nhằm mục đích đánh giá tuyển dụng theo quy định tại <strong>Nghị định 13/2023/NĐ-CP</strong>. <span class="text-rose-500 font-bold">*</span>
+                                </span>
+                            </label>
+                            <p x-show="errors.consent" x-text="errors.consent" class="text-xs text-rose-600 font-medium"></p>
+                        </section>
+                    </div>
+
+                    <!-- Popup Sticky Footer (Nút Nộp hồ sơ ứng tuyển căn phải) -->
+                    <div class="px-6 py-4 sm:px-8 bg-white border-t border-slate-200 flex items-center justify-end gap-3">
+                        <button
+                            type="button"
+                            @click="applyModalOpen = false"
+                            class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-xs sm:text-sm font-bold transition-colors"
+                        >
+                            Hủy bỏ
+                        </button>
+                        <button
+                            type="submit"
+                            :disabled="isSubmitting"
+                            class="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 disabled:opacity-60 text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-brand-600/25 transition-all active:scale-95"
+                        >
+                            <i data-lucide="loader-2" x-show="isSubmitting" class="w-4 h-4 animate-spin"></i>
+                            <i data-lucide="send" x-show="!isSubmitting" class="w-4 h-4"></i>
+                            <span x-text="isSubmitting ? 'Đang đồng bộ hồ sơ...' : 'Nộp hồ sơ ứng tuyển'"></span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 2: JOB DESCRIPTION (JD) PREVIEW ==================== -->
+    <div x-show="jdModalOpen" x-cloak class="fixed inset-0 z-[60] overflow-y-auto" role="dialog" aria-modal="true">
+        <div @click="jdModalOpen = false" class="fixed inset-0 bg-slate-900/65 backdrop-blur-xs"></div>
+        <div class="flex min-h-full items-center justify-center p-4 sm:p-6">
+            <div class="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-6">
+                <div class="px-6 py-5 bg-gradient-to-r from-brand-950 to-brand-800 text-white flex items-start justify-between gap-4">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded bg-white/15 text-brand-200 text-xs font-bold" x-text="currentJob.department"></span>
+                        <h3 class="text-xl font-extrabold mt-2" x-text="currentJob.title"></h3>
+                        <p class="text-xs text-emerald-300 font-semibold mt-1" x-text="currentJob.salaryRange + ' • ' + currentJob.location"></p>
+                    </div>
+                    <button @click="jdModalOpen = false" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <div class="p-6 max-h-[65vh] overflow-y-auto custom-scrollbar space-y-5 text-sm text-slate-700">
+                    <div>
+                        <h4 class="font-bold text-slate-900 mb-2">Mô tả công việc</h4>
+                        <ul class="space-y-1.5 text-xs sm:text-sm text-slate-600 list-disc pl-5">
+                            <template x-for="(item, i) in currentJob.responsibilities" :key="i">
+                                <li x-text="item"></li>
+                            </template>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold text-slate-900 mb-2">Yêu cầu ứng viên</h4>
+                        <ul class="space-y-1.5 text-xs sm:text-sm text-slate-600 list-disc pl-5">
+                            <template x-for="(req, i) in currentJob.requirements" :key="i">
+                                <li x-text="req"></li>
+                            </template>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold text-slate-900 mb-2">Quyền lợi & Phúc lợi</h4>
+                        <ul class="space-y-1.5 text-xs sm:text-sm text-slate-600 list-disc pl-5">
+                            <template x-for="(ben, i) in currentJob.benefits" :key="i">
+                                <li x-text="ben"></li>
+                            </template>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-3">
+                    <button type="button" @click="jdModalOpen = false" class="px-4 py-2.5 rounded-xl bg-slate-200/80 hover:bg-slate-300/80 text-slate-800 text-xs font-bold">
+                        Đóng
+                    </button>
+                    <button type="button" @click="jdModalOpen = false; openApplyModal()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold flex items-center gap-1.5">
+                        <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                        <span>Ứng tuyển ngay</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 3: SUBMISSION SUCCESS & TRACKING CODE ==================== -->
+    <div x-show="successModalOpen" x-cloak class="fixed inset-0 z-[60] overflow-y-auto" role="dialog" aria-modal="true">
+        <div @click="successModalOpen = false" class="fixed inset-0 bg-slate-900/65 backdrop-blur-xs"></div>
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div class="relative w-full max-w-lg bg-white rounded-3xl p-7 sm:p-8 text-center shadow-2xl border border-slate-200">
+                <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+                </div>
+
+                <h3 class="text-2xl font-extrabold text-slate-900">Nộp hồ sơ thành công!</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                    Hồ sơ của <strong class="text-slate-900" x-text="submittedRecord.fullName"></strong> đã được đồng bộ trực tiếp vào hệ thống <strong>iHRONE HRMS / THLOne ATS</strong>.
+                </p>
+
+                <!-- Tracking Receipt Box -->
+                <div class="mt-5 p-4 rounded-2xl bg-slate-50 border border-slate-200/90 text-left text-xs space-y-2">
+                    <div class="flex items-center justify-between pb-2 border-b border-slate-200/80">
+                        <span class="text-slate-500 font-medium">Mã hồ sơ:</span>
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-mono text-sm font-extrabold text-brand-600" x-text="submittedRecord.code"></span>
+                            <button type="button" @click="copyTrackingCode(submittedRecord.code)" class="p-1 rounded hover:bg-brand-100 text-brand-600" title="Sao chép mã hồ sơ">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Vị trí & Phòng ban:</span>
+                        <span class="font-bold text-slate-800 text-right" x-text="submittedRecord.position + ' (' + submittedRecord.department + ')'"></span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Trạng thái tiếp nhận:</span>
+                        <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-700 font-bold">Mới nộp (new)</span>
+                    </div>
+                    <!-- <div class="flex justify-between">
+                        <span class="text-slate-500">Điểm AI Screening:</span>
+                        <span class="font-extrabold text-emerald-600" x-text="submittedRecord.aiMatch + '%'"></span>
+                    </div> -->
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Chuyên viên HR phụ trách:</span>
+                        <span class="font-semibold text-slate-800" x-text="submittedRecord.hrPic"></span>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex justify-end">
+                    <button
+                        type="button"
+                        @click="resetAfterSubmit()"
+                        class="w-full py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs sm:text-sm shadow-md transition-all"
+                    >
+                        Hoàn tất & Đóng
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div
+        x-show="toast.show"
+        x-transition:enter="transition ease-out duration-200"
+        x-transition:enter-start="opacity-0 translate-y-3"
+        x-transition:enter-end="opacity-100 translate-y-0"
+        x-transition:leave="transition ease-in duration-150"
+        x-transition:leave-start="opacity-100 translate-y-0"
+        x-transition:leave-end="opacity-0 translate-y-3"
+        x-cloak
+        class="fixed bottom-5 right-5 z-[70] flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-medium shadow-2xl border border-slate-700"
+    >
+        <div class="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+            <i data-lucide="check" class="w-4 h-4"></i>
+        </div>
+        <span x-text="toast.message"></span>
+    </div>
+
+    <!-- ==================== ALPINE.JS APPLICATION LOGIC ==================== -->
+    <script>
+        function candidateApplyApp() {
+            return {
+                isDragging: false,
+                isSubmitting: false,
+                applyModalOpen: false,
+                jdModalOpen: false,
+                successModalOpen: false,
+                skillInput: '',
+                previewCode: 'APP-2026-' + Math.floor(85000 + Math.random() * 9999),
+                toast: {
+                    show: false,
+                    message: ''
+                },
+                errors: {},
+                jobOpenings: [
+                    {
+                        title: 'Senior Frontend Developer',
+                        department: 'Kỹ thuật / IT',
+                        level: 'Senior',
+                        location: 'TP.HCM',
+                        workMode: 'Full-time / Hybrid',
+                        salaryRange: '28 - 38 Triệu VNĐ',
+                        hrPic: 'Huỳnh Ngọc Yến',
+                        avatarBg: 'bg-brand-600',
+                        summary: 'Phát triển kiến trúc giao diện Web Portal & Dashboard hiệu năng cao cho hệ thống iHRONE HRMS bằng ReactJS, TypeScript và Tailwind CSS.',
+                        suggestedSkills: ['ReactJS', 'TypeScript', 'Next.js', 'Tailwind CSS', 'Micro-frontends'],
+                        responsibilities: [
+                            'Phát triển và tối ưu hóa các phân hệ giao diện người dùng (UI/UX) trên hệ thống iHRONE HRMS & BizOne.',
+                            'Xây dựng hệ thống Design System tái sử dụng và tối ưu hiệu năng bảng dữ liệu lớn (50.000+ dòng).',
+                            'Phối hợp chặt chẽ với đội ngũ Backend (.NET Core), BA và QA/QC theo quy trình Agile/Scrum.'
+                        ],
+                        requirements: [
+                            'Từ 3.5 năm kinh nghiệm phát triển Frontend với ReactJS và TypeScript.',
+                            'Thành thạo quản lý state, tối ưu hiệu năng trình duyệt và tích hợp RESTful API.',
+                            'Có kinh nghiệm xây dựng sản phẩm B2B SaaS / ERP là điểm cộng lớn.'
+                        ],
+                        benefits: [
+                            'Thu nhập 28 - 38 Triệu VNĐ + Thưởng dự án quý & Lương tháng 13',
+                            'Cấp MacBook Pro / Laptop cấu hình cao, làm việc Hybrid linh hoạt',
+                            'Bảo hiểm sức khỏe PVI Care & Cơ hội đào tạo tại Seoul, Hàn Quốc'
+                        ]
+                    },
+                    {
+                        title: 'Senior Business Analyst (HRMS)',
+                        department: 'Sản phẩm / BA',
+                        level: 'Senior',
+                        location: 'TP.HCM / Hà Nội',
+                        workMode: 'Full-time / Hybrid',
+                        salaryRange: '28 - 42 Triệu VNĐ',
+                        hrPic: 'Huỳnh Ngọc Yến',
+                        avatarBg: 'bg-indigo-600',
+                        summary: 'Khảo sát quy trình, phân tích GAP và thiết kế giải pháp phần mềm Quản trị Nhân sự, Chấm công, Tiền lương & E-Approval cho khách hàng Enterprise.',
+                        suggestedSkills: ['HRMS / Payroll BA', 'BPMN 2.0', 'SQL Server', 'Figma', 'E-Approval'],
+                        responsibilities: [
+                            'Khảo sát nghiệp vụ Nhân sự, Chấm công, Xoay ca và Tính lương tại các doanh nghiệp quy mô 500 - 5.000+ nhân sự.',
+                            'Phân tích GAP, thiết kế luồng quy trình BPMN 2.0, Wireframe trên Figma và viết tài liệu đặc tả SRS.',
+                            'Đồng hành cùng đội Dev/QA trong quá trình phát triển và hướng dẫn khách hàng nghiệm thu UAT.'
+                        ],
+                        requirements: [
+                            'Tối thiểu 3 năm kinh nghiệm BA cho các hệ thống HRMS, HRM, ERP hoặc Kế toán.',
+                            'Am hiểu sâu nghiệp vụ C&B tại Việt Nam (tính lương, thuế TNCN, BHXH, tăng ca).',
+                            'Thành thạo Figma, Draw.io, Jira và truy vấn SQL cơ bản.'
+                        ],
+                        benefits: [
+                            'Thu nhập 28 - 42 Triệu VNĐ + Thưởng nghiệm thu dự án',
+                            'Tài trợ 100% chi phí thi chứng chỉ quốc tế CBAP / PMI-PBA',
+                            'Gói bảo hiểm sức khỏe VIP & Du lịch nghỉ dưỡng hàng năm'
+                        ]
+                    },
+                    {
+                        title: 'Chuyên viên C&B',
+                        department: 'Nhân sự & C&B',
+                        level: 'Middle',
+                        location: 'TP.HCM',
+                        workMode: 'Full-time',
+                        salaryRange: '16 - 22 Triệu VNĐ',
+                        hrPic: 'Trần Thị Nhi',
+                        avatarBg: 'bg-emerald-600',
+                        summary: 'Vận hành công tác chấm công, tính lương, BHXH và thuế TNCN cho quy mô 500+ nhân sự trực tiếp trên nền tảng iHRONE HRMS.',
+                        suggestedSkills: ['Tính lương 500+ NV', 'BHXH & Thuế TNCN', 'Luật Lao động', 'HRMS Admin'],
+                        responsibilities: [
+                            'Quản lý dữ liệu chấm công, phép năm, tăng ca và thực hiện tính lương hàng tháng trên phần mềm iHRONE HRMS.',
+                            'Thực hiện kê khai BHXH, BHYT, BHTN và quyết toán thuế TNCN định kỳ.',
+                            'Soạn thảo hợp đồng lao động, quyết định nhân sự và đảm bảo tuân thủ Luật Lao động.'
+                        ],
+                        requirements: [
+                            'Từ 2 năm kinh nghiệm chuyên sâu mảng C&B tại doanh nghiệp quy mô 200+ nhân sự.',
+                            'Thành thạo Excel nâng cao và phần mềm quản trị nhân sự HRM/ERP.',
+                            'Cẩn trọng, bảo mật thông tin tuyệt đối và giao tiếp khéo léo.'
+                        ],
+                        benefits: [
+                            'Lương cứng 16 - 22 Triệu VNĐ + Thưởng KPI quý & Lương tháng 13',
+                            'Trực tiếp vận hành và đóng góp cải tiến hệ thống HRMS hiện đại',
+                            'Đầy đủ BHXH, bảo hiểm sức khỏe và các hoạt động gắn kết nội bộ'
+                        ]
+                    },
+                    {
+                        title: 'Chuyên viên Kinh doanh B2B',
+                        department: 'Kinh doanh B2B',
+                        level: 'Middle',
+                        location: 'TP.HCM / Hà Nội',
+                        workMode: 'Full-time / Hybrid',
+                        salaryRange: '18 - 45 Triệu VNĐ',
+                        hrPic: 'Huỳnh Ngọc Yến',
+                        avatarBg: 'bg-amber-600',
+                        summary: 'Tư vấn giải pháp phần mềm quản trị nhân sự iHRONE HRMS và văn phòng điện tử BizOne cho khách hàng doanh nghiệp vừa và lớn.',
+                        suggestedSkills: ['B2B Enterprise Sales', 'Tư vấn giải pháp SaaS', 'Đàm phán hợp đồng', 'CRM'],
+                        responsibilities: [
+                            'Tìm kiếm, tiếp cận và phát triển tệp khách hàng doanh nghiệp có nhu cầu chuyển đổi số HR & E-Approval.',
+                            'Phối hợp cùng đội Pre-sales tổ chức Demo giải pháp, lập Proposal và đàm phán ký kết hợp đồng.',
+                            'Chăm sóc và mở rộng dịch vụ cho khách hàng doanh nghiệp hiện hữu.'
+                        ],
+                        requirements: [
+                            'Từ 2 năm kinh nghiệm kinh doanh B2B lĩnh vực phần mềm SaaS, ERP, HRM hoặc dịch vụ CNTT.',
+                            'Kỹ năng giao tiếp, thuyết trình tự tin trước Ban Giám đốc khách hàng.',
+                            'Năng động, chủ động và có khát vọng bứt phá thu nhập.'
+                        ],
+                        benefits: [
+                            'Lương cứng cạnh tranh + Hoa hồng không giới hạn (Thu nhập 25 - 50+ Triệu)',
+                            'Được cung cấp nguồn Marketing Leads chất lượng cao hàng tuần',
+                            'Thưởng nóng hợp đồng & Vinh danh Best Seller cuối năm'
+                        ]
+                    },
+                    {
+                        title: 'Kế toán tổng hợp',
+                        department: 'Tài chính - Kế toán',
+                        level: 'Senior',
+                        location: 'TP.HCM',
+                        workMode: 'Full-time',
+                        salaryRange: '20 - 28 Triệu VNĐ',
+                        hrPic: 'Trần Thị Nhi',
+                        avatarBg: 'bg-teal-600',
+                        summary: 'Quản lý hạch toán kế toán tổng hợp, đối chiếu chi phí nhân sự từ HRMS sang phần mềm kế toán và lập báo cáo tài chính định kỳ.',
+                        suggestedSkills: ['Kế toán thuế VAS', 'MISA / AMnote', 'Báo cáo tài chính', 'Hạch toán lương'],
+                        responsibilities: [
+                            'Hạch toán các nghiệp vụ kinh tế phát sinh, kiểm soát chứng từ và đối chiếu dữ liệu lương từ hệ thống HRMS.',
+                            'Lập báo cáo tài chính định kỳ theo chuẩn mực VAS và thực hiện kê khai, quyết toán thuế.',
+                            'Quản lý công nợ, tài sản cố định và phối hợp kiểm toán định kỳ.'
+                        ],
+                        requirements: [
+                            'Tốt nghiệp Đại học chuyên ngành Kế toán / Kiểm toán; tối thiểu 3 năm kinh nghiệm Kế toán tổng hợp.',
+                            'Thành thạo phần mềm kế toán (AMnote, MISA) và chuẩn mực kế toán Việt Nam.',
+                            'Trung thực, tỉ mỉ và có trách nhiệm cao.'
+                        ],
+                        benefits: [
+                            'Mức lương 20 - 28 Triệu VNĐ + Thưởng cuối năm & Phụ cấp ăn trưa',
+                            'Làm việc từ Thứ 2 đến Thứ 6, nghỉ Thứ 7 & Chủ nhật',
+                            'Bảo hiểm sức khỏe định kỳ và chế độ phúc lợi toàn diện'
+                        ]
+                    },
+                    {
+                        title: 'Full-stack Developer (.NET Core)',
+                        department: 'Kỹ thuật / IT',
+                        level: 'Middle',
+                        location: 'TP.HCM',
+                        workMode: 'Full-time',
+                        salaryRange: '25 - 38 Triệu VNĐ',
+                        hrPic: 'Huỳnh Ngọc Yến',
+                        avatarBg: 'bg-sky-600',
+                        summary: 'Phát triển các phân hệ Backend & Frontend cốt lõi cho hệ thống iHRONE HRMS bằng .NET 8 / C#, MS SQL Server và ReactJS.',
+                        suggestedSkills: ['.NET 8 / C#', 'MS SQL Server', 'ReactJS', 'Redis', 'Docker'],
+                        responsibilities: [
+                            'Thiết kế và phát triển RESTful API hiệu năng cao bằng ASP.NET Core / C# và MS SQL Server.',
+                            'Xây dựng giao diện quản trị mượt mà bằng ReactJS và tối ưu hóa truy vấn dữ liệu lớn.',
+                            'Tích hợp dữ liệu máy chấm công thời gian thực và đảm bảo bảo mật hệ thống.'
+                        ],
+                        requirements: [
+                            'Từ 2.5 năm kinh nghiệm phát triển phần mềm với .NET Core / C# và ReactJS.',
+                            'Nắm vững OOP, Entity Framework Core, tối ưu Stored Procedure SQL Server.',
+                            'Tinh thần chủ động, yêu thích xây dựng sản phẩm Enterprise.'
+                        ],
+                        benefits: [
+                            'Thu nhập 25 - 38 Triệu VNĐ, xét tăng lương 2 lần/năm',
+                            'Thưởng hiệu suất dự án, phụ cấp ăn trưa & gửi xe',
+                            'Môi trường kỹ thuật chuyên sâu, quy trình Agile/Scrum chuẩn mực'
+                        ]
+                    }
+                ],
+                form: {
+                    fullName: '',
+                    email: '',
+                    phone: '',
+                    city: 'TP. Hồ Chí Minh',
+                    position: 'Senior Frontend Developer',
+                    department: 'Kỹ thuật / IT',
+                    experience: '',
+                    expectedSalary: '',
+                    availableDateRaw: '2027-01-02',
+                    canStartImmediately: false,
+                    source: 'Careers Portal',
+                    cvFileName: '',
+                    cvFileSize: '',
+                    skills: ['ReactJS', 'TypeScript'],
+                    cvSummary: '',
+                    portfolio: '',
+                    consent: false
+                },
+                submittedRecord: {},
+
+                initApp() {
+                    this.onPositionChange();
+                    this.$nextTick(() => {
+                        if (window.lucide) lucide.createIcons();
+                    });
+                },
+
+                openApplyModal(autoFillSample = false) {
+                    this.applyModalOpen = true;
+                    if (autoFillSample) {
+                        this.fillSampleCandidate();
+                    }
+                    this.$nextTick(() => {
+                        if (window.lucide) lucide.createIcons();
+                    });
+                },
+
+                get currentJob() {
+                    return this.jobOpenings.find(j => j.title === this.form.position) || this.jobOpenings[0];
+                },
+
+                onPositionChange() {
+                    const job = this.currentJob;
+                    this.form.department = job.department;
+                    if (this.form.skills.length === 0) {
+                        this.form.skills = job.suggestedSkills.slice(0, 2);
+                    }
+                    this.$nextTick(() => {
+                        if (window.lucide) lucide.createIcons();
+                    });
+                },
+
+                get formattedAvailableDate() {
+                    if (this.form.canStartImmediately) return 'Sẵn sàng ngay';
+                    if (!this.form.availableDateRaw) return 'Thỏa thuận';
+                    const parts = this.form.availableDateRaw.split('-');
+                    if (parts.length !== 3) return this.form.availableDateRaw;
+                    return `${parts[2]}/${parts[1]}/${parts[0]}`;
+                },
+
+                syncFormattedAvailableDate() {},
+
+                get estimatedAiMatch() {
+                    let score = 68;
+                    const job = this.currentJob;
+                    const matchedCount = this.form.skills.filter(s =>
+                        job.suggestedSkills.some(js => js.toLowerCase() === s.toLowerCase())
+                    ).length;
+                    score += Math.min(18, matchedCount * 4);
+
+                    if (['3 năm', '4 năm', '4.5 năm', '5+ năm'].includes(this.form.experience)) {
+                        score += 6;
+                    } else if (['1 năm', '2 năm'].includes(this.form.experience)) {
+                        score += 3;
+                    }
+
+                    if (this.form.cvFileName) score += 4;
+                    if (this.form.cvSummary && this.form.cvSummary.length >= 30) score += 3;
+
+                    return Math.min(99, score);
+                },
+
+                addSkillFromInput() {
+                    const raw = this.skillInput.replace(/,/g, '').trim();
+                    if (raw && !this.form.skills.some(s => s.toLowerCase() === raw.toLowerCase())) {
+                        this.form.skills.push(raw);
+                    }
+                    this.skillInput = '';
+                    this.$nextTick(() => {
+                        if (window.lucide) lucide.createIcons();
+                    });
+                },
+
+                toggleSuggestedSkill(skill) {
+                    const idx = this.form.skills.indexOf(skill);
+                    if (idx >= 0) {
+                        this.form.skills.splice(idx, 1);
+                    } else {
+                        this.form.skills.push(skill);
+                    }
+                    this.$nextTick(() => {
+                        if (window.lucide) lucide.createIcons();
+                    });
+                },
+
+                removeSkill(index) {
+                    this.form.skills.splice(index, 1);
+                },
+
+                handleFileSelect(event) {
+                    const file = event.target.files[0];
+                    this.processCvFile(file);
+                },
+
+                handleFileDrop(event) {
+                    this.isDragging = false;
+                    const file = event.dataTransfer.files[0];
+                    this.processCvFile(file);
+                },
+
+                processCvFile(file) {
+                    this.clearError('cvFile');
+                    if (!file) return;
+
+                    const ext = file.name.split('.').pop().toLowerCase();
+                    if (!['pdf', 'doc', 'docx'].includes(ext)) {
+                        this.errors.cvFile = 'Định dạng không hợp lệ. Vui lòng chỉ tải lên tệp PDF, DOC hoặc DOCX.';
+                        return;
+                    }
+
+                    if (file.size > 10 * 1024 * 1024) {
+                        this.errors.cvFile = 'Dung lượng tệp vượt quá 10MB. Vui lòng chọn tệp nhẹ hơn.';
+                        return;
+                    }
+
+                    this.form.cvFileName = file.name;
+                    const sizeKB = Math.round(file.size / 1024);
+                    this.form.cvFileSize = sizeKB > 1024
+                        ? (sizeKB / 1024).toFixed(1) + ' MB'
+                        : sizeKB + ' KB';
+
+                    this.$nextTick(() => {
+                        if (window.lucide) lucide.createIcons();
+                    });
+                },
+
+                removeCvFile() {
+                    this.form.cvFileName = '';
+                    this.form.cvFileSize = '';
+                    if (this.$refs.cvInput) {
+                        this.$refs.cvInput.value = '';
+                    }
+                    this.$nextTick(() => {
+                        if (window.lucide) lucide.createIcons();
+                    });
+                },
+
+                clearError(field) {
+                    if (this.errors[field]) {
+                        delete this.errors[field];
+                    }
+                },
+
+                validateForm() {
+                    this.errors = {};
+
+                    if (!this.form.fullName) {
+                        this.errors.fullName = 'Vui lòng nhập họ và tên đầy đủ của bạn.';
+                    }
+                    if (!this.form.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.form.email)) {
+                        this.errors.email = 'Vui lòng nhập địa chỉ email hợp lệ.';
+                    }
+                    if (!this.form.phone || this.form.phone.replace(/\s+/g, '').length < 9) {
+                        this.errors.phone = 'Vui lòng nhập số điện thoại liên hệ hợp lệ.';
+                    }
+                    if (!this.form.experience) {
+                        this.errors.experience = 'Vui lòng chọn số năm kinh nghiệm làm việc.';
+                    }
+                    if (!this.form.expectedSalary) {
+                        this.errors.expectedSalary = 'Vui lòng nhập mức lương kỳ vọng của bạn.';
+                    }
+                    if (!this.form.canStartImmediately && !this.form.availableDateRaw) {
+                        this.errors.availableDate = 'Vui lòng chọn ngày có thể nhận việc hoặc tích "Nhận việc ngay".';
+                    }
+                    if (!this.form.cvFileName) {
+                        this.errors.cvFile = 'Vui lòng đính kèm tệp CV (PDF, DOC hoặc DOCX) trước khi nộp hồ sơ.';
+                    }
+                    if (!this.form.consent) {
+                        this.errors.consent = 'Bạn cần đồng ý với điều khoản bảo vệ dữ liệu cá nhân theo Nghị định 13/2023/NĐ-CP.';
+                    }
+
+                    return Object.keys(this.errors).length === 0;
+                },
+
+                buildAtsPayload(codeOverride = null) {
+                    const today = new Date();
+                    const dd = String(today.getDate()).padStart(2, '0');
+                    const mm = String(today.getMonth() + 1).padStart(2, '0');
+                    const yyyy = today.getFullYear();
+
+                    return {
+                        id: Date.now(),
+                        code: codeOverride || this.previewCode,
+                        fullName: this.form.fullName || 'Chưa nhập họ tên',
+                        email: this.form.email || '',
+                        phone: this.form.phone || '',
+                        city: this.form.city,
+                        position: this.form.position,
+                        department: this.form.department,
+                        experience: this.form.experience || 'Chưa chọn',
+                        expectedSalary: this.form.expectedSalary || 'Thỏa thuận',
+                        availableDate: this.formattedAvailableDate,
+                        source: this.form.source,
+                        hrPic: this.currentJob.hrPic,
+                        appliedDate: `${dd}/${mm}/${yyyy}`,
+                        aiMatch: this.estimatedAiMatch,
+                        stage: 'new',
+                        skills: [...this.form.skills],
+                        portfolio: this.form.portfolio || null,
+                        cvFile: this.form.cvFileName
+                            ? { fileName: this.form.cvFileName, fileSize: this.form.cvFileSize }
+                            : null,
+                        cvSummary: this.form.cvSummary
+                    };
+                },
+
+                submitApplication() {
+                    if (!this.validateForm()) {
+                        this.showToast('Vui lòng kiểm tra và điền đầy đủ các trường thông tin bắt buộc (*)!');
+                        return;
+                    }
+
+                    this.isSubmitting = true;
+                    setTimeout(() => {
+                        this.isSubmitting = false;
+                        const finalCode = 'APP-2026-' + Math.floor(85000 + Math.random() * 9999);
+                        this.previewCode = finalCode;
+                        this.submittedRecord = this.buildAtsPayload(finalCode);
+                        this.applyModalOpen = false;
+                        this.successModalOpen = true;
+
+                        this.$nextTick(() => {
+                            if (window.lucide) lucide.createIcons();
+                        });
+                    }, 600);
+                },
+
+                fillSampleCandidate() {
+                    const job = this.currentJob;
+                    this.form.fullName = 'Lê Hoàng Minh';
+                    this.form.email = 'hoangminh.dev@gmail.com';
+                    this.form.phone = '0908 451 229';
+                    this.form.city = 'TP. Hồ Chí Minh';
+                    this.form.experience = '4.5 năm';
+                    this.form.expectedSalary = job.salaryRange.split('-')[1]
+                        ? job.salaryRange.split('-')[1].trim()
+                        : '34 Triệu VNĐ';
+                    this.form.availableDateRaw = '2027-01-02';
+                    this.form.canStartImmediately = false;
+                    this.form.source = 'Careers Portal';
+                    this.form.cvFileName = 'CV_Le_Hoang_Minh_2026.pdf';
+                    this.form.cvFileSize = '1.4 MB';
+                    this.form.skills = [...job.suggestedSkills];
+                    this.form.cvSummary = `Có 4.5 năm kinh nghiệm chuyên sâu trong lĩnh vực ${job.department}, từng trực tiếp triển khai các hệ thống Enterprise quy mô lớn và tối ưu hiệu suất vận hành.`;
+                    this.form.portfolio = 'https://linkedin.com/in/le-hoang-minh';
+                    this.form.consent = true;
+                    this.errors = {};
+
+                    this.showToast('Đã điền sẵn dữ liệu ứng viên mẫu gợi ý cách nhập!');
+                    this.$nextTick(() => {
+                        if (window.lucide) lucide.createIcons();
+                    });
+                },
+
+                resetAfterSubmit() {
+                    this.successModalOpen = false;
+                    this.previewCode = 'APP-2026-' + Math.floor(85000 + Math.random() * 9999);
+                    this.form.fullName = '';
+                    this.form.email = '';
+                    this.form.phone = '';
+                    this.form.experience = '';
+                    this.form.expectedSalary = '';
+                    this.form.cvFileName = '';
+                    this.form.cvFileSize = '';
+                    this.form.cvSummary = '';
+                    this.form.portfolio = '';
+                    this.form.consent = false;
+                    this.errors = {};
+                },
+
+                copyTrackingCode(code) {
+                    const temp = document.createElement('textarea');
+                    temp.value = code;
+                    document.body.appendChild(temp);
+                    temp.select();
+                    try {
+                        document.execCommand('copy');
+                        this.showToast(`Đã sao chép mã tra cứu hồ sơ: ${code}`);
+                    } catch (e) {
+                        this.showToast('Không thể sao chép mã.');
+                    }
+                    document.body.removeChild(temp);
+                },
+
+                showToast(msg) {
+                    this.toast.message = msg;
+                    this.toast.show = true;
+                    setTimeout(() => {
+                        this.toast.show = false;
+                    }, 3200);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
