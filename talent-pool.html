@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi" class="scroll-smooth">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -42,12 +43,26 @@
     <script src="js/hrms-shell.js"></script>
 
     <style>
-        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
-        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
     </style>
 </head>
+
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-600 selection:text-white overflow-x-hidden">
 
     <div class="min-h-screen flex">
@@ -57,47 +72,61 @@
         <!-- ==================== 2. MAIN WORKSPACE SHELL ==================== -->
         <div class="flex-1 flex flex-col min-w-0">
             <!-- TOP HEADER BAR (Synced with iHRONE Production UI) -->
-            <header class="sticky top-0 z-30 h-14 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-4">
+            <header
+                class="sticky top-0 z-30 h-14 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-4">
                 <div class="flex items-center gap-3 min-w-0">
-                    <button type="button" data-sidebar-toggle class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Menu">
+                    <button type="button" data-sidebar-toggle
+                        class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Menu">
                         <i data-lucide="menu" class="w-5 h-5"></i>
                     </button>
                     <nav class="flex items-center gap-2 text-xs sm:text-[13px] truncate">
                         <i data-lucide="home" class="w-3.5 h-3.5 text-slate-400 hidden sm:inline"></i>
                         <span class="text-slate-500 font-medium" data-i18n="breadcrumbModule">Tuyển dụng</span>
                         <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-300"></i>
-                        <span class="font-bold text-[#0f5679] truncate" data-i18n="breadcrumbPage">Ngân hàng ứng viên</span>
+                        <span class="font-bold text-[#0f5679] truncate" data-i18n="breadcrumbPage">Ngân hàng ứng
+                            viên</span>
                     </nav>
                 </div>
 
                 <div class="flex items-center gap-2 sm:gap-2.5">
                     <div class="hidden md:flex items-center relative w-56">
-                        <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 pointer-events-none"></i>
-                        <input id="pool-top-search" type="text" placeholder="Tìm ứng viên, kỹ năng..." class="w-full pl-8 pr-3 py-1.5 bg-slate-50 hover:bg-slate-100 focus:bg-white border border-slate-200 focus:border-[#0f5679] rounded-full text-xs text-slate-800 outline-none transition-all">
+                        <i data-lucide="search"
+                            class="w-3.5 h-3.5 text-slate-400 absolute left-3 pointer-events-none"></i>
+                        <input id="pool-top-search" type="text" placeholder="Tìm ứng viên, kỹ năng..."
+                            class="w-full pl-8 pr-3 py-1.5 bg-slate-50 hover:bg-slate-100 focus:bg-white border border-slate-200 focus:border-[#0f5679] rounded-full text-xs text-slate-800 outline-none transition-all">
                     </div>
 
-                    <button type="button" data-shell-ai class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors" title="Trợ lý AI iHRONE">
+                    <button type="button" data-shell-ai
+                        class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors"
+                        title="Trợ lý AI iHRONE">
                         <i data-lucide="sparkles" class="w-4 h-4"></i>
                     </button>
 
-                    <button type="button" data-shell-fullscreen class="hidden sm:inline-flex p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors" title="Toàn màn hình">
+                    <button type="button" data-shell-fullscreen
+                        class="hidden sm:inline-flex p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors"
+                        title="Toàn màn hình">
                         <i data-lucide="maximize" class="w-4 h-4"></i>
                     </button>
 
                     <!-- Language Pill -->
                     <div class="relative" id="lang-menu-wrap">
-                        <button type="button" id="lang-toggle-btn" class="flex items-center gap-1.5 px-3 py-1 rounded-full border border-slate-300 hover:bg-slate-50 text-xs font-medium text-slate-700 transition-colors">
+                        <button type="button" id="lang-toggle-btn"
+                            class="flex items-center gap-1.5 px-3 py-1 rounded-full border border-slate-300 hover:bg-slate-50 text-xs font-medium text-slate-700 transition-colors">
                             <span id="lang-current-label">Tiếng Việt</span>
                             <i data-lucide="globe" class="w-3.5 h-3.5 text-slate-600"></i>
                         </button>
-                        <div id="lang-dropdown" class="hidden absolute right-0 mt-2 w-36 bg-white rounded-xl shadow-xl border border-slate-200 py-1.5 z-50 text-xs">
-                            <button type="button" data-lang="VI" class="w-full px-3.5 py-2 text-left hover:bg-brand-50 flex items-center justify-between font-medium">
+                        <div id="lang-dropdown"
+                            class="hidden absolute right-0 mt-2 w-36 bg-white rounded-xl shadow-xl border border-slate-200 py-1.5 z-50 text-xs">
+                            <button type="button" data-lang="VI"
+                                class="w-full px-3.5 py-2 text-left hover:bg-brand-50 flex items-center justify-between font-medium">
                                 <span>Tiếng Việt</span><span class="lang-check text-brand-600 font-bold">✓</span>
                             </button>
-                            <button type="button" data-lang="EN" class="w-full px-3.5 py-2 text-left hover:bg-brand-50 flex items-center justify-between font-medium">
+                            <button type="button" data-lang="EN"
+                                class="w-full px-3.5 py-2 text-left hover:bg-brand-50 flex items-center justify-between font-medium">
                                 <span>English</span><span class="lang-check text-brand-600 font-bold hidden">✓</span>
                             </button>
-                            <button type="button" data-lang="KR" class="w-full px-3.5 py-2 text-left hover:bg-brand-50 flex items-center justify-between font-medium">
+                            <button type="button" data-lang="KR"
+                                class="w-full px-3.5 py-2 text-left hover:bg-brand-50 flex items-center justify-between font-medium">
                                 <span>한국어</span><span class="lang-check text-brand-600 font-bold hidden">✓</span>
                             </button>
                         </div>
@@ -105,8 +134,11 @@
 
                     <!-- User Profile -->
                     <div class="flex items-center gap-2 pl-2 border-l border-slate-200">
-                        <div class="w-7 h-7 rounded-full bg-[#0f5679] text-white font-bold text-[11px] flex items-center justify-center shrink-0">HY</div>
-                        <span class="hidden sm:inline text-xs font-bold text-slate-800 uppercase tracking-tight">HUỲNH NGỌC YẾN</span>
+                        <div
+                            class="w-7 h-7 rounded-full bg-[#0f5679] text-white font-bold text-[11px] flex items-center justify-center shrink-0">
+                            HY</div>
+                        <span class="hidden sm:inline text-xs font-bold text-slate-800 uppercase tracking-tight">HUỲNH
+                            NGỌC YẾN</span>
                     </div>
                 </div>
             </header>
@@ -115,34 +147,44 @@
             <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1600px] w-full mx-auto space-y-6">
 
                 <!-- Banner Header -->
-                <section class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-white via-[#F5F8FF] to-[#E6EEFF] border border-slate-200/80 shadow-card px-5 py-5 sm:px-7 sm:py-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-                    <div class="pointer-events-none absolute -right-12 -top-12 w-60 h-60 rounded-full bg-brand-400/10 blur-2xl"></div>
+                <section
+                    class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-white via-[#F5F8FF] to-[#E6EEFF] border border-slate-200/80 shadow-card px-5 py-5 sm:px-7 sm:py-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                    <div
+                        class="pointer-events-none absolute -right-12 -top-12 w-60 h-60 rounded-full bg-brand-400/10 blur-2xl">
+                    </div>
 
                     <div class="relative z-10 flex items-start sm:items-center gap-4 min-w-0 max-w-2xl">
-                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-brand-50 border border-brand-100 text-brand-600 flex items-center justify-center shrink-0 shadow-2xs">
+                        <div
+                            class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-brand-50 border border-brand-100 text-brand-600 flex items-center justify-center shrink-0 shadow-2xs">
                             <i data-lucide="database" class="w-6 h-6 sm:w-7 sm:h-7"></i>
                         </div>
                         <div class="min-w-0">
                             <div class="flex flex-wrap items-center gap-2.5">
-                                <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight" data-i18n="heroTitle">Ngân hàng Ứng viên Tiềm năng</h1>
-                                <span class="px-2.5 py-0.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-[11px] font-bold">Talent CRM</span>
+                                <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight"
+                                    data-i18n="heroTitle">Ngân hàng Ứng viên Tiềm năng</h1>
+                                <!-- <span class="px-2.5 py-0.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-[11px] font-bold">Talent CRM</span> -->
                             </div>
                             <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed" data-i18n="heroSubtitle">
-                                Lưu trữ ứng viên chất lượng cao từ các đợt tuyển trước, quản lý ghi chú HR và mời ứng tuyển nhanh vào các đơn đang mở trên ATS.
+                                Lưu trữ ứng viên chất lượng cao từ các đợt tuyển trước, quản lý ghi chú HR và mời ứng
+                                tuyển nhanh vào các đơn đang mở trên ATS.
                             </p>
                         </div>
                     </div>
 
                     <div class="relative z-10 flex items-center justify-end shrink-0">
                         <!-- Bespoke Flat-3D SVG Illustration: Talent Pool Vault, Silver Medalist Badge & Candidate Dossiers -->
-                        <div class="hidden xl:block w-[255px] h-[106px] -my-3.5 shrink-0 pointer-events-none select-none" aria-hidden="true">
-                            <svg viewBox="0 0 306 126" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                        <div class="hidden xl:block w-[255px] h-[106px] -my-3.5 shrink-0 pointer-events-none select-none"
+                            aria-hidden="true">
+                            <svg viewBox="0 0 306 126" fill="none" xmlns="http://www.w3.org/2000/svg"
+                                class="w-full h-full">
                                 <defs>
-                                    <linearGradient id="poolCardFrameGrad" x1="68" y1="16" x2="232" y2="104" gradientUnits="userSpaceOnUse">
+                                    <linearGradient id="poolCardFrameGrad" x1="68" y1="16" x2="232" y2="104"
+                                        gradientUnits="userSpaceOnUse">
                                         <stop offset="0%" stop-color="#0f5679" />
                                         <stop offset="100%" stop-color="#1a6f9c" />
                                     </linearGradient>
-                                    <linearGradient id="poolCardInnerGrad" x1="74" y1="22" x2="226" y2="98" gradientUnits="userSpaceOnUse">
+                                    <linearGradient id="poolCardInnerGrad" x1="74" y1="22" x2="226" y2="98"
+                                        gradientUnits="userSpaceOnUse">
                                         <stop offset="0%" stop-color="#FFFFFF" />
                                         <stop offset="100%" stop-color="#eef6fa" />
                                     </linearGradient>
@@ -155,7 +197,8 @@
                                         <stop offset="100%" stop-color="#F59E0B" />
                                     </linearGradient>
                                     <filter id="poolBannerShadow" x="-10%" y="-10%" width="120%" height="125%">
-                                        <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#052030" flood-opacity="0.14" />
+                                        <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#052030"
+                                            flood-opacity="0.14" />
                                     </filter>
                                 </defs>
 
@@ -164,14 +207,19 @@
                                 <ellipse cx="154" cy="113" rx="88" ry="5" fill="#75b4d6" fill-opacity="0.4" />
 
                                 <!-- Botanical Leaves Accents -->
-                                <path d="M46 102C34 89 32 70 42 56C51 68 53 87 46 102Z" fill="url(#poolLeafTint)" fill-opacity="0.72" />
-                                <path d="M56 104C48 93 49 79 58 70C64 80 63 94 56 104Z" fill="#1a6f9c" fill-opacity="0.62" />
-                                <path d="M262 101C274 87 274 66 262 52C253 66 253 86 262 101Z" fill="url(#poolLeafTint)" fill-opacity="0.78" />
-                                <path d="M251 104C259 93 258 79 249 69C243 79 244 94 251 104Z" fill="#0f5679" fill-opacity="0.62" />
+                                <path d="M46 102C34 89 32 70 42 56C51 68 53 87 46 102Z" fill="url(#poolLeafTint)"
+                                    fill-opacity="0.72" />
+                                <path d="M56 104C48 93 49 79 58 70C64 80 63 94 56 104Z" fill="#1a6f9c"
+                                    fill-opacity="0.62" />
+                                <path d="M262 101C274 87 274 66 262 52C253 66 253 86 262 101Z" fill="url(#poolLeafTint)"
+                                    fill-opacity="0.78" />
+                                <path d="M251 104C259 93 258 79 249 69C243 79 244 94 251 104Z" fill="#0f5679"
+                                    fill-opacity="0.62" />
 
                                 <!-- Main Talent Pool CRM Window -->
                                 <g filter="url(#poolBannerShadow)">
-                                    <rect x="70" y="18" width="166" height="86" rx="12" fill="url(#poolCardFrameGrad)" />
+                                    <rect x="70" y="18" width="166" height="86" rx="12"
+                                        fill="url(#poolCardFrameGrad)" />
                                     <rect x="76" y="24" width="154" height="74" rx="8" fill="url(#poolCardInnerGrad)" />
 
                                     <!-- Top Window Chrome Bar -->
@@ -182,28 +230,34 @@
                                     <rect x="108" y="27.5" width="52" height="4" rx="2" fill="#d5e9f3" />
 
                                     <!-- 3 Talent Cards Grid inside Window -->
-                                    <rect x="83" y="40" width="45" height="53" rx="5" fill="#FFFFFF" stroke="#d5e9f3" stroke-width="1" />
+                                    <rect x="83" y="40" width="45" height="53" rx="5" fill="#FFFFFF" stroke="#d5e9f3"
+                                        stroke-width="1" />
                                     <circle cx="105.5" cy="53" r="7" fill="#eef6fa" />
                                     <circle cx="105.5" cy="51" r="2.6" fill="#0f5679" />
-                                    <path d="M100 58C100 55.8 102.5 54.5 105.5 54.5C108.5 54.5 111 55.8 111 58" fill="#0f5679" />
+                                    <path d="M100 58C100 55.8 102.5 54.5 105.5 54.5C108.5 54.5 111 55.8 111 58"
+                                        fill="#0f5679" />
                                     <rect x="90" y="65" width="31" height="3.2" rx="1.6" fill="#0f5679" />
                                     <rect x="93" y="71" width="25" height="2.8" rx="1.4" fill="#75b4d6" />
                                     <rect x="92" y="81" width="27" height="6" rx="3" fill="#ECFDF5" />
                                     <rect x="97" y="83" width="17" height="2" rx="1" fill="#10B981" />
 
-                                    <rect x="132" y="40" width="45" height="53" rx="5" fill="#FFFFFF" stroke="#add3e7" stroke-width="1" />
+                                    <rect x="132" y="40" width="45" height="53" rx="5" fill="#FFFFFF" stroke="#add3e7"
+                                        stroke-width="1" />
                                     <circle cx="154.5" cy="53" r="7" fill="#FEF3C7" />
                                     <circle cx="154.5" cy="51" r="2.6" fill="#D97706" />
-                                    <path d="M149 58C149 55.8 151.5 54.5 154.5 54.5C157.5 54.5 160 55.8 160 58" fill="#D97706" />
+                                    <path d="M149 58C149 55.8 151.5 54.5 154.5 54.5C157.5 54.5 160 55.8 160 58"
+                                        fill="#D97706" />
                                     <rect x="139" y="65" width="31" height="3.2" rx="1.6" fill="#0f5679" />
                                     <rect x="142" y="71" width="25" height="2.8" rx="1.4" fill="#75b4d6" />
                                     <rect x="141" y="81" width="27" height="6" rx="3" fill="#eef6fa" />
                                     <rect x="146" y="83" width="17" height="2" rx="1" fill="#0f5679" />
 
-                                    <rect x="181" y="40" width="42" height="53" rx="5" fill="#FFFFFF" stroke="#d5e9f3" stroke-width="1" />
+                                    <rect x="181" y="40" width="42" height="53" rx="5" fill="#FFFFFF" stroke="#d5e9f3"
+                                        stroke-width="1" />
                                     <circle cx="202" cy="53" r="7" fill="#ECFDF5" />
                                     <circle cx="202" cy="51" r="2.6" fill="#059669" />
-                                    <path d="M196.5 58C196.5 55.8 199 54.5 202 54.5C205 54.5 207.5 55.8 207.5 58" fill="#059669" />
+                                    <path d="M196.5 58C196.5 55.8 199 54.5 202 54.5C205 54.5 207.5 55.8 207.5 58"
+                                        fill="#059669" />
                                     <rect x="188" y="65" width="28" height="3.2" rx="1.6" fill="#0f5679" />
                                     <rect x="191" y="71" width="22" height="2.8" rx="1.4" fill="#75b4d6" />
                                     <rect x="190" y="81" width="24" height="6" rx="3" fill="#ECFDF5" />
@@ -212,35 +266,47 @@
 
                                 <!-- Floating Left Talent Database Cylinder Stack -->
                                 <g filter="url(#poolBannerShadow)">
-                                    <rect x="38" y="46" width="48" height="54" rx="10" fill="#FFFFFF" stroke="#add3e7" stroke-width="1.5" />
+                                    <rect x="38" y="46" width="48" height="54" rx="10" fill="#FFFFFF" stroke="#add3e7"
+                                        stroke-width="1.5" />
                                     <ellipse cx="62" cy="60" rx="13" ry="4.5" fill="#0f5679" />
-                                    <path d="M49 60V69C49 71.5 54.8 73.5 62 73.5C69.2 73.5 75 71.5 75 69V60" fill="#1a6f9c" />
-                                    <path d="M49 69V78C49 80.5 54.8 82.5 62 82.5C69.2 82.5 75 80.5 75 78V69" fill="#3d90be" />
-                                    <path d="M49 78V87C49 89.5 54.8 91.5 62 91.5C69.2 91.5 75 89.5 75 87V78" fill="#75b4d6" />
+                                    <path d="M49 60V69C49 71.5 54.8 73.5 62 73.5C69.2 73.5 75 71.5 75 69V60"
+                                        fill="#1a6f9c" />
+                                    <path d="M49 69V78C49 80.5 54.8 82.5 62 82.5C69.2 82.5 75 80.5 75 78V69"
+                                        fill="#3d90be" />
+                                    <path d="M49 78V87C49 89.5 54.8 91.5 62 91.5C69.2 91.5 75 89.5 75 87V78"
+                                        fill="#75b4d6" />
                                 </g>
 
                                 <!-- Floating Top-Left 93% AI Match Card -->
                                 <g filter="url(#poolBannerShadow)">
-                                    <rect x="34" y="12" width="54" height="28" rx="8" fill="#FFFFFF" stroke="#d5e9f3" stroke-width="1.2" />
+                                    <rect x="34" y="12" width="54" height="28" rx="8" fill="#FFFFFF" stroke="#d5e9f3"
+                                        stroke-width="1.2" />
                                     <circle cx="49" cy="26" r="8" stroke="#d5e9f3" stroke-width="3" />
-                                    <path d="M49 18A8 8 0 1 1 42 22.5" stroke="#10B981" stroke-width="3" stroke-linecap="round" />
-                                    <text x="61" y="25" fill="#059669" font-family="Roboto, sans-serif" font-size="8.5" font-weight="800">93%</text>
+                                    <path d="M49 18A8 8 0 1 1 42 22.5" stroke="#10B981" stroke-width="3"
+                                        stroke-linecap="round" />
+                                    <text x="61" y="25" fill="#059669" font-family="Roboto, sans-serif" font-size="8.5"
+                                        font-weight="800">93%</text>
                                     <rect x="61" y="28.5" width="19" height="2.8" rx="1.4" fill="#75b4d6" />
                                 </g>
 
                                 <!-- Floating Top-Right Silver Medalist Gold Star Badge -->
                                 <g filter="url(#poolBannerShadow)">
-                                    <rect x="174" y="9" width="76" height="24" rx="12" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.4" />
-                                    <path d="M186 15L187.4 17.9L190.6 18.4L188.3 20.6L188.8 23.8L186 22.3L183.2 23.8L183.7 20.6L181.4 18.4L184.6 17.9L186 15Z" fill="url(#poolGoldGrad)" />
+                                    <rect x="174" y="9" width="76" height="24" rx="12" fill="#FFFFFF" stroke="#FDE68A"
+                                        stroke-width="1.4" />
+                                    <path
+                                        d="M186 15L187.4 17.9L190.6 18.4L188.3 20.6L188.8 23.8L186 22.3L183.2 23.8L183.7 20.6L181.4 18.4L184.6 17.9L186 15Z"
+                                        fill="url(#poolGoldGrad)" />
                                     <rect x="195" y="17.5" width="44" height="3.5" rx="1.75" fill="#0f5679" />
                                     <rect x="195" y="23" width="30" height="2.5" rx="1.25" fill="#F59E0B" />
                                 </g>
 
                                 <!-- Foreground Re-engage / Invite Check Card -->
                                 <g filter="url(#poolBannerShadow)">
-                                    <circle cx="226" cy="76" r="18" fill="#FFFFFF" stroke="#0f5679" stroke-width="3.5" />
+                                    <circle cx="226" cy="76" r="18" fill="#FFFFFF" stroke="#0f5679"
+                                        stroke-width="3.5" />
                                     <circle cx="226" cy="76" r="13" fill="#eef6fa" />
-                                    <path d="M220 76.5L224.2 80.7L232.5 72" stroke="#10B981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                                    <path d="M220 76.5L224.2 80.7L232.5 72" stroke="#10B981" stroke-width="2.6"
+                                        stroke-linecap="round" stroke-linejoin="round" />
                                 </g>
                             </svg>
                         </div>
@@ -258,22 +324,27 @@
 
                         <!-- Right Controls: Action Buttons (Moved from Banner) + View Mode Toggle -->
                         <div class="flex flex-wrap items-center gap-2">
-                            <button type="button" id="btn-export-pool" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold shadow-2xs transition-all whitespace-nowrap">
+                            <button type="button" id="btn-export-pool"
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold shadow-2xs transition-all whitespace-nowrap">
                                 <i data-lucide="download" class="w-3.5 h-3.5 text-emerald-600"></i>
                                 <span>Xuất CSV</span>
                             </button>
-                            <button type="button" id="btn-open-add-pool" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-xs transition-all active:scale-95 whitespace-nowrap">
+                            <button type="button" id="btn-open-add-pool"
+                                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-xs transition-all active:scale-95 whitespace-nowrap">
                                 <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
                                 <span>Thêm vào Talent Pool</span>
                             </button>
 
                             <!-- View Mode Toggle -->
-                            <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/80 text-xs font-bold">
-                                <button type="button" data-view="cards" class="view-toggle-btn px-3 py-1.5 rounded-lg bg-white text-brand-700 shadow-2xs flex items-center gap-1.5">
+                            <div
+                                class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/80 text-xs font-bold">
+                                <button type="button" data-view="cards"
+                                    class="view-toggle-btn px-3 py-1.5 rounded-lg bg-white text-brand-700 shadow-2xs flex items-center gap-1.5">
                                     <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
                                     <span>Thẻ hồ sơ</span>
                                 </button>
-                                <button type="button" data-view="table" class="view-toggle-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 flex items-center gap-1.5">
+                                <button type="button" data-view="table"
+                                    class="view-toggle-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 flex items-center gap-1.5">
                                     <i data-lucide="table-2" class="w-3.5 h-3.5"></i>
                                     <span>Dạng bảng</span>
                                 </button>
@@ -284,10 +355,14 @@
                     <!-- Multi Filters Row -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                         <div class="relative lg:col-span-2">
-                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                            <input id="pool-filter-kw" type="text" placeholder="Tìm theo tên, kỹ năng, mã hồ sơ, vị trí..." class="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-500 rounded-xl text-xs sm:text-sm outline-none">
+                            <i data-lucide="search"
+                                class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            <input id="pool-filter-kw" type="text"
+                                placeholder="Tìm theo tên, kỹ năng, mã hồ sơ, vị trí..."
+                                class="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-500 rounded-xl text-xs sm:text-sm outline-none">
                         </div>
-                        <select id="pool-filter-dept" class="px-3 py-2 bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-500 rounded-xl text-xs sm:text-sm outline-none">
+                        <select id="pool-filter-dept"
+                            class="px-3 py-2 bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-500 rounded-xl text-xs sm:text-sm outline-none">
                             <option value="all">Tất cả Phòng ban</option>
                             <option value="Kỹ thuật / IT">Kỹ thuật / IT</option>
                             <option value="Sản phẩm / BA">Sản phẩm / BA</option>
@@ -296,7 +371,8 @@
                             <option value="Kinh doanh B2B">Kinh doanh B2B</option>
                             <option value="Tài chính - Kế toán">Tài chính - Kế toán</option>
                         </select>
-                        <select id="pool-filter-source" class="px-3 py-2 bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-500 rounded-xl text-xs sm:text-sm outline-none">
+                        <select id="pool-filter-source"
+                            class="px-3 py-2 bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-500 rounded-xl text-xs sm:text-sm outline-none">
                             <option value="all">Tất cả Nguồn</option>
                             <option value="Careers Portal">Careers Portal</option>
                             <option value="LinkedIn">LinkedIn</option>
@@ -305,12 +381,15 @@
                             <option value="Headhunt / Referral">Headhunt / Referral</option>
                         </select>
                         <div class="flex items-center gap-2">
-                            <select id="pool-filter-match" class="flex-1 px-3 py-2 bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-500 rounded-xl text-xs sm:text-sm outline-none">
+                            <select id="pool-filter-match"
+                                class="flex-1 px-3 py-2 bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-500 rounded-xl text-xs sm:text-sm outline-none">
                                 <option value="0">Mọi mức AI Match</option>
                                 <option value="85">AI Match ≥ 85%</option>
                                 <option value="90">AI Match ≥ 90%</option>
                             </select>
-                            <button type="button" id="pool-reset-filters" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold whitespace-nowrap">Đặt lại</button>
+                            <button type="button" id="pool-reset-filters"
+                                class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold whitespace-nowrap">Đặt
+                                lại</button>
                         </div>
                     </div>
                 </section>
@@ -325,7 +404,8 @@
     <div id="pool-drawer" class="hidden fixed inset-0 z-50 overflow-hidden" role="dialog" aria-modal="true">
         <div id="pool-drawer-backdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"></div>
         <div class="fixed inset-y-0 right-0 max-w-full flex pl-10">
-            <div id="pool-drawer-panel" class="w-screen max-w-2xl bg-white shadow-2xl border-l border-slate-200 flex flex-col h-full"></div>
+            <div id="pool-drawer-panel"
+                class="w-screen max-w-2xl bg-white shadow-2xl border-l border-slate-200 flex flex-col h-full"></div>
         </div>
     </div>
 
@@ -333,13 +413,17 @@
     <div id="pool-add-modal" class="hidden fixed inset-0 z-50 overflow-y-auto" role="dialog" aria-modal="true">
         <div id="pool-add-backdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"></div>
         <div class="flex min-h-full items-center justify-center p-4">
-            <div class="relative w-full max-w-xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
-                <div class="px-6 py-4 bg-gradient-to-r from-brand-950 to-brand-800 text-white flex items-center justify-between">
+            <div
+                class="relative w-full max-w-xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+                <div
+                    class="px-6 py-4 bg-gradient-to-r from-brand-950 to-brand-800 text-white flex items-center justify-between">
                     <div>
                         <h3 class="text-base sm:text-lg font-extrabold">Thêm hồ sơ vào Ngân hàng ứng viên</h3>
-                        <p class="text-xs text-brand-200 mt-0.5">Lưu trữ hồ sơ tiềm năng để tái kết nối cho các đợt tuyển sắp tới</p>
+                        <p class="text-xs text-brand-200 mt-0.5">Lưu trữ hồ sơ tiềm năng để tái kết nối cho các đợt
+                            tuyển sắp tới</p>
                     </div>
-                    <button type="button" id="pool-add-close" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+                    <button type="button" id="pool-add-close"
+                        class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">
                         <i data-lucide="x" class="w-5 h-5"></i>
                     </button>
                 </div>
@@ -347,23 +431,28 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                         <div class="sm:col-span-2">
                             <label class="block text-xs font-bold text-slate-700 mb-1">Họ và tên ứng viên *</label>
-                            <input required name="fullName" type="text" placeholder="VD: Trần Minh Khoa" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-600 rounded-xl text-sm outline-none">
+                            <input required name="fullName" type="text" placeholder="VD: Trần Minh Khoa"
+                                class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-600 rounded-xl text-sm outline-none">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-700 mb-1">Email *</label>
-                            <input required name="email" type="email" placeholder="minhkhoa@gmail.com" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-600 rounded-xl text-sm outline-none">
+                            <input required name="email" type="email" placeholder="minhkhoa@gmail.com"
+                                class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-600 rounded-xl text-sm outline-none">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-700 mb-1">Số điện thoại *</label>
-                            <input required name="phone" type="tel" placeholder="0909 123 456" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-600 rounded-xl text-sm outline-none">
+                            <input required name="phone" type="tel" placeholder="0909 123 456"
+                                class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-600 rounded-xl text-sm outline-none">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-700 mb-1">Vị trí mục tiêu *</label>
-                            <input required name="targetRole" type="text" placeholder="VD: Senior Frontend Developer" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-600 rounded-xl text-sm outline-none">
+                            <input required name="targetRole" type="text" placeholder="VD: Senior Frontend Developer"
+                                class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 focus:bg-white focus:border-brand-600 rounded-xl text-sm outline-none">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-700 mb-1">Phòng ban</label>
-                            <select name="department" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none">
+                            <select name="department"
+                                class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none">
                                 <option value="Kỹ thuật / IT">Kỹ thuật / IT</option>
                                 <option value="Sản phẩm / BA">Sản phẩm / BA</option>
                                 <option value="Nhân sự & C&B">Nhân sự &amp; C&amp;B</option>
@@ -373,12 +462,15 @@
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">Kinh nghiệm &amp; Lương kỳ vọng</label>
-                            <input name="experience" type="text" value="3 năm" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Kinh nghiệm &amp; Lương kỳ
+                                vọng</label>
+                            <input name="experience" type="text" value="3 năm"
+                                class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-700 mb-1">Phân loại Pool</label>
-                            <select name="poolStatus" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none">
+                            <select name="poolStatus"
+                                class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none">
                                 <option value="ready_now">Sẵn sàng ngay</option>
                                 <option value="silver_medalist">Silver Medalist (Ứng viên Á quân)</option>
                                 <option value="passive">Ứng viên thụ động (Passive)</option>
@@ -386,17 +478,23 @@
                             </select>
                         </div>
                         <div class="sm:col-span-2">
-                            <label class="block text-xs font-bold text-slate-700 mb-1">Kỹ năng nổi bật (cách nhau dấu phẩy)</label>
-                            <input name="skills" type="text" placeholder="ReactJS, TypeScript, .NET Core, SQL" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Kỹ năng nổi bật (cách nhau dấu
+                                phẩy)</label>
+                            <input name="skills" type="text" placeholder="ReactJS, TypeScript, .NET Core, SQL"
+                                class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none">
                         </div>
                         <div class="sm:col-span-2">
                             <label class="block text-xs font-bold text-slate-700 mb-1">Tóm tắt &amp; Ghi chú HR</label>
-                            <textarea name="summary" rows="2" placeholder="Đánh giá năng lực, mức độ phù hợp..." class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none resize-none"></textarea>
+                            <textarea name="summary" rows="2" placeholder="Đánh giá năng lực, mức độ phù hợp..."
+                                class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none resize-none"></textarea>
                         </div>
                     </div>
                     <div class="pt-2 flex items-center justify-end gap-2.5 border-t border-slate-100">
-                        <button type="button" id="pool-add-cancel" class="px-4 py-2 rounded-xl text-slate-600 hover:bg-slate-100 text-xs font-bold">Hủy</button>
-                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold shadow-sm">Lưu vào Talent Pool</button>
+                        <button type="button" id="pool-add-cancel"
+                            class="px-4 py-2 rounded-xl text-slate-600 hover:bg-slate-100 text-xs font-bold">Hủy</button>
+                        <button type="submit"
+                            class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold shadow-sm">Lưu
+                            vào Talent Pool</button>
                     </div>
                 </form>
             </div>
@@ -404,7 +502,8 @@
     </div>
 
     <!-- Toast Notification -->
-    <div id="pool-toast" class="hidden fixed bottom-5 right-5 z-[60] flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-medium shadow-2xl border border-slate-700">
+    <div id="pool-toast"
+        class="hidden fixed bottom-5 right-5 z-[60] flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-medium shadow-2xl border border-slate-700">
         <div class="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
             <i data-lucide="check" class="w-4 h-4"></i>
         </div>
@@ -412,77 +511,77 @@
     </div>
 
     <script>
-        (function () {
-            'use strict';
+            (function () {
+                'use strict';
 
-            const STATUS_META = {
-                ready_now: { label: 'Sẵn sàng ngay', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
-                silver_medalist: { label: 'Silver Medalist', cls: 'bg-amber-50 text-amber-700 border-amber-200' },
-                passive: { label: 'Ứng viên thụ động', cls: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
-                archived: { label: 'Lưu trữ từ ATS', cls: 'bg-slate-100 text-slate-600 border-slate-200' }
-            };
+                const STATUS_META = {
+                    ready_now: { label: 'Sẵn sàng ngay', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+                    silver_medalist: { label: 'Silver Medalist', cls: 'bg-amber-50 text-amber-700 border-amber-200' },
+                    passive: { label: 'Ứng viên thụ động', cls: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
+                    archived: { label: 'Lưu trữ từ ATS', cls: 'bg-slate-100 text-slate-600 border-slate-200' }
+                };
 
-            const filters = {
-                status: 'all',
-                keyword: '',
-                department: 'all',
-                source: 'all',
-                minMatch: 0
-            };
-            let viewMode = 'cards';
-            let activeTalentId = null;
+                const filters = {
+                    status: 'all',
+                    keyword: '',
+                    department: 'all',
+                    source: 'all',
+                    minMatch: 0
+                };
+                let viewMode = 'cards';
+                let activeTalentId = null;
 
-            function showToast(msg) {
-                const el = document.getElementById('pool-toast');
-                const msgEl = document.getElementById('pool-toast-msg');
-                msgEl.textContent = msg;
-                el.classList.remove('hidden');
-                clearTimeout(el._timer);
-                el._timer = setTimeout(() => el.classList.add('hidden'), 3200);
-            }
+                function showToast(msg) {
+                    const el = document.getElementById('pool-toast');
+                    const msgEl = document.getElementById('pool-toast-msg');
+                    msgEl.textContent = msg;
+                    el.classList.remove('hidden');
+                    clearTimeout(el._timer);
+                    el._timer = setTimeout(() => el.classList.add('hidden'), 3200);
+                }
 
-            function getInitials(name) {
-                const parts = (name || '').trim().split(/\s+/);
-                if (!parts.length) return 'TP';
-                if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-                return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-            }
+                function getInitials(name) {
+                    const parts = (name || '').trim().split(/\s+/);
+                    if (!parts.length) return 'TP';
+                    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+                    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+                }
 
-            function getFilteredPool() {
-                const list = IHRONE_STORE.getTalentPool();
-                const kw = filters.keyword.trim().toLowerCase();
-                return list.filter(item => {
-                    if (filters.status === 'high_match' && Number(item.aiMatch) < 90) return false;
-                    if (['ready_now', 'silver_medalist', 'passive', 'archived'].includes(filters.status) && item.poolStatus !== filters.status) return false;
-                    if (filters.department !== 'all' && item.department !== filters.department) return false;
-                    if (filters.source !== 'all' && item.source !== filters.source) return false;
-                    if (Number(item.aiMatch) < Number(filters.minMatch)) return false;
-                    if (kw) {
-                        const hay = [
-                            item.code, item.fullName, item.targetRole, item.department, item.summary,
-                            ...(item.skills || []), ...(item.tags || [])
-                        ].join(' ').toLowerCase();
-                        if (!hay.includes(kw)) return false;
-                    }
-                    return true;
-                });
-            }
+                function getFilteredPool() {
+                    const list = IHRONE_STORE.getTalentPool();
+                    const kw = filters.keyword.trim().toLowerCase();
+                    return list.filter(item => {
+                        if (filters.status === 'high_match' && Number(item.aiMatch) < 90) return false;
+                        if (['ready_now', 'silver_medalist', 'passive', 'archived'].includes(filters.status) && item.poolStatus !== filters.status) return false;
+                        if (filters.department !== 'all' && item.department !== filters.department) return false;
+                        if (filters.source !== 'all' && item.source !== filters.source) return false;
+                        if (Number(item.aiMatch) < Number(filters.minMatch)) return false;
+                        if (kw) {
+                            const hay = [
+                                item.code, item.fullName, item.targetRole, item.department, item.summary,
+                                ...(item.skills || []), ...(item.tags || [])
+                            ].join(' ').toLowerCase();
+                            if (!hay.includes(kw)) return false;
+                        }
+                        return true;
+                    });
+                }
 
-            function renderAll() {
-                const pool = IHRONE_STORE.getTalentPool();
-                const filtered = getFilteredPool();
+                function renderAll() {
+                    const pool = IHRONE_STORE.getTalentPool();
+                    const filtered = getFilteredPool();
 
-                // 1. KPI Cards
-                const readyCount = pool.filter(t => t.poolStatus === 'ready_now').length;
-                const silverCount = pool.filter(t => t.poolStatus === 'silver_medalist').length;
-                const highMatchCount = pool.filter(t => Number(t.aiMatch) >= 90).length;
+                    // 1. KPI Cards
+                    const readyCount = pool.filter(t => t.poolStatus === 'ready_now').length;
+                    const silverCount = pool.filter(t => t.poolStatus === 'silver_medalist').length;
+                    const highMatchCount = pool.filter(t => Number(t.aiMatch) >= 90).length;
 
-                document.getElementById('pool-kpi-grid').innerHTML = [
-                    { key: 'all', title: 'Tổng hồ sơ Talent Pool', val: pool.length, sub: 'Đang lưu trữ & theo dõi', icon: 'database', cls: 'bg-brand-50 text-brand-600 border-brand-100' },
-                    { key: 'ready_now', title: 'Sẵn sàng nhận việc ngay', val: readyCount, sub: 'Có thể mời phỏng vấn luôn', icon: 'zap', cls: 'bg-emerald-50 text-emerald-600 border-emerald-100' },
-                    { key: 'silver_medalist', title: 'Silver Medalist / Top', val: silverCount, sub: 'Ứng viên chất lượng cao đợt trước', icon: 'award', cls: 'bg-amber-50 text-amber-600 border-amber-100' },
-                    { key: 'high_match', title: 'Độ phù hợp AI ≥ 90%', val: highMatchCount, sub: 'Khớp cao với nhu cầu THLOne', icon: 'sparkles', cls: 'bg-sky-50 text-sky-600 border-sky-100' }
-                ].map(k => `
+                    document.getElementById('pool-kpi-grid').innerHTML = [
+                        { key: 'all', title: 'Tổng hồ sơ Talent Pool', val: pool.length, sub: 'Đang lưu trữ & theo dõi', icon: 'database', cls: 'bg-brand-50 text-brand-600 border-brand-100' },
+                        { key: 'ready_now', title: 'Sẵn sàng nhận việc ngay', val: readyCount, sub: 'Có thể mời phỏng vấn luôn', icon: 'zap', cls: 'bg-emerald-50 text-emerald-600 border-emerald-100' },
+                        { key: 'silver_medalist', title: 'Silver Medalist / Top', val: silverCount, sub: 'Ứng viên chất lượng cao đợt trước', icon: 'award', cls: 'bg-amber-50 text-amber-600 border-amber-100' },
+                        { key: 'high_match', title: 'Độ phù hợp AI ≥ 90%', val: highMatchCount, sub: 'Khớp cao với nhu cầu THLOne', icon: 'sparkles', cls: 'bg-sky-50 text-sky-600 border-sky-100' }
+                    ].map(k => `
                     <button type="button" data-kpi-status="${k.key}" class="text-left bg-white rounded-2xl border ${filters.status === k.key ? 'border-brand-500 ring-2 ring-brand-500/20' : 'border-slate-200/80'} shadow-card hover:border-brand-300 p-4 sm:p-5 flex items-start justify-between gap-3 transition-all">
                         <div>
                             <div class="text-xs font-semibold text-slate-500">${k.title}</div>
@@ -495,24 +594,24 @@
                     </button>
                 `).join('');
 
-                // 2. Status Tabs
-                const tabs = [
-                    { key: 'all', label: `Tất cả (${pool.length})` },
-                    { key: 'ready_now', label: `Sẵn sàng ngay (${readyCount})` },
-                    { key: 'silver_medalist', label: `Silver Medalist (${silverCount})` },
-                    { key: 'passive', label: `Thụ động (${pool.filter(t => t.poolStatus === 'passive').length})` },
-                    { key: 'archived', label: `Lưu từ ATS (${pool.filter(t => t.poolStatus === 'archived').length})` }
-                ];
-                document.getElementById('pool-status-tabs').innerHTML = tabs.map(t => `
+                    // 2. Status Tabs
+                    const tabs = [
+                        { key: 'all', label: `Tất cả (${pool.length})` },
+                        { key: 'ready_now', label: `Sẵn sàng ngay (${readyCount})` },
+                        { key: 'silver_medalist', label: `Silver Medalist (${silverCount})` },
+                        { key: 'passive', label: `Thụ động (${pool.filter(t => t.poolStatus === 'passive').length})` },
+                        { key: 'archived', label: `Lưu từ ATS (${pool.filter(t => t.poolStatus === 'archived').length})` }
+                    ];
+                    document.getElementById('pool-status-tabs').innerHTML = tabs.map(t => `
                     <button type="button" data-status-tab="${t.key}" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${filters.status === t.key ? 'bg-slate-900 text-white shadow-xs' : 'bg-slate-100 hover:bg-slate-200 text-slate-600'}">
                         ${t.label}
                     </button>
                 `).join('');
 
-                // 3. Content Area
-                const area = document.getElementById('pool-content-area');
-                if (!filtered.length) {
-                    area.innerHTML = `
+                    // 3. Content Area
+                    const area = document.getElementById('pool-content-area');
+                    if (!filtered.length) {
+                        area.innerHTML = `
                         <div class="bg-white rounded-2xl border border-slate-200 p-12 text-center space-y-3">
                             <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
                                 <i data-lucide="search-x" class="w-6 h-6"></i>
@@ -521,12 +620,12 @@
                             <p class="text-xs text-slate-500">Thử thay đổi từ khóa hoặc đặt lại bộ lọc.</p>
                         </div>
                     `;
-                } else if (viewMode === 'cards') {
-                    area.innerHTML = `
+                    } else if (viewMode === 'cards') {
+                        area.innerHTML = `
                         <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
                             ${filtered.map(item => {
-                                const st = STATUS_META[item.poolStatus] || STATUS_META.ready_now;
-                                return `
+                            const st = STATUS_META[item.poolStatus] || STATUS_META.ready_now;
+                            return `
                                     <div class="bg-white rounded-2xl border border-slate-200/80 shadow-card hover:shadow-soft hover:border-brand-300 p-5 flex flex-col justify-between gap-4 transition-all">
                                         <div class="space-y-3">
                                             <div class="flex items-start justify-between gap-3">
@@ -565,11 +664,11 @@
                                         </div>
                                     </div>
                                 `;
-                            }).join('')}
+                        }).join('')}
                         </div>
                     `;
-                } else {
-                    area.innerHTML = `
+                    } else {
+                        area.innerHTML = `
                         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-card overflow-hidden">
                             <div class="overflow-x-auto custom-scrollbar">
                                 <table class="w-full text-left border-collapse">
@@ -585,8 +684,8 @@
                                     </thead>
                                     <tbody class="divide-y divide-slate-100 text-xs sm:text-sm">
                                         ${filtered.map(item => {
-                                            const st = STATUS_META[item.poolStatus] || STATUS_META.ready_now;
-                                            return `
+                            const st = STATUS_META[item.poolStatus] || STATUS_META.ready_now;
+                            return `
                                                 <tr class="hover:bg-slate-50/80 transition-colors">
                                                     <td class="py-3.5 px-4">
                                                         <div class="flex items-center gap-3">
@@ -616,26 +715,26 @@
                                                     </td>
                                                 </tr>
                                             `;
-                                        }).join('')}
+                        }).join('')}
                                     </tbody>
                                 </table>
                             </div>
                         </div>
                     `;
+                    }
+
+                    if (window.lucide) lucide.createIcons();
                 }
 
-                if (window.lucide) lucide.createIcons();
-            }
+                function openDrawer(talentId) {
+                    const item = IHRONE_STORE.getTalentPool().find(t => t.id === talentId);
+                    if (!item) return;
+                    activeTalentId = talentId;
+                    const openReqs = IHRONE_STORE.getRequisitions().filter(r => r.approvalStatus !== 'expired');
+                    const st = STATUS_META[item.poolStatus] || STATUS_META.ready_now;
 
-            function openDrawer(talentId) {
-                const item = IHRONE_STORE.getTalentPool().find(t => t.id === talentId);
-                if (!item) return;
-                activeTalentId = talentId;
-                const openReqs = IHRONE_STORE.getRequisitions().filter(r => r.approvalStatus !== 'expired');
-                const st = STATUS_META[item.poolStatus] || STATUS_META.ready_now;
-
-                const panel = document.getElementById('pool-drawer-panel');
-                panel.innerHTML = `
+                    const panel = document.getElementById('pool-drawer-panel');
+                    panel.innerHTML = `
                     <div class="px-6 py-5 bg-gradient-to-r from-brand-950 to-brand-800 text-white flex items-start justify-between gap-4 shrink-0">
                         <div class="flex items-center gap-3.5 min-w-0">
                             <div class="w-12 h-12 rounded-2xl ${item.avatarBg || 'bg-brand-600'} text-white font-extrabold text-base flex items-center justify-center border border-white/20 shrink-0">${getInitials(item.fullName)}</div>
@@ -723,260 +822,261 @@
                     </div>
                 `;
 
-                document.getElementById('pool-drawer').classList.remove('hidden');
-                if (window.lucide) lucide.createIcons();
+                    document.getElementById('pool-drawer').classList.remove('hidden');
+                    if (window.lucide) lucide.createIcons();
 
-                document.getElementById('drawer-close-btn').addEventListener('click', closeDrawer);
-                document.getElementById('drawer-close-footer').addEventListener('click', closeDrawer);
-                document.getElementById('drawer-pool-status').addEventListener('change', (e) => {
-                    const pool = IHRONE_STORE.getTalentPool();
-                    const t = pool.find(x => x.id === activeTalentId);
-                    if (t) {
-                        t.poolStatus = e.target.value;
-                        IHRONE_STORE.setTalentPool(pool);
-                        renderAll();
-                        showToast(`Đã cập nhật phân loại cho ${t.fullName}`);
-                    }
-                });
-                document.getElementById('drawer-add-note-btn').addEventListener('click', () => {
-                    const input = document.getElementById('drawer-note-input');
-                    const txt = (input.value || '').trim();
-                    if (!txt) return;
-                    const pool = IHRONE_STORE.getTalentPool();
-                    const t = pool.find(x => x.id === activeTalentId);
-                    if (t) {
-                        t.notes = t.notes || [];
-                        t.notes.unshift({ date: '17/12/2026', author: 'Huỳnh Ngọc Yến', content: txt });
-                        t.lastContactDate = '17/12/2026';
-                        IHRONE_STORE.setTalentPool(pool);
-                        openDrawer(activeTalentId);
-                        showToast('Đã lưu ghi chú vào hồ sơ Talent Pool!');
-                    }
-                });
-                document.getElementById('drawer-invite-btn').addEventListener('click', () => {
-                    const reqId = Number(document.getElementById('drawer-invite-req').value);
-                    inviteToAts(item, reqId);
-                });
-            }
-
-            function closeDrawer() {
-                activeTalentId = null;
-                document.getElementById('pool-drawer').classList.add('hidden');
-            }
-
-            function inviteToAts(talentItem, reqId = null) {
-                const reqs = IHRONE_STORE.getRequisitions();
-                const req = reqId ? reqs.find(r => r.id === reqId) : reqs.find(r => r.approvalStatus !== 'expired');
-                const positionTitle = req ? req.titleVi : talentItem.targetRole;
-                const dept = req ? req.department : talentItem.department;
-                const appCode = 'APP-2026-' + Math.floor(85000 + Math.random() * 9000);
-
-                IHRONE_STORE.addApplication({
-                    id: Date.now(),
-                    code: appCode,
-                    fullName: talentItem.fullName,
-                    email: talentItem.email,
-                    phone: talentItem.phone,
-                    position: positionTitle,
-                    department: dept,
-                    experience: talentItem.experience || '3 năm',
-                    expectedSalary: talentItem.expectedSalary || 'Thỏa thuận',
-                    availableDate: 'Sẵn sàng trao đổi',
-                    source: 'Talent Pool',
-                    hrPic: 'Huỳnh Ngọc Yến',
-                    appliedDate: '17/12/2026',
-                    aiMatch: talentItem.aiMatch || 90,
-                    stage: 'screening',
-                    isOnboarded: false,
-                    employeeId: '',
-                    avatarBg: talentItem.avatarBg || 'bg-brand-600',
-                    skills: [...(talentItem.skills || [])],
-                    scores: { tech: 4, attitude: 5, culture: 4, language: 4 },
-                    cvSummary: talentItem.summary,
-                    aiNote: `Chuyển từ Ngân hàng ứng viên (${talentItem.code}) sang vị trí ${positionTitle}.`,
-                    interviewNotes: [],
-                    timeline: [
-                        { time: '17/12/2026', actor: 'Huỳnh Ngọc Yến', action: `Mời ứng tuyển từ Talent Pool (${talentItem.code})`, detail: `Chuyển thẳng vào Sàng lọc CV — ${positionTitle}` }
-                    ]
-                });
-
-                showToast(`Đã đẩy ${talentItem.fullName} (${appCode}) sang Hồ sơ ứng viên ATS!`);
-                closeDrawer();
-            }
-
-            function exportCsv() {
-                const rows = getFilteredPool();
-                const headers = ['Mã Talent Pool', 'Họ và tên', 'Email', 'Số điện thoại', 'Vị trí mục tiêu', 'Phòng ban', 'Kinh nghiệm', 'AI Match (%)', 'Phân loại', 'Kỹ năng'];
-                const csv = '\uFEFF' + [
-                    headers,
-                    ...rows.map(r => [
-                        r.code, r.fullName, r.email, r.phone, r.targetRole, r.department,
-                        r.experience, r.aiMatch, (STATUS_META[r.poolStatus] || {}).label || r.poolStatus,
-                        (r.skills || []).join(' | ')
-                    ])
-                ].map(row => row.map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')).join('\n');
-
-                const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.setAttribute('download', 'Ngan_Hang_Ung_Vien_iHRONE.csv');
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-                showToast(`Đã xuất ${rows.length} hồ sơ ra file CSV!`);
-            }
-
-            document.addEventListener('DOMContentLoaded', () => {
-                IHRONE_SHELL.init({ activeMenu: 'talent-pool' });
-                renderAll();
-
-                // Language sync
-                const LANG_NAMES = { VI: 'Tiếng Việt', EN: 'English', KR: '한국어' };
-                const syncLangUi = (l) => {
-                    document.getElementById('lang-current-label').textContent = LANG_NAMES[l] || 'Tiếng Việt';
-                    document.querySelectorAll('#lang-dropdown [data-lang]').forEach(b => {
-                        const chk = b.querySelector('.lang-check');
-                        if (chk) chk.classList.toggle('hidden', b.getAttribute('data-lang') !== l);
+                    document.getElementById('drawer-close-btn').addEventListener('click', closeDrawer);
+                    document.getElementById('drawer-close-footer').addEventListener('click', closeDrawer);
+                    document.getElementById('drawer-pool-status').addEventListener('change', (e) => {
+                        const pool = IHRONE_STORE.getTalentPool();
+                        const t = pool.find(x => x.id === activeTalentId);
+                        if (t) {
+                            t.poolStatus = e.target.value;
+                            IHRONE_STORE.setTalentPool(pool);
+                            renderAll();
+                            showToast(`Đã cập nhật phân loại cho ${t.fullName}`);
+                        }
                     });
-                };
-                syncLangUi(IHRONE_STORE.getLang());
-                const langBtn = document.getElementById('lang-toggle-btn');
-                const langDrop = document.getElementById('lang-dropdown');
-                langBtn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    langDrop.classList.toggle('hidden');
-                });
-                langDrop.addEventListener('click', (e) => {
-                    const btn = e.target.closest('[data-lang]');
-                    if (!btn) return;
-                    const chosen = btn.getAttribute('data-lang');
-                    IHRONE_STORE.setLang(chosen);
-                    syncLangUi(chosen);
-                    IHRONE_SHELL.refresh();
-                    langDrop.classList.add('hidden');
-                    showToast(`Ngôn ngữ: ${LANG_NAMES[chosen] || chosen}`);
-                });
-                document.addEventListener('click', () => langDrop.classList.add('hidden'));
-
-                // Filters
-                const syncKw = (val) => {
-                    filters.keyword = val;
-                    document.getElementById('pool-top-search').value = val;
-                    document.getElementById('pool-filter-kw').value = val;
-                    renderAll();
-                };
-                document.getElementById('pool-top-search').addEventListener('input', e => syncKw(e.target.value));
-                document.getElementById('pool-filter-kw').addEventListener('input', e => syncKw(e.target.value));
-                document.getElementById('pool-filter-dept').addEventListener('change', e => { filters.department = e.target.value; renderAll(); });
-                document.getElementById('pool-filter-source').addEventListener('change', e => { filters.source = e.target.value; renderAll(); });
-                document.getElementById('pool-filter-match').addEventListener('change', e => { filters.minMatch = Number(e.target.value); renderAll(); });
-                document.getElementById('pool-reset-filters').addEventListener('click', () => {
-                    filters.status = 'all';
-                    filters.keyword = '';
-                    filters.department = 'all';
-                    filters.source = 'all';
-                    filters.minMatch = 0;
-                    document.getElementById('pool-top-search').value = '';
-                    document.getElementById('pool-filter-kw').value = '';
-                    document.getElementById('pool-filter-dept').value = 'all';
-                    document.getElementById('pool-filter-source').value = 'all';
-                    document.getElementById('pool-filter-match').value = '0';
-                    renderAll();
-                });
-
-                // View toggles
-                document.querySelectorAll('.view-toggle-btn').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        viewMode = btn.getAttribute('data-view');
-                        document.querySelectorAll('.view-toggle-btn').forEach(b => {
-                            const active = b.getAttribute('data-view') === viewMode;
-                            b.className = `view-toggle-btn px-3 py-1.5 rounded-lg flex items-center gap-1.5 ${active ? 'bg-white text-brand-700 shadow-2xs' : 'text-slate-600 hover:text-slate-900'}`;
-                        });
-                        renderAll();
+                    document.getElementById('drawer-add-note-btn').addEventListener('click', () => {
+                        const input = document.getElementById('drawer-note-input');
+                        const txt = (input.value || '').trim();
+                        if (!txt) return;
+                        const pool = IHRONE_STORE.getTalentPool();
+                        const t = pool.find(x => x.id === activeTalentId);
+                        if (t) {
+                            t.notes = t.notes || [];
+                            t.notes.unshift({ date: '17/12/2026', author: 'Huỳnh Ngọc Yến', content: txt });
+                            t.lastContactDate = '17/12/2026';
+                            IHRONE_STORE.setTalentPool(pool);
+                            openDrawer(activeTalentId);
+                            showToast('Đã lưu ghi chú vào hồ sơ Talent Pool!');
+                        }
                     });
-                });
+                    document.getElementById('drawer-invite-btn').addEventListener('click', () => {
+                        const reqId = Number(document.getElementById('drawer-invite-req').value);
+                        inviteToAts(item, reqId);
+                    });
+                }
 
-                // Delegated clicks for KPI, Tabs, Cards/Table
-                document.getElementById('pool-kpi-grid').addEventListener('click', (e) => {
-                    const btn = e.target.closest('[data-kpi-status]');
-                    if (btn) {
-                        filters.status = btn.getAttribute('data-kpi-status');
-                        renderAll();
-                    }
-                });
-                document.getElementById('pool-status-tabs').addEventListener('click', (e) => {
-                    const btn = e.target.closest('[data-status-tab]');
-                    if (btn) {
-                        filters.status = btn.getAttribute('data-status-tab');
-                        renderAll();
-                    }
-                });
-                document.getElementById('pool-content-area').addEventListener('click', (e) => {
-                    const openBtn = e.target.closest('[data-open-talent]');
-                    if (openBtn) {
-                        openDrawer(Number(openBtn.getAttribute('data-open-talent')));
-                        return;
-                    }
-                    const inviteBtn = e.target.closest('[data-quick-invite]');
-                    if (inviteBtn) {
-                        const id = Number(inviteBtn.getAttribute('data-quick-invite'));
-                        const item = IHRONE_STORE.getTalentPool().find(t => t.id === id);
-                        if (item) inviteToAts(item);
-                    }
-                });
+                function closeDrawer() {
+                    activeTalentId = null;
+                    document.getElementById('pool-drawer').classList.add('hidden');
+                }
 
-                document.getElementById('pool-drawer-backdrop').addEventListener('click', closeDrawer);
-                document.getElementById('btn-export-pool').addEventListener('click', exportCsv);
+                function inviteToAts(talentItem, reqId = null) {
+                    const reqs = IHRONE_STORE.getRequisitions();
+                    const req = reqId ? reqs.find(r => r.id === reqId) : reqs.find(r => r.approvalStatus !== 'expired');
+                    const positionTitle = req ? req.titleVi : talentItem.targetRole;
+                    const dept = req ? req.department : talentItem.department;
+                    const appCode = 'APP-2026-' + Math.floor(85000 + Math.random() * 9000);
 
-                // Add Modal
-                const addModal = document.getElementById('pool-add-modal');
-                const closeAddModal = () => addModal.classList.add('hidden');
-                document.getElementById('btn-open-add-pool').addEventListener('click', () => addModal.classList.remove('hidden'));
-                document.getElementById('pool-add-close').addEventListener('click', closeAddModal);
-                document.getElementById('pool-add-cancel').addEventListener('click', closeAddModal);
-                document.getElementById('pool-add-backdrop').addEventListener('click', closeAddModal);
-
-                document.getElementById('pool-add-form').addEventListener('submit', (e) => {
-                    e.preventDefault();
-                    const fd = new FormData(e.target);
-                    const skills = (fd.get('skills') || '').split(',').map(s => s.trim()).filter(Boolean);
-                    const code = 'TP-2026-' + String(IHRONE_STORE.getTalentPool().length + 10).padStart(3, '0');
-                    const record = {
+                    IHRONE_STORE.addApplication({
                         id: Date.now(),
-                        code,
-                        fullName: fd.get('fullName'),
-                        email: fd.get('email'),
-                        phone: fd.get('phone'),
-                        city: 'TP. Hồ Chí Minh',
-                        targetRole: fd.get('targetRole'),
-                        department: fd.get('department'),
-                        level: 'Middle',
-                        experience: fd.get('experience') || '3 năm',
-                        expectedSalary: 'Thỏa thuận',
-                        aiMatch: Math.floor(85 + Math.random() * 12),
-                        availability: 'Sẵn sàng trao đổi',
-                        poolStatus: fd.get('poolStatus') || 'ready_now',
-                        source: 'HR Nhập trực tiếp',
-                        tags: ['Talent Pool'],
-                        skills: skills.length ? skills : ['Chuyên môn'],
-                        hrOwner: 'Huỳnh Ngọc Yến',
-                        lastContactDate: '17/12/2026',
-                        avatarBg: 'bg-brand-600',
-                        summary: fd.get('summary') || `Hồ sơ ứng viên tiềm năng vị trí ${fd.get('targetRole')}.`,
-                        notes: [{ date: '17/12/2026', author: 'Huỳnh Ngọc Yến', content: 'Thêm mới vào Ngân hàng ứng viên.' }]
-                    };
-                    const pool = IHRONE_STORE.getTalentPool();
-                    pool.unshift(record);
-                    IHRONE_STORE.setTalentPool(pool);
-                    e.target.reset();
-                    closeAddModal();
+                        code: appCode,
+                        fullName: talentItem.fullName,
+                        email: talentItem.email,
+                        phone: talentItem.phone,
+                        position: positionTitle,
+                        department: dept,
+                        experience: talentItem.experience || '3 năm',
+                        expectedSalary: talentItem.expectedSalary || 'Thỏa thuận',
+                        availableDate: 'Sẵn sàng trao đổi',
+                        source: 'Talent Pool',
+                        hrPic: 'Huỳnh Ngọc Yến',
+                        appliedDate: '17/12/2026',
+                        aiMatch: talentItem.aiMatch || 90,
+                        stage: 'screening',
+                        isOnboarded: false,
+                        employeeId: '',
+                        avatarBg: talentItem.avatarBg || 'bg-brand-600',
+                        skills: [...(talentItem.skills || [])],
+                        scores: { tech: 4, attitude: 5, culture: 4, language: 4 },
+                        cvSummary: talentItem.summary,
+                        aiNote: `Chuyển từ Ngân hàng ứng viên (${talentItem.code}) sang vị trí ${positionTitle}.`,
+                        interviewNotes: [],
+                        timeline: [
+                            { time: '17/12/2026', actor: 'Huỳnh Ngọc Yến', action: `Mời ứng tuyển từ Talent Pool (${talentItem.code})`, detail: `Chuyển thẳng vào Sàng lọc CV — ${positionTitle}` }
+                        ]
+                    });
+
+                    showToast(`Đã đẩy ${talentItem.fullName} (${appCode}) sang Hồ sơ ứng viên ATS!`);
+                    closeDrawer();
+                }
+
+                function exportCsv() {
+                    const rows = getFilteredPool();
+                    const headers = ['Mã Talent Pool', 'Họ và tên', 'Email', 'Số điện thoại', 'Vị trí mục tiêu', 'Phòng ban', 'Kinh nghiệm', 'AI Match (%)', 'Phân loại', 'Kỹ năng'];
+                    const csv = '\uFEFF' + [
+                        headers,
+                        ...rows.map(r => [
+                            r.code, r.fullName, r.email, r.phone, r.targetRole, r.department,
+                            r.experience, r.aiMatch, (STATUS_META[r.poolStatus] || {}).label || r.poolStatus,
+                            (r.skills || []).join(' | ')
+                        ])
+                    ].map(row => row.map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')).join('\n');
+
+                    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.setAttribute('download', 'Ngan_Hang_Ung_Vien_iHRONE.csv');
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                    showToast(`Đã xuất ${rows.length} hồ sơ ra file CSV!`);
+                }
+
+                document.addEventListener('DOMContentLoaded', () => {
+                    IHRONE_SHELL.init({ activeMenu: 'talent-pool' });
                     renderAll();
-                    showToast(`Đã lưu ${record.fullName} (${record.code}) vào Talent Pool!`);
+
+                    // Language sync
+                    const LANG_NAMES = { VI: 'Tiếng Việt', EN: 'English', KR: '한국어' };
+                    const syncLangUi = (l) => {
+                        document.getElementById('lang-current-label').textContent = LANG_NAMES[l] || 'Tiếng Việt';
+                        document.querySelectorAll('#lang-dropdown [data-lang]').forEach(b => {
+                            const chk = b.querySelector('.lang-check');
+                            if (chk) chk.classList.toggle('hidden', b.getAttribute('data-lang') !== l);
+                        });
+                    };
+                    syncLangUi(IHRONE_STORE.getLang());
+                    const langBtn = document.getElementById('lang-toggle-btn');
+                    const langDrop = document.getElementById('lang-dropdown');
+                    langBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        langDrop.classList.toggle('hidden');
+                    });
+                    langDrop.addEventListener('click', (e) => {
+                        const btn = e.target.closest('[data-lang]');
+                        if (!btn) return;
+                        const chosen = btn.getAttribute('data-lang');
+                        IHRONE_STORE.setLang(chosen);
+                        syncLangUi(chosen);
+                        IHRONE_SHELL.refresh();
+                        langDrop.classList.add('hidden');
+                        showToast(`Ngôn ngữ: ${LANG_NAMES[chosen] || chosen}`);
+                    });
+                    document.addEventListener('click', () => langDrop.classList.add('hidden'));
+
+                    // Filters
+                    const syncKw = (val) => {
+                        filters.keyword = val;
+                        document.getElementById('pool-top-search').value = val;
+                        document.getElementById('pool-filter-kw').value = val;
+                        renderAll();
+                    };
+                    document.getElementById('pool-top-search').addEventListener('input', e => syncKw(e.target.value));
+                    document.getElementById('pool-filter-kw').addEventListener('input', e => syncKw(e.target.value));
+                    document.getElementById('pool-filter-dept').addEventListener('change', e => { filters.department = e.target.value; renderAll(); });
+                    document.getElementById('pool-filter-source').addEventListener('change', e => { filters.source = e.target.value; renderAll(); });
+                    document.getElementById('pool-filter-match').addEventListener('change', e => { filters.minMatch = Number(e.target.value); renderAll(); });
+                    document.getElementById('pool-reset-filters').addEventListener('click', () => {
+                        filters.status = 'all';
+                        filters.keyword = '';
+                        filters.department = 'all';
+                        filters.source = 'all';
+                        filters.minMatch = 0;
+                        document.getElementById('pool-top-search').value = '';
+                        document.getElementById('pool-filter-kw').value = '';
+                        document.getElementById('pool-filter-dept').value = 'all';
+                        document.getElementById('pool-filter-source').value = 'all';
+                        document.getElementById('pool-filter-match').value = '0';
+                        renderAll();
+                    });
+
+                    // View toggles
+                    document.querySelectorAll('.view-toggle-btn').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            viewMode = btn.getAttribute('data-view');
+                            document.querySelectorAll('.view-toggle-btn').forEach(b => {
+                                const active = b.getAttribute('data-view') === viewMode;
+                                b.className = `view-toggle-btn px-3 py-1.5 rounded-lg flex items-center gap-1.5 ${active ? 'bg-white text-brand-700 shadow-2xs' : 'text-slate-600 hover:text-slate-900'}`;
+                            });
+                            renderAll();
+                        });
+                    });
+
+                    // Delegated clicks for KPI, Tabs, Cards/Table
+                    document.getElementById('pool-kpi-grid').addEventListener('click', (e) => {
+                        const btn = e.target.closest('[data-kpi-status]');
+                        if (btn) {
+                            filters.status = btn.getAttribute('data-kpi-status');
+                            renderAll();
+                        }
+                    });
+                    document.getElementById('pool-status-tabs').addEventListener('click', (e) => {
+                        const btn = e.target.closest('[data-status-tab]');
+                        if (btn) {
+                            filters.status = btn.getAttribute('data-status-tab');
+                            renderAll();
+                        }
+                    });
+                    document.getElementById('pool-content-area').addEventListener('click', (e) => {
+                        const openBtn = e.target.closest('[data-open-talent]');
+                        if (openBtn) {
+                            openDrawer(Number(openBtn.getAttribute('data-open-talent')));
+                            return;
+                        }
+                        const inviteBtn = e.target.closest('[data-quick-invite]');
+                        if (inviteBtn) {
+                            const id = Number(inviteBtn.getAttribute('data-quick-invite'));
+                            const item = IHRONE_STORE.getTalentPool().find(t => t.id === id);
+                            if (item) inviteToAts(item);
+                        }
+                    });
+
+                    document.getElementById('pool-drawer-backdrop').addEventListener('click', closeDrawer);
+                    document.getElementById('btn-export-pool').addEventListener('click', exportCsv);
+
+                    // Add Modal
+                    const addModal = document.getElementById('pool-add-modal');
+                    const closeAddModal = () => addModal.classList.add('hidden');
+                    document.getElementById('btn-open-add-pool').addEventListener('click', () => addModal.classList.remove('hidden'));
+                    document.getElementById('pool-add-close').addEventListener('click', closeAddModal);
+                    document.getElementById('pool-add-cancel').addEventListener('click', closeAddModal);
+                    document.getElementById('pool-add-backdrop').addEventListener('click', closeAddModal);
+
+                    document.getElementById('pool-add-form').addEventListener('submit', (e) => {
+                        e.preventDefault();
+                        const fd = new FormData(e.target);
+                        const skills = (fd.get('skills') || '').split(',').map(s => s.trim()).filter(Boolean);
+                        const code = 'TP-2026-' + String(IHRONE_STORE.getTalentPool().length + 10).padStart(3, '0');
+                        const record = {
+                            id: Date.now(),
+                            code,
+                            fullName: fd.get('fullName'),
+                            email: fd.get('email'),
+                            phone: fd.get('phone'),
+                            city: 'TP. Hồ Chí Minh',
+                            targetRole: fd.get('targetRole'),
+                            department: fd.get('department'),
+                            level: 'Middle',
+                            experience: fd.get('experience') || '3 năm',
+                            expectedSalary: 'Thỏa thuận',
+                            aiMatch: Math.floor(85 + Math.random() * 12),
+                            availability: 'Sẵn sàng trao đổi',
+                            poolStatus: fd.get('poolStatus') || 'ready_now',
+                            source: 'HR Nhập trực tiếp',
+                            tags: ['Talent Pool'],
+                            skills: skills.length ? skills : ['Chuyên môn'],
+                            hrOwner: 'Huỳnh Ngọc Yến',
+                            lastContactDate: '17/12/2026',
+                            avatarBg: 'bg-brand-600',
+                            summary: fd.get('summary') || `Hồ sơ ứng viên tiềm năng vị trí ${fd.get('targetRole')}.`,
+                            notes: [{ date: '17/12/2026', author: 'Huỳnh Ngọc Yến', content: 'Thêm mới vào Ngân hàng ứng viên.' }]
+                        };
+                        const pool = IHRONE_STORE.getTalentPool();
+                        pool.unshift(record);
+                        IHRONE_STORE.setTalentPool(pool);
+                        e.target.reset();
+                        closeAddModal();
+                        renderAll();
+                        showToast(`Đã lưu ${record.fullName} (${record.code}) vào Talent Pool!`);
+                    });
                 });
-            });
-        })();
+            })();
     </script>
 </body>
+
 </html>
