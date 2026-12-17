@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi" class="scroll-smooth">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -42,12 +43,26 @@
     <script src="js/hrms-shell.js"></script>
 
     <style>
-        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
-        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
     </style>
 </head>
+
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-600 selection:text-white overflow-x-hidden">
 
     <div class="min-h-screen flex">
@@ -57,65 +72,84 @@
         <!-- ==================== 2. MAIN WORKSPACE SHELL ==================== -->
         <div class="flex-1 flex flex-col min-w-0">
             <!-- TOP HEADER BAR (Synced with iHRONE Production UI) -->
-            <header class="sticky top-0 z-30 h-14 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-4">
+            <header
+                class="sticky top-0 z-30 h-14 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-4">
                 <div class="flex items-center gap-3 min-w-0">
-                    <button type="button" data-sidebar-toggle class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Menu">
+                    <button type="button" data-sidebar-toggle
+                        class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Menu">
                         <i data-lucide="menu" class="w-5 h-5"></i>
                     </button>
                     <nav class="flex items-center gap-2 text-xs sm:text-[13px] truncate">
                         <i data-lucide="home" class="w-3.5 h-3.5 text-slate-400 hidden sm:inline"></i>
                         <span class="text-slate-500 font-medium" data-i18n="breadcrumbModule">Tuyển dụng</span>
                         <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-300"></i>
-                        <span class="font-bold text-[#0f5679] truncate" data-i18n="breadcrumbPage">Tổng quan tuyển dụng</span>
+                        <span class="font-bold text-[#0f5679] truncate" data-i18n="breadcrumbPage">Tổng quan tuyển
+                            dụng</span>
                     </nav>
                 </div>
 
                 <div class="flex items-center gap-2 sm:gap-2.5">
                     <!-- Quick Search -->
                     <div class="hidden md:flex items-center relative w-56">
-                        <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 pointer-events-none"></i>
-                        <input id="dash-search" type="text" placeholder="Tìm ứng viên, vị trí..." class="w-full pl-8 pr-3 py-1.5 bg-slate-50 hover:bg-slate-100 focus:bg-white border border-slate-200 focus:border-[#0f5679] rounded-full text-xs text-slate-800 outline-none transition-all">
+                        <i data-lucide="search"
+                            class="w-3.5 h-3.5 text-slate-400 absolute left-3 pointer-events-none"></i>
+                        <input id="dash-search" type="text" placeholder="Tìm ứng viên, vị trí..."
+                            class="w-full pl-8 pr-3 py-1.5 bg-slate-50 hover:bg-slate-100 focus:bg-white border border-slate-200 focus:border-[#0f5679] rounded-full text-xs text-slate-800 outline-none transition-all">
                     </div>
 
                     <!-- Notification Bell -->
                     <div class="relative" id="notif-wrap">
-                        <button type="button" id="notif-btn" class="relative p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors" aria-label="Thông báo">
+                        <button type="button" id="notif-btn"
+                            class="relative p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors"
+                            aria-label="Thông báo">
                             <i data-lucide="bell" class="w-4 h-4"></i>
-                            <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white"></span>
+                            <span
+                                class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white"></span>
                         </button>
-                        <div id="notif-dropdown" class="hidden absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-2xl border border-slate-200 p-4 z-50">
+                        <div id="notif-dropdown"
+                            class="hidden absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-2xl border border-slate-200 p-4 z-50">
                             <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
                                 <span class="text-xs font-bold text-slate-900">Thông báo Tuyển dụng</span>
-                                <span id="notif-badge" class="px-2 py-0.5 text-[10px] font-bold bg-brand-50 text-brand-600 rounded-full"></span>
+                                <span id="notif-badge"
+                                    class="px-2 py-0.5 text-[10px] font-bold bg-brand-50 text-brand-600 rounded-full"></span>
                             </div>
                             <div id="notif-list" class="divide-y divide-slate-100 text-xs mt-1"></div>
                         </div>
                     </div>
 
                     <!-- AI Assistant Sparkles -->
-                    <button type="button" data-shell-ai class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors" title="Trợ lý AI iHRONE">
+                    <button type="button" data-shell-ai
+                        class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors"
+                        title="Trợ lý AI iHRONE">
                         <i data-lucide="sparkles" class="w-4 h-4"></i>
                     </button>
 
                     <!-- Fullscreen Toggle -->
-                    <button type="button" data-shell-fullscreen class="hidden sm:inline-flex p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors" title="Toàn màn hình">
+                    <button type="button" data-shell-fullscreen
+                        class="hidden sm:inline-flex p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition-colors"
+                        title="Toàn màn hình">
                         <i data-lucide="maximize" class="w-4 h-4"></i>
                     </button>
 
                     <!-- Language Pill -->
                     <div class="relative" id="lang-menu-wrap">
-                        <button type="button" id="lang-toggle-btn" class="flex items-center gap-1.5 px-3 py-1 rounded-full border border-slate-300 hover:bg-slate-50 text-xs font-medium text-slate-700 transition-colors">
+                        <button type="button" id="lang-toggle-btn"
+                            class="flex items-center gap-1.5 px-3 py-1 rounded-full border border-slate-300 hover:bg-slate-50 text-xs font-medium text-slate-700 transition-colors">
                             <span id="lang-current-label">Tiếng Việt</span>
                             <i data-lucide="globe" class="w-3.5 h-3.5 text-slate-600"></i>
                         </button>
-                        <div id="lang-dropdown" class="hidden absolute right-0 mt-2 w-36 bg-white rounded-xl shadow-xl border border-slate-200 py-1.5 z-50 text-xs">
-                            <button type="button" data-lang="VI" class="w-full px-3.5 py-2 text-left hover:bg-brand-50 flex items-center justify-between font-medium">
+                        <div id="lang-dropdown"
+                            class="hidden absolute right-0 mt-2 w-36 bg-white rounded-xl shadow-xl border border-slate-200 py-1.5 z-50 text-xs">
+                            <button type="button" data-lang="VI"
+                                class="w-full px-3.5 py-2 text-left hover:bg-brand-50 flex items-center justify-between font-medium">
                                 <span>Tiếng Việt</span><span class="lang-check text-brand-600 font-bold">✓</span>
                             </button>
-                            <button type="button" data-lang="EN" class="w-full px-3.5 py-2 text-left hover:bg-brand-50 flex items-center justify-between font-medium">
+                            <button type="button" data-lang="EN"
+                                class="w-full px-3.5 py-2 text-left hover:bg-brand-50 flex items-center justify-between font-medium">
                                 <span>English</span><span class="lang-check text-brand-600 font-bold hidden">✓</span>
                             </button>
-                            <button type="button" data-lang="KR" class="w-full px-3.5 py-2 text-left hover:bg-brand-50 flex items-center justify-between font-medium">
+                            <button type="button" data-lang="KR"
+                                class="w-full px-3.5 py-2 text-left hover:bg-brand-50 flex items-center justify-between font-medium">
                                 <span>한국어</span><span class="lang-check text-brand-600 font-bold hidden">✓</span>
                             </button>
                         </div>
@@ -123,8 +157,11 @@
 
                     <!-- User Profile -->
                     <div class="flex items-center gap-2 pl-2 border-l border-slate-200">
-                        <div class="w-7 h-7 rounded-full bg-[#0f5679] text-white font-bold text-[11px] flex items-center justify-center shrink-0">HY</div>
-                        <span class="hidden sm:inline text-xs font-bold text-slate-800 uppercase tracking-tight">HUỲNH NGỌC YẾN</span>
+                        <div
+                            class="w-7 h-7 rounded-full bg-[#0f5679] text-white font-bold text-[11px] flex items-center justify-center shrink-0">
+                            HY</div>
+                        <span class="hidden sm:inline text-xs font-bold text-slate-800 uppercase tracking-tight">HUỲNH
+                            NGỌC YẾN</span>
                     </div>
                 </div>
             </header>
@@ -133,38 +170,51 @@
             <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1600px] w-full mx-auto space-y-6">
 
                 <!-- Banner Header Card -->
-                <section class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-white via-[#F5F8FF] to-[#E6EEFF] border border-slate-200/80 shadow-card px-5 py-5 sm:px-7 sm:py-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-                    <div class="pointer-events-none absolute -right-12 -top-12 w-60 h-60 rounded-full bg-brand-400/10 blur-2xl"></div>
-                    <div class="pointer-events-none absolute right-48 -bottom-14 w-48 h-48 rounded-full bg-blue-400/10 blur-xl"></div>
+                <section
+                    class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-white via-[#F5F8FF] to-[#E6EEFF] border border-slate-200/80 shadow-card px-5 py-5 sm:px-7 sm:py-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                    <div
+                        class="pointer-events-none absolute -right-12 -top-12 w-60 h-60 rounded-full bg-brand-400/10 blur-2xl">
+                    </div>
+                    <div
+                        class="pointer-events-none absolute right-48 -bottom-14 w-48 h-48 rounded-full bg-blue-400/10 blur-xl">
+                    </div>
 
                     <div class="relative z-10 flex items-start sm:items-center gap-4 min-w-0 max-w-2xl">
-                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-brand-50 border border-brand-100 text-brand-600 flex items-center justify-center shrink-0 shadow-2xs">
+                        <div
+                            class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-brand-50 border border-brand-100 text-brand-600 flex items-center justify-center shrink-0 shadow-2xs">
                             <i data-lucide="layout-dashboard" class="w-6 h-6 sm:w-7 sm:h-7"></i>
                         </div>
                         <div class="min-w-0">
                             <div class="flex flex-wrap items-center gap-2.5">
-                                <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight" data-i18n="heroTitle">Tổng quan Tuyển dụng</h1>
-                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold flex items-center gap-1.5">
+                                <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight"
+                                    data-i18n="heroTitle">Tổng quan Tuyển dụng</h1>
+                                <span
+                                    class="px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold flex items-center gap-1.5">
                                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                                     THLOne Recruitment Suite
                                 </span>
                             </div>
                             <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed" data-i18n="heroSubtitle">
-                                Theo dõi toàn trình thu hút nhân tài từ Đơn tuyển dụng, Cổng Careers, Phễu ATS, Lịch phỏng vấn đến Ngân hàng ứng viên tiềm năng.
+                                Theo dõi toàn trình thu hút nhân tài từ Đơn tuyển dụng, Cổng Careers, Phễu ATS, Lịch
+                                phỏng vấn đến Ngân hàng ứng viên tiềm năng.
                             </p>
                         </div>
                     </div>
 
                     <div class="relative z-10 flex items-center justify-end shrink-0">
                         <!-- Bespoke Flat-3D SVG Illustration: Recruitment Overview Analytics, Funnel Bars, AI Match & Hiring Target -->
-                        <div class="hidden xl:block w-[255px] h-[106px] -my-3.5 shrink-0 pointer-events-none select-none" aria-hidden="true">
-                            <svg viewBox="0 0 306 126" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                        <div class="hidden xl:block w-[255px] h-[106px] -my-3.5 shrink-0 pointer-events-none select-none"
+                            aria-hidden="true">
+                            <svg viewBox="0 0 306 126" fill="none" xmlns="http://www.w3.org/2000/svg"
+                                class="w-full h-full">
                                 <defs>
-                                    <linearGradient id="dashCardFrameGrad" x1="68" y1="16" x2="232" y2="104" gradientUnits="userSpaceOnUse">
+                                    <linearGradient id="dashCardFrameGrad" x1="68" y1="16" x2="232" y2="104"
+                                        gradientUnits="userSpaceOnUse">
                                         <stop offset="0%" stop-color="#0f5679" />
                                         <stop offset="100%" stop-color="#1a6f9c" />
                                     </linearGradient>
-                                    <linearGradient id="dashCardInnerGrad" x1="74" y1="22" x2="226" y2="98" gradientUnits="userSpaceOnUse">
+                                    <linearGradient id="dashCardInnerGrad" x1="74" y1="22" x2="226" y2="98"
+                                        gradientUnits="userSpaceOnUse">
                                         <stop offset="0%" stop-color="#FFFFFF" />
                                         <stop offset="100%" stop-color="#eef6fa" />
                                     </linearGradient>
@@ -177,7 +227,8 @@
                                         <stop offset="100%" stop-color="#F59E0B" />
                                     </linearGradient>
                                     <filter id="dashBannerShadow" x="-10%" y="-10%" width="120%" height="125%">
-                                        <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#052030" flood-opacity="0.14" />
+                                        <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#052030"
+                                            flood-opacity="0.14" />
                                     </filter>
                                 </defs>
 
@@ -186,14 +237,19 @@
                                 <ellipse cx="154" cy="113" rx="88" ry="5" fill="#75b4d6" fill-opacity="0.4" />
 
                                 <!-- Botanical Leaves Accents Left & Right -->
-                                <path d="M46 102C34 89 32 70 42 56C51 68 53 87 46 102Z" fill="url(#dashLeafTint)" fill-opacity="0.72" />
-                                <path d="M56 104C48 93 49 79 58 70C64 80 63 94 56 104Z" fill="#1a6f9c" fill-opacity="0.62" />
-                                <path d="M262 101C274 87 274 66 262 52C253 66 253 86 262 101Z" fill="url(#dashLeafTint)" fill-opacity="0.78" />
-                                <path d="M251 104C259 93 258 79 249 69C243 79 244 94 251 104Z" fill="#0f5679" fill-opacity="0.62" />
+                                <path d="M46 102C34 89 32 70 42 56C51 68 53 87 46 102Z" fill="url(#dashLeafTint)"
+                                    fill-opacity="0.72" />
+                                <path d="M56 104C48 93 49 79 58 70C64 80 63 94 56 104Z" fill="#1a6f9c"
+                                    fill-opacity="0.62" />
+                                <path d="M262 101C274 87 274 66 262 52C253 66 253 86 262 101Z" fill="url(#dashLeafTint)"
+                                    fill-opacity="0.78" />
+                                <path d="M251 104C259 93 258 79 249 69C243 79 244 94 251 104Z" fill="#0f5679"
+                                    fill-opacity="0.62" />
 
                                 <!-- Main Recruitment Dashboard Window -->
                                 <g filter="url(#dashBannerShadow)">
-                                    <rect x="70" y="18" width="166" height="86" rx="12" fill="url(#dashCardFrameGrad)" />
+                                    <rect x="70" y="18" width="166" height="86" rx="12"
+                                        fill="url(#dashCardFrameGrad)" />
                                     <rect x="76" y="24" width="154" height="74" rx="8" fill="url(#dashCardInnerGrad)" />
 
                                     <!-- Top Window Chrome Bar -->
@@ -204,7 +260,8 @@
                                     <rect x="108" y="27.5" width="54" height="4" rx="2" fill="#d5e9f3" />
 
                                     <!-- Left: Hiring Funnel Bars inside Dashboard -->
-                                    <rect x="83" y="40" width="82" height="53" rx="6" fill="#FFFFFF" stroke="#d5e9f3" stroke-width="1" />
+                                    <rect x="83" y="40" width="82" height="53" rx="6" fill="#FFFFFF" stroke="#d5e9f3"
+                                        stroke-width="1" />
                                     <rect x="89" y="46" width="38" height="3.5" rx="1.75" fill="#0f5679" />
                                     <rect x="89" y="54" width="68" height="5" rx="2.5" fill="#0ea5e9" />
                                     <rect x="89" y="62.5" width="56" height="5" rx="2.5" fill="#1a6f9c" />
@@ -212,54 +269,68 @@
                                     <rect x="89" y="79.5" width="28" height="5" rx="2.5" fill="#10b981" />
 
                                     <!-- Right: KPI & Trend Sparkline Card inside Dashboard -->
-                                    <rect x="170" y="40" width="53" height="25" rx="5" fill="#FFFFFF" stroke="#d5e9f3" stroke-width="1" />
+                                    <rect x="170" y="40" width="53" height="25" rx="5" fill="#FFFFFF" stroke="#d5e9f3"
+                                        stroke-width="1" />
                                     <rect x="175" y="45" width="22" height="3" rx="1.5" fill="#75b4d6" />
-                                    <path d="M175 59L184 54L192 56L202 48L216 45" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                    <path d="M175 59L184 54L192 56L202 48L216 45" stroke="#10B981" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
                                     <circle cx="216" cy="45" r="2.2" fill="#10B981" />
 
                                     <!-- Bottom-Right: Target / Hired Mini Card -->
-                                    <rect x="170" y="69" width="53" height="24" rx="5" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1" />
+                                    <rect x="170" y="69" width="53" height="24" rx="5" fill="#ECFDF5" stroke="#A7F3D0"
+                                        stroke-width="1" />
                                     <circle cx="181" cy="81" r="6" fill="#10B981" />
-                                    <path d="M178.5 81L180.3 82.8L183.8 79.2" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                    <path d="M178.5 81L180.3 82.8L183.8 79.2" stroke="#FFFFFF" stroke-width="1.5"
+                                        stroke-linecap="round" stroke-linejoin="round" />
                                     <rect x="191" y="76" width="24" height="3.5" rx="1.75" fill="#059669" />
                                     <rect x="191" y="82.5" width="16" height="3" rx="1.5" fill="#6EE7B7" />
                                 </g>
 
                                 <!-- Floating Left Donut AI Match Card -->
                                 <g filter="url(#dashBannerShadow)">
-                                    <rect x="34" y="16" width="56" height="34" rx="9" fill="#FFFFFF" stroke="#d5e9f3" stroke-width="1.2" />
+                                    <rect x="34" y="16" width="56" height="34" rx="9" fill="#FFFFFF" stroke="#d5e9f3"
+                                        stroke-width="1.2" />
                                     <circle cx="50" cy="33" r="9" stroke="#d5e9f3" stroke-width="3.2" />
-                                    <path d="M50 24A9 9 0 1 1 42 29" stroke="#10B981" stroke-width="3.2" stroke-linecap="round" />
-                                    <text x="63" y="32" fill="#059669" font-family="Roboto, sans-serif" font-size="8.5" font-weight="800">94%</text>
+                                    <path d="M50 24A9 9 0 1 1 42 29" stroke="#10B981" stroke-width="3.2"
+                                        stroke-linecap="round" />
+                                    <text x="63" y="32" fill="#059669" font-family="Roboto, sans-serif" font-size="8.5"
+                                        font-weight="800">94%</text>
                                     <rect x="63" y="35.5" width="20" height="3" rx="1.5" fill="#75b4d6" />
                                 </g>
 
                                 <!-- Floating Bottom-Left Candidate Badge -->
                                 <g filter="url(#dashBannerShadow)">
-                                    <rect x="44" y="58" width="46" height="44" rx="8" fill="#FFFFFF" stroke="#add3e7" stroke-width="1.4" />
+                                    <rect x="44" y="58" width="46" height="44" rx="8" fill="#FFFFFF" stroke="#add3e7"
+                                        stroke-width="1.4" />
                                     <circle cx="67" cy="73" r="7" fill="#eef6fa" />
                                     <circle cx="67" cy="71" r="2.8" fill="#0f5679" />
-                                    <path d="M61.5 78.5C61.5 76 64 74.5 67 74.5C70 74.5 72.5 76 72.5 78.5" fill="#0f5679" />
+                                    <path d="M61.5 78.5C61.5 76 64 74.5 67 74.5C70 74.5 72.5 76 72.5 78.5"
+                                        fill="#0f5679" />
                                     <rect x="52" y="85" width="30" height="3.2" rx="1.6" fill="#0f5679" />
                                     <rect x="56" y="91" width="22" height="2.8" rx="1.4" fill="#10B981" />
                                 </g>
 
                                 <!-- Floating Top-Right Star Performance Pill -->
                                 <g filter="url(#dashBannerShadow)">
-                                    <rect x="176" y="9" width="74" height="24" rx="12" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.4" />
-                                    <path d="M188 15L189.4 17.9L192.6 18.4L190.3 20.6L190.8 23.8L188 22.3L185.2 23.8L185.7 20.6L183.4 18.4L186.6 17.9L188 15Z" fill="url(#dashGoldGrad)" />
+                                    <rect x="176" y="9" width="74" height="24" rx="12" fill="#FFFFFF" stroke="#FDE68A"
+                                        stroke-width="1.4" />
+                                    <path
+                                        d="M188 15L189.4 17.9L192.6 18.4L190.3 20.6L190.8 23.8L188 22.3L185.2 23.8L185.7 20.6L183.4 18.4L186.6 17.9L188 15Z"
+                                        fill="url(#dashGoldGrad)" />
                                     <rect x="197" y="17.5" width="42" height="3.5" rx="1.75" fill="#0f5679" />
                                     <rect x="197" y="23" width="28" height="2.5" rx="1.25" fill="#10B981" />
                                 </g>
 
                                 <!-- Foreground Calendar & Schedule Check Floating Card -->
                                 <g filter="url(#dashBannerShadow)">
-                                    <rect x="206" y="58" width="46" height="44" rx="9" fill="#FFFFFF" stroke="#add3e7" stroke-width="1.5" />
+                                    <rect x="206" y="58" width="46" height="44" rx="9" fill="#FFFFFF" stroke="#add3e7"
+                                        stroke-width="1.5" />
                                     <rect x="206" y="58" width="46" height="12" rx="6" fill="#0f5679" />
                                     <rect x="215" y="55" width="4" height="6" rx="2" fill="#3d90be" />
                                     <rect x="239" y="55" width="4" height="6" rx="2" fill="#3d90be" />
                                     <circle cx="229" cy="84" r="9" fill="#ECFDF5" />
-                                    <path d="M225 84L227.8 86.8L233.5 81" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                    <path d="M225 84L227.8 86.8L233.5 81" stroke="#10B981" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
                                 </g>
                             </svg>
                         </div>
@@ -270,19 +341,23 @@
                 <section id="kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"></section>
 
                 <!-- Quick Actions Bar (Moved below KPI overview, above Funnel & Sources) -->
-                <section class="bg-white rounded-2xl border border-slate-200/80 shadow-card px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <section
+                    class="bg-white rounded-2xl border border-slate-200/80 shadow-card px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="flex items-center gap-2.5 text-xs sm:text-sm font-bold text-slate-700">
-                        <span class="w-7 h-7 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
+                        <span
+                            class="w-7 h-7 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
                             <i data-lucide="zap" class="w-4 h-4"></i>
                         </span>
                         <span data-i18n="quickActionsTitle">Thao tác nhanh Tuyển dụng</span>
                     </div>
                     <div class="flex flex-wrap items-center gap-2.5">
-                        <a href="careers.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs sm:text-sm font-bold shadow-2xs transition-all">
+                        <a href="careers.html"
+                            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs sm:text-sm font-bold shadow-2xs transition-all">
                             <i data-lucide="external-link" class="w-4 h-4 text-emerald-600"></i>
                             <span data-i18n="openCareersBtn">Mở Cổng Careers</span>
                         </a>
-                        <a href="requisitions.html?create=1" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-all active:scale-95">
+                        <a href="requisitions.html?create=1"
+                            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-all active:scale-95">
                             <i data-lucide="plus" class="w-4 h-4"></i>
                             <span data-i18n="newReqBtn">Tạo đơn tuyển dụng</span>
                         </a>
@@ -292,16 +367,19 @@
                 <!-- Middle Analytics Row: Recruitment Funnel & Candidate Sources -->
                 <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
                     <!-- Funnel Card (7 cols) -->
-                    <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 shadow-card p-5 sm:p-6 flex flex-col justify-between">
+                    <div
+                        class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 shadow-card p-5 sm:p-6 flex flex-col justify-between">
                         <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
                             <div>
                                 <h2 class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2">
                                     <i data-lucide="filter" class="w-4 h-4 text-brand-600"></i>
                                     <span data-i18n="funnelTitle">Phễu chuyển đổi ứng viên (ATS Funnel)</span>
                                 </h2>
-                                <p class="text-xs text-slate-500 mt-0.5">Nhấp vào từng giai đoạn để mở trực tiếp danh sách trên bảng ATS</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Nhấp vào từng giai đoạn để mở trực tiếp danh
+                                    sách trên bảng ATS</p>
                             </div>
-                            <a href="candidates.html" class="text-xs font-bold text-brand-600 hover:underline flex items-center gap-1">
+                            <a href="candidates.html"
+                                class="text-xs font-bold text-brand-600 hover:underline flex items-center gap-1">
                                 <span>Xem bảng Kanban</span>
                                 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                             </a>
@@ -310,26 +388,33 @@
                     </div>
 
                     <!-- Sources & AI Match Card (5 cols) -->
-                    <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 shadow-card p-5 sm:p-6 flex flex-col justify-between space-y-5">
+                    <div
+                        class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 shadow-card p-5 sm:p-6 flex flex-col justify-between space-y-5">
                         <div class="flex items-center justify-between pb-4 border-b border-slate-100">
                             <div>
                                 <h2 class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2">
                                     <i data-lucide="pie-chart" class="w-4 h-4 text-emerald-600"></i>
                                     <span data-i18n="sourceTitle">Hiệu quả nguồn ứng viên</span>
                                 </h2>
-                                <p class="text-xs text-slate-500 mt-0.5">Phân bổ hồ sơ theo kênh thu hút &amp; chất lượng AI Match</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Phân bổ hồ sơ theo kênh thu hút &amp; chất
+                                    lượng AI Match</p>
                             </div>
-                            <span id="avg-ai-badge" class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-extrabold"></span>
+                            <span id="avg-ai-badge"
+                                class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-extrabold"></span>
                         </div>
                         <div id="source-breakdown" class="space-y-3"></div>
                         <div class="pt-3 border-t border-slate-100 grid grid-cols-2 gap-2.5">
-                            <a href="talent-pool.html" class="p-3 rounded-xl bg-brand-50/70 hover:bg-brand-100/70 border border-brand-100 transition-colors">
+                            <a href="talent-pool.html"
+                                class="p-3 rounded-xl bg-brand-50/70 hover:bg-brand-100/70 border border-brand-100 transition-colors">
                                 <div class="text-[11px] font-semibold text-brand-700">Ngân hàng ứng viên</div>
-                                <div id="pool-quick-count" class="text-lg font-extrabold text-brand-950 mt-0.5">0 hồ sơ</div>
+                                <div id="pool-quick-count" class="text-lg font-extrabold text-brand-950 mt-0.5">0 hồ sơ
+                                </div>
                             </a>
-                            <a href="careers.html" class="p-3 rounded-xl bg-emerald-50/70 hover:bg-emerald-100/70 border border-emerald-100 transition-colors">
+                            <a href="careers.html"
+                                class="p-3 rounded-xl bg-emerald-50/70 hover:bg-emerald-100/70 border border-emerald-100 transition-colors">
                                 <div class="text-[11px] font-semibold text-emerald-700">Tin đang đăng Web</div>
-                                <div id="web-quick-count" class="text-lg font-extrabold text-emerald-950 mt-0.5">0 vị trí</div>
+                                <div id="web-quick-count" class="text-lg font-extrabold text-emerald-950 mt-0.5">0 vị
+                                    trí</div>
                             </a>
                         </div>
                     </div>
@@ -338,7 +423,8 @@
                 <!-- Bottom Operational Row: Today's Interviews & Requisitions + Recent Applicants -->
                 <section class="grid grid-cols-1 xl:grid-cols-12 gap-5">
                     <!-- Left: Upcoming Interviews (5 cols) -->
-                    <div class="xl:col-span-5 bg-white rounded-2xl border border-slate-200/80 shadow-card p-5 sm:p-6 space-y-4">
+                    <div
+                        class="xl:col-span-5 bg-white rounded-2xl border border-slate-200/80 shadow-card p-5 sm:p-6 space-y-4">
                         <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                             <div>
                                 <h2 class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2">
@@ -347,7 +433,8 @@
                                 </h2>
                                 <p class="text-xs text-slate-500 mt-0.5">Hôm nay: Thứ Năm, 17/12/2026</p>
                             </div>
-                            <a href="interviews.html" class="text-xs font-bold text-brand-600 hover:underline">Mở lịch đầy đủ →</a>
+                            <a href="interviews.html" class="text-xs font-bold text-brand-600 hover:underline">Mở lịch
+                                đầy đủ →</a>
                         </div>
                         <div id="today-interviews-list" class="space-y-3"></div>
                     </div>
@@ -358,13 +445,16 @@
                         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-card p-5 sm:p-6 space-y-4">
                             <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                                 <div>
-                                    <h2 class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2">
+                                    <h2
+                                        class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2">
                                         <i data-lucide="briefcase" class="w-4 h-4 text-amber-600"></i>
                                         <span>Đơn tuyển dụng &amp; Chờ duyệt đăng Web</span>
                                     </h2>
-                                    <p class="text-xs text-slate-500 mt-0.5">Theo dõi tiến độ chỉ tiêu và duyệt xuất bản nhanh lên Cổng Careers</p>
+                                    <p class="text-xs text-slate-500 mt-0.5">Theo dõi tiến độ chỉ tiêu và duyệt xuất bản
+                                        nhanh lên Cổng Careers</p>
                                 </div>
-                                <a href="requisitions.html" class="text-xs font-bold text-brand-600 hover:underline">Quản lý tất cả →</a>
+                                <a href="requisitions.html"
+                                    class="text-xs font-bold text-brand-600 hover:underline">Quản lý tất cả →</a>
                             </div>
                             <div id="req-quick-list" class="divide-y divide-slate-100"></div>
                         </div>
@@ -373,13 +463,16 @@
                         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-card p-5 sm:p-6 space-y-4">
                             <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                                 <div>
-                                    <h2 class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2">
+                                    <h2
+                                        class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2">
                                         <i data-lucide="sparkles" class="w-4 h-4 text-sky-600"></i>
                                         <span>Hồ sơ ứng tuyển mới nhất (ATS)</span>
                                     </h2>
-                                    <p class="text-xs text-slate-500 mt-0.5">Tự động cập nhật khi ứng viên nộp đơn từ Cổng Careers</p>
+                                    <p class="text-xs text-slate-500 mt-0.5">Tự động cập nhật khi ứng viên nộp đơn từ
+                                        Cổng Careers</p>
                                 </div>
-                                <a href="candidates.html" class="text-xs font-bold text-brand-600 hover:underline">Xử lý hồ sơ →</a>
+                                <a href="candidates.html" class="text-xs font-bold text-brand-600 hover:underline">Xử lý
+                                    hồ sơ →</a>
                             </div>
                             <div id="recent-apps-list" class="divide-y divide-slate-100"></div>
                         </div>
@@ -390,7 +483,8 @@
     </div>
 
     <!-- Toast Notification -->
-    <div id="dash-toast" class="hidden fixed bottom-5 right-5 z-[60] flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-medium shadow-2xl border border-slate-700">
+    <div id="dash-toast"
+        class="hidden fixed bottom-5 right-5 z-[60] flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-medium shadow-2xl border border-slate-700">
         <div class="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
             <i data-lucide="check" class="w-4 h-4"></i>
         </div>
@@ -398,146 +492,146 @@
     </div>
 
     <script>
-        (function () {
-            'use strict';
+            (function () {
+                'use strict';
 
-            const I18N = {
-                VI: {
-                    breadcrumbModule: 'Tuyển dụng',
-                    breadcrumbPage: 'Tổng quan Tuyển dụng',
-                    heroTitle: 'Tổng quan Tuyển dụng',
-                    heroSubtitle: 'Theo dõi toàn trình thu hút nhân tài từ Đơn tuyển dụng, Cổng Careers, Phễu ATS, Lịch phỏng vấn đến Ngân hàng ứng viên tiềm năng.',
-                    quickActionsTitle: 'Thao tác nhanh Tuyển dụng',
-                    openCareersBtn: 'Mở Cổng Careers',
-                    newReqBtn: 'Tạo đơn tuyển dụng',
-                    funnelTitle: 'Phễu chuyển đổi ứng viên (ATS Funnel)',
-                    sourceTitle: 'Hiệu quả nguồn ứng viên'
-                },
-                EN: {
-                    breadcrumbModule: 'Recruitment',
-                    breadcrumbPage: 'Recruitment Dashboard',
-                    heroTitle: 'Recruitment Dashboard',
-                    heroSubtitle: 'Track end-to-end hiring performance across Requisitions, Careers Portal, ATS Pipeline, Interviews, and Talent Pool.',
-                    quickActionsTitle: 'Quick Recruitment Actions',
-                    openCareersBtn: 'Open Careers Portal',
-                    newReqBtn: 'New Requisition',
-                    funnelTitle: 'Candidate Conversion Funnel (ATS)',
-                    sourceTitle: 'Application Sources & AI Match'
-                },
-                KR: {
-                    breadcrumbModule: '채용 관리',
-                    breadcrumbPage: '채용 대시보드',
-                    heroTitle: '채용 통합 대시보드',
-                    heroSubtitle: '채용 요청서, 커리어 포털, ATS 파이프라인, 면접 일정 및 인재풀 현황을 한눈에 파악합니다.',
-                    quickActionsTitle: '채용 빠른 실행',
-                    openCareersBtn: '채용 포털 열기',
-                    newReqBtn: '신규 채용 공고',
-                    funnelTitle: '지원자 전환 퍼널 (ATS)',
-                    sourceTitle: '지원 경로 및 AI 매칭 분석'
-                }
-            };
-
-            const STAGES_META = [
-                { key: 'new', label: 'Mới nộp', barCls: 'bg-sky-500', pillCls: 'bg-sky-50 text-sky-700 border-sky-200' },
-                { key: 'screening', label: 'Sàng lọc CV', barCls: 'bg-indigo-500', pillCls: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
-                { key: 'interview_1', label: 'Phỏng vấn Vòng 1', barCls: 'bg-amber-500', pillCls: 'bg-amber-50 text-amber-700 border-amber-200' },
-                { key: 'interview_2', label: 'PV Chuyên môn (V2)', barCls: 'bg-purple-500', pillCls: 'bg-purple-50 text-purple-700 border-purple-200' },
-                { key: 'offer', label: 'Đề xuất Offer', barCls: 'bg-teal-500', pillCls: 'bg-teal-50 text-teal-700 border-teal-200' },
-                { key: 'hired', label: 'Đã tuyển', barCls: 'bg-emerald-500', pillCls: 'bg-emerald-50 text-emerald-700 border-emerald-200' }
-            ];
-
-            let searchQuery = '';
-
-            function showToast(msg) {
-                const el = document.getElementById('dash-toast');
-                const msgEl = document.getElementById('dash-toast-msg');
-                if (!el || !msgEl) return;
-                msgEl.textContent = msg;
-                el.classList.remove('hidden');
-                clearTimeout(el._timer);
-                el._timer = setTimeout(() => el.classList.add('hidden'), 3200);
-            }
-
-            const LANG_NAMES = { VI: 'Tiếng Việt', EN: 'English', KR: '한국어' };
-
-            function applyI18n() {
-                const lang = IHRONE_STORE.getLang();
-                const dict = I18N[lang] || I18N.VI;
-                document.querySelectorAll('[data-i18n]').forEach(el => {
-                    const key = el.getAttribute('data-i18n');
-                    if (dict[key]) el.textContent = dict[key];
-                });
-                const lbl = document.getElementById('lang-current-label');
-                if (lbl) lbl.textContent = LANG_NAMES[lang] || 'Tiếng Việt';
-                document.querySelectorAll('#lang-dropdown [data-lang]').forEach(btn => {
-                    const check = btn.querySelector('.lang-check');
-                    if (check) check.classList.toggle('hidden', btn.getAttribute('data-lang') !== lang);
-                });
-            }
-
-            function getInitials(name) {
-                const parts = (name || '').trim().split(/\s+/);
-                if (!parts.length) return 'UV';
-                if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-                return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-            }
-
-            function renderDashboard() {
-                const state = IHRONE_STORE.getState();
-                const reqs = state.requisitions;
-                const apps = state.applications;
-                const ivs = state.interviews;
-                const pool = state.talentPool;
-                const kw = searchQuery.trim().toLowerCase();
-
-                // 1. KPI Cards
-                const openReqs = reqs.filter(r => r.approvalStatus !== 'expired');
-                const publishedReqs = reqs.filter(r => r.isPublished);
-                const pendingReqs = reqs.filter(r => r.approvalStatus === 'pending');
-                const totalHeadcount = openReqs.reduce((s, r) => s + Number(r.headcount || 0), 0);
-                const totalHired = openReqs.reduce((s, r) => s + Number(r.hiredCount || 0), 0);
-                const fillRate = totalHeadcount ? Math.round((totalHired / totalHeadcount) * 100) : 0;
-
-                const newAppsCount = apps.filter(a => a.stage === 'new' || a.stage === 'screening').length;
-                const todayIvs = ivs.filter(i => i.date === IHRONE_STORE.TODAY_DATE && i.status !== 'cancelled');
-                const pendingConfirmIvs = ivs.filter(i => i.status === 'pending_confirm').length;
-                const offerOrHiredCount = apps.filter(a => a.stage === 'offer' || a.stage === 'hired').length;
-                const onboardedCount = apps.filter(a => a.isOnboarded).length;
-
-                const kpiHtml = [
-                    {
-                        href: 'requisitions.html',
-                        title: 'Đơn tuyển dụng & Đăng Web',
-                        value: `${publishedReqs.length} <span class="text-sm font-semibold text-slate-400">/ ${openReqs.length} mở</span>`,
-                        sub: `<span class="text-emerald-600 font-bold">${fillRate}% chỉ tiêu</span> (${totalHired}/${totalHeadcount} nhân sự) • ${pendingReqs.length} chờ duyệt`,
-                        icon: 'globe',
-                        iconBox: 'bg-brand-50 text-brand-600 border-brand-100'
+                const I18N = {
+                    VI: {
+                        breadcrumbModule: 'Tuyển dụng',
+                        breadcrumbPage: 'Tổng quan Tuyển dụng',
+                        heroTitle: 'Tổng quan Tuyển dụng',
+                        heroSubtitle: 'Theo dõi toàn trình thu hút nhân tài từ Đơn tuyển dụng, Cổng Careers, Phễu ATS, Lịch phỏng vấn đến Ngân hàng ứng viên tiềm năng.',
+                        quickActionsTitle: 'Thao tác nhanh Tuyển dụng',
+                        openCareersBtn: 'Mở Cổng Careers',
+                        newReqBtn: 'Tạo đơn tuyển dụng',
+                        funnelTitle: 'Phễu chuyển đổi ứng viên (ATS Funnel)',
+                        sourceTitle: 'Hiệu quả nguồn ứng viên'
                     },
-                    {
-                        href: 'candidates.html',
-                        title: 'Hồ sơ ứng viên (ATS)',
-                        value: `${apps.length}`,
-                        sub: `<span class="text-sky-600 font-bold">${newAppsCount} hồ sơ mới/sàng lọc</span> đang chờ xử lý`,
-                        icon: 'file-user',
-                        iconBox: 'bg-sky-50 text-sky-600 border-sky-100'
+                    EN: {
+                        breadcrumbModule: 'Recruitment',
+                        breadcrumbPage: 'Recruitment Dashboard',
+                        heroTitle: 'Recruitment Dashboard',
+                        heroSubtitle: 'Track end-to-end hiring performance across Requisitions, Careers Portal, ATS Pipeline, Interviews, and Talent Pool.',
+                        quickActionsTitle: 'Quick Recruitment Actions',
+                        openCareersBtn: 'Open Careers Portal',
+                        newReqBtn: 'New Requisition',
+                        funnelTitle: 'Candidate Conversion Funnel (ATS)',
+                        sourceTitle: 'Application Sources & AI Match'
                     },
-                    {
-                        href: 'interviews.html',
-                        title: 'Lịch phỏng vấn hôm nay',
-                        value: `${todayIvs.length} <span class="text-sm font-semibold text-slate-400">/ ${ivs.filter(i => i.status !== 'cancelled').length} lịch</span>`,
-                        sub: `<span class="text-amber-600 font-bold">${pendingConfirmIvs} lịch chờ XN</span> • Đồng bộ Meet`,
-                        icon: 'calendar-days',
-                        iconBox: 'bg-amber-50 text-amber-600 border-amber-100'
-                    },
-                    {
-                        href: 'talent-pool.html',
-                        title: 'Offer & Ngân hàng ứng viên',
-                        value: `${offerOrHiredCount} <span class="text-sm font-semibold text-slate-400">Offer/Tuyển</span>`,
-                        sub: `<span class="text-emerald-600 font-bold">${onboardedCount} đã nhận việc</span> • ${pool.length} hồ sơ Talent Pool`,
-                        icon: 'award',
-                        iconBox: 'bg-emerald-50 text-emerald-600 border-emerald-100'
+                    KR: {
+                        breadcrumbModule: '채용 관리',
+                        breadcrumbPage: '채용 대시보드',
+                        heroTitle: '채용 통합 대시보드',
+                        heroSubtitle: '채용 요청서, 커리어 포털, ATS 파이프라인, 면접 일정 및 인재풀 현황을 한눈에 파악합니다.',
+                        quickActionsTitle: '채용 빠른 실행',
+                        openCareersBtn: '채용 포털 열기',
+                        newReqBtn: '신규 채용 공고',
+                        funnelTitle: '지원자 전환 퍼널 (ATS)',
+                        sourceTitle: '지원 경로 및 AI 매칭 분석'
                     }
-                ].map(k => `
+                };
+
+                const STAGES_META = [
+                    { key: 'new', label: 'Mới nộp', barCls: 'bg-sky-500', pillCls: 'bg-sky-50 text-sky-700 border-sky-200' },
+                    { key: 'screening', label: 'Sàng lọc CV', barCls: 'bg-indigo-500', pillCls: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
+                    { key: 'interview_1', label: 'Phỏng vấn Vòng 1', barCls: 'bg-amber-500', pillCls: 'bg-amber-50 text-amber-700 border-amber-200' },
+                    { key: 'interview_2', label: 'PV Chuyên môn (V2)', barCls: 'bg-purple-500', pillCls: 'bg-purple-50 text-purple-700 border-purple-200' },
+                    { key: 'offer', label: 'Đề xuất Offer', barCls: 'bg-teal-500', pillCls: 'bg-teal-50 text-teal-700 border-teal-200' },
+                    { key: 'hired', label: 'Đã tuyển', barCls: 'bg-emerald-500', pillCls: 'bg-emerald-50 text-emerald-700 border-emerald-200' }
+                ];
+
+                let searchQuery = '';
+
+                function showToast(msg) {
+                    const el = document.getElementById('dash-toast');
+                    const msgEl = document.getElementById('dash-toast-msg');
+                    if (!el || !msgEl) return;
+                    msgEl.textContent = msg;
+                    el.classList.remove('hidden');
+                    clearTimeout(el._timer);
+                    el._timer = setTimeout(() => el.classList.add('hidden'), 3200);
+                }
+
+                const LANG_NAMES = { VI: 'Tiếng Việt', EN: 'English', KR: '한국어' };
+
+                function applyI18n() {
+                    const lang = IHRONE_STORE.getLang();
+                    const dict = I18N[lang] || I18N.VI;
+                    document.querySelectorAll('[data-i18n]').forEach(el => {
+                        const key = el.getAttribute('data-i18n');
+                        if (dict[key]) el.textContent = dict[key];
+                    });
+                    const lbl = document.getElementById('lang-current-label');
+                    if (lbl) lbl.textContent = LANG_NAMES[lang] || 'Tiếng Việt';
+                    document.querySelectorAll('#lang-dropdown [data-lang]').forEach(btn => {
+                        const check = btn.querySelector('.lang-check');
+                        if (check) check.classList.toggle('hidden', btn.getAttribute('data-lang') !== lang);
+                    });
+                }
+
+                function getInitials(name) {
+                    const parts = (name || '').trim().split(/\s+/);
+                    if (!parts.length) return 'UV';
+                    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+                    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+                }
+
+                function renderDashboard() {
+                    const state = IHRONE_STORE.getState();
+                    const reqs = state.requisitions;
+                    const apps = state.applications;
+                    const ivs = state.interviews;
+                    const pool = state.talentPool;
+                    const kw = searchQuery.trim().toLowerCase();
+
+                    // 1. KPI Cards
+                    const openReqs = reqs.filter(r => r.approvalStatus !== 'expired');
+                    const publishedReqs = reqs.filter(r => r.isPublished);
+                    const pendingReqs = reqs.filter(r => r.approvalStatus === 'pending');
+                    const totalHeadcount = openReqs.reduce((s, r) => s + Number(r.headcount || 0), 0);
+                    const totalHired = openReqs.reduce((s, r) => s + Number(r.hiredCount || 0), 0);
+                    const fillRate = totalHeadcount ? Math.round((totalHired / totalHeadcount) * 100) : 0;
+
+                    const newAppsCount = apps.filter(a => a.stage === 'new' || a.stage === 'screening').length;
+                    const todayIvs = ivs.filter(i => i.date === IHRONE_STORE.TODAY_DATE && i.status !== 'cancelled');
+                    const pendingConfirmIvs = ivs.filter(i => i.status === 'pending_confirm').length;
+                    const offerOrHiredCount = apps.filter(a => a.stage === 'offer' || a.stage === 'hired').length;
+                    const onboardedCount = apps.filter(a => a.isOnboarded).length;
+
+                    const kpiHtml = [
+                        {
+                            href: 'requisitions.html',
+                            title: 'Đơn tuyển dụng & Đăng Web',
+                            value: `${publishedReqs.length} <span class="text-sm font-semibold text-slate-400">/ ${openReqs.length} mở</span>`,
+                            sub: `<span class="text-emerald-600 font-bold">${fillRate}% chỉ tiêu</span> (${totalHired}/${totalHeadcount} nhân sự) • ${pendingReqs.length} chờ duyệt`,
+                            icon: 'globe',
+                            iconBox: 'bg-brand-50 text-brand-600 border-brand-100'
+                        },
+                        {
+                            href: 'candidates.html',
+                            title: 'Hồ sơ ứng viên (ATS)',
+                            value: `${apps.length}`,
+                            sub: `<span class="text-sky-600 font-bold">${newAppsCount} hồ sơ mới/sàng lọc</span> đang chờ xử lý`,
+                            icon: 'file-user',
+                            iconBox: 'bg-sky-50 text-sky-600 border-sky-100'
+                        },
+                        {
+                            href: 'interviews.html',
+                            title: 'Lịch phỏng vấn hôm nay',
+                            value: `${todayIvs.length} <span class="text-sm font-semibold text-slate-400">/ ${ivs.filter(i => i.status !== 'cancelled').length} lịch</span>`,
+                            sub: `<span class="text-amber-600 font-bold">${pendingConfirmIvs} lịch chờ XN</span> • Đồng bộ Meet`,
+                            icon: 'calendar-days',
+                            iconBox: 'bg-amber-50 text-amber-600 border-amber-100'
+                        },
+                        {
+                            href: 'talent-pool.html',
+                            title: 'Offer & Ngân hàng ứng viên',
+                            value: `${offerOrHiredCount} <span class="text-sm font-semibold text-slate-400">Offer/Tuyển</span>`,
+                            sub: `<span class="text-emerald-600 font-bold">${onboardedCount} đã nhận việc</span> • ${pool.length} hồ sơ Talent Pool`,
+                            icon: 'award',
+                            iconBox: 'bg-emerald-50 text-emerald-600 border-emerald-100'
+                        }
+                    ].map(k => `
                     <a href="${k.href}" class="group bg-white rounded-2xl border border-slate-200/80 shadow-card hover:shadow-soft hover:border-brand-300 p-5 transition-all flex items-start justify-between gap-3">
                         <div class="min-w-0">
                             <div class="text-xs font-semibold text-slate-500">${k.title}</div>
@@ -549,15 +643,15 @@
                         </div>
                     </a>
                 `).join('');
-                document.getElementById('kpi-grid').innerHTML = kpiHtml;
+                    document.getElementById('kpi-grid').innerHTML = kpiHtml;
 
-                // 2. Funnel Bars
-                const maxStageCount = Math.max(1, ...STAGES_META.map(s => apps.filter(a => a.stage === s.key).length));
-                document.getElementById('funnel-bars').innerHTML = STAGES_META.map(s => {
-                    const count = apps.filter(a => a.stage === s.key).length;
-                    const pctOfTotal = apps.length ? Math.round((count / apps.length) * 100) : 0;
-                    const barWidth = Math.max(8, Math.round((count / maxStageCount) * 100));
-                    return `
+                    // 2. Funnel Bars
+                    const maxStageCount = Math.max(1, ...STAGES_META.map(s => apps.filter(a => a.stage === s.key).length));
+                    document.getElementById('funnel-bars').innerHTML = STAGES_META.map(s => {
+                        const count = apps.filter(a => a.stage === s.key).length;
+                        const pctOfTotal = apps.length ? Math.round((count / apps.length) * 100) : 0;
+                        const barWidth = Math.max(8, Math.round((count / maxStageCount) * 100));
+                        return `
                         <a href="candidates.html?stage=${s.key}" class="block group p-2 -mx-2 rounded-xl hover:bg-slate-50 transition-colors">
                             <div class="flex items-center justify-between text-xs mb-1.5">
                                 <span class="font-bold text-slate-700 group-hover:text-brand-700">${s.label}</span>
@@ -568,27 +662,27 @@
                             </div>
                         </a>
                     `;
-                }).join('');
+                    }).join('');
 
-                // 3. Sources & Avg AI Match
-                const avgAi = apps.length ? Math.round(apps.reduce((s, a) => s + Number(a.aiMatch || 0), 0) / apps.length) : 0;
-                document.getElementById('avg-ai-badge').textContent = `AI Match TB: ${avgAi}%`;
-                document.getElementById('pool-quick-count').textContent = `${pool.length} hồ sơ`;
-                document.getElementById('web-quick-count').textContent = `${publishedReqs.length} vị trí`;
+                    // 3. Sources & Avg AI Match
+                    const avgAi = apps.length ? Math.round(apps.reduce((s, a) => s + Number(a.aiMatch || 0), 0) / apps.length) : 0;
+                    document.getElementById('avg-ai-badge').textContent = `AI Match TB: ${avgAi}%`;
+                    document.getElementById('pool-quick-count').textContent = `${pool.length} hồ sơ`;
+                    document.getElementById('web-quick-count').textContent = `${publishedReqs.length} vị trí`;
 
-                const sourceMap = {};
-                apps.forEach(a => {
-                    const src = a.source || 'Khác';
-                    if (!sourceMap[src]) sourceMap[src] = { count: 0, totalMatch: 0 };
-                    sourceMap[src].count += 1;
-                    sourceMap[src].totalMatch += Number(a.aiMatch || 85);
-                });
-                const sourceEntries = Object.entries(sourceMap).sort((a, b) => b[1].count - a[1].count);
-                const srcColors = ['bg-brand-600', 'bg-emerald-500', 'bg-sky-500', 'bg-amber-500', 'bg-purple-500'];
-                document.getElementById('source-breakdown').innerHTML = sourceEntries.map(([src, info], idx) => {
-                    const pct = apps.length ? Math.round((info.count / apps.length) * 100) : 0;
-                    const srcAvg = Math.round(info.totalMatch / info.count);
-                    return `
+                    const sourceMap = {};
+                    apps.forEach(a => {
+                        const src = a.source || 'Khác';
+                        if (!sourceMap[src]) sourceMap[src] = { count: 0, totalMatch: 0 };
+                        sourceMap[src].count += 1;
+                        sourceMap[src].totalMatch += Number(a.aiMatch || 85);
+                    });
+                    const sourceEntries = Object.entries(sourceMap).sort((a, b) => b[1].count - a[1].count);
+                    const srcColors = ['bg-brand-600', 'bg-emerald-500', 'bg-sky-500', 'bg-amber-500', 'bg-purple-500'];
+                    document.getElementById('source-breakdown').innerHTML = sourceEntries.map(([src, info], idx) => {
+                        const pct = apps.length ? Math.round((info.count / apps.length) * 100) : 0;
+                        const srcAvg = Math.round(info.totalMatch / info.count);
+                        return `
                         <div class="space-y-1">
                             <div class="flex items-center justify-between text-xs">
                                 <div class="flex items-center gap-2 font-semibold text-slate-700">
@@ -604,25 +698,25 @@
                             </div>
                         </div>
                     `;
-                }).join('');
+                    }).join('');
 
-                // 4. Today & Upcoming Interviews
-                const filteredIvs = ivs
-                    .filter(i => i.status !== 'cancelled' && i.date >= IHRONE_STORE.TODAY_DATE)
-                    .filter(i => !kw || i.candidateName.toLowerCase().includes(kw) || i.position.toLowerCase().includes(kw))
-                    .sort((a, b) => (a.date + a.startTime).localeCompare(b.date + b.startTime))
-                    .slice(0, 5);
+                    // 4. Today & Upcoming Interviews
+                    const filteredIvs = ivs
+                        .filter(i => i.status !== 'cancelled' && i.date >= IHRONE_STORE.TODAY_DATE)
+                        .filter(i => !kw || i.candidateName.toLowerCase().includes(kw) || i.position.toLowerCase().includes(kw))
+                        .sort((a, b) => (a.date + a.startTime).localeCompare(b.date + b.startTime))
+                        .slice(0, 5);
 
-                document.getElementById('today-interviews-list').innerHTML = filteredIvs.length ? filteredIvs.map(iv => {
-                    const isToday = iv.date === IHRONE_STORE.TODAY_DATE;
-                    const statusBadge = iv.status === 'confirmed'
-                        ? '<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">Đã xác nhận</span>'
-                        : (iv.status === 'completed'
-                            ? '<span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-bold">Hoàn thành</span>'
-                            : '<span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-bold">Chờ xác nhận</span>');
-                    const dateParts = iv.date.split('-');
-                    const dateVn = `${dateParts[2]}/${dateParts[1]}`;
-                    return `
+                    document.getElementById('today-interviews-list').innerHTML = filteredIvs.length ? filteredIvs.map(iv => {
+                        const isToday = iv.date === IHRONE_STORE.TODAY_DATE;
+                        const statusBadge = iv.status === 'confirmed'
+                            ? '<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">Đã xác nhận</span>'
+                            : (iv.status === 'completed'
+                                ? '<span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-bold">Hoàn thành</span>'
+                                : '<span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-bold">Chờ xác nhận</span>');
+                        const dateParts = iv.date.split('-');
+                        const dateVn = `${dateParts[2]}/${dateParts[1]}`;
+                        return `
                         <div class="p-3.5 rounded-xl border ${isToday ? 'border-brand-200 bg-brand-50/30' : 'border-slate-200/80 bg-slate-50/60'} flex items-start justify-between gap-3">
                             <div class="flex items-start gap-3 min-w-0">
                                 <div class="w-10 h-10 rounded-xl ${iv.avatarBg || 'bg-brand-600'} text-white font-bold text-xs flex items-center justify-center shrink-0">${getInitials(iv.candidateName)}</div>
@@ -645,28 +739,28 @@
                             </div>
                         </div>
                     `;
-                }).join('') : '<div class="py-8 text-center text-xs text-slate-400">Không có lịch phỏng vấn sắp tới phù hợp từ khóa.</div>';
+                    }).join('') : '<div class="py-8 text-center text-xs text-slate-400">Không có lịch phỏng vấn sắp tới phù hợp từ khóa.</div>';
 
-                // 5. Requisitions Quick List (Pending or Active)
-                const filteredReqs = reqs
-                    .filter(r => r.approvalStatus !== 'expired')
-                    .filter(r => !kw || r.titleVi.toLowerCase().includes(kw) || r.code.toLowerCase().includes(kw))
-                    .sort((a, b) => (a.approvalStatus === 'pending' ? -1 : 1) - (b.approvalStatus === 'pending' ? -1 : 1))
-                    .slice(0, 5);
+                    // 5. Requisitions Quick List (Pending or Active)
+                    const filteredReqs = reqs
+                        .filter(r => r.approvalStatus !== 'expired')
+                        .filter(r => !kw || r.titleVi.toLowerCase().includes(kw) || r.code.toLowerCase().includes(kw))
+                        .sort((a, b) => (a.approvalStatus === 'pending' ? -1 : 1) - (b.approvalStatus === 'pending' ? -1 : 1))
+                        .slice(0, 5);
 
-                document.getElementById('req-quick-list').innerHTML = filteredReqs.map(req => {
-                    const pct = req.headcount ? Math.min(100, Math.round((req.hiredCount / req.headcount) * 100)) : 0;
-                    const badge = req.isPublished
-                        ? '<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">Đang đăng Web</span>'
-                        : (req.approvalStatus === 'pending'
-                            ? '<span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-bold">Chờ duyệt</span>'
-                            : '<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 text-[10px] font-bold">Nháp / Ẩn</span>');
+                    document.getElementById('req-quick-list').innerHTML = filteredReqs.map(req => {
+                        const pct = req.headcount ? Math.min(100, Math.round((req.hiredCount / req.headcount) * 100)) : 0;
+                        const badge = req.isPublished
+                            ? '<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">Đang đăng Web</span>'
+                            : (req.approvalStatus === 'pending'
+                                ? '<span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-bold">Chờ duyệt</span>'
+                                : '<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 text-[10px] font-bold">Nháp / Ẩn</span>');
 
-                    const actionBtn = req.approvalStatus === 'pending'
-                        ? `<button type="button" data-approve-req="${req.id}" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition-colors">Duyệt &amp; Đăng</button>`
-                        : `<a href="careers.html?job=${encodeURIComponent(req.titleVi)}" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-brand-50 text-slate-700 hover:text-brand-700 text-[11px] font-bold transition-colors">Xem Web</a>`;
+                        const actionBtn = req.approvalStatus === 'pending'
+                            ? `<button type="button" data-approve-req="${req.id}" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition-colors">Duyệt &amp; Đăng</button>`
+                            : `<a href="careers.html?job=${encodeURIComponent(req.titleVi)}" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-brand-50 text-slate-700 hover:text-brand-700 text-[11px] font-bold transition-colors">Xem Web</a>`;
 
-                    return `
+                        return `
                         <div class="py-3 flex flex-wrap items-center justify-between gap-3">
                             <div class="min-w-0 flex-1">
                                 <div class="flex items-center gap-2">
@@ -685,16 +779,16 @@
                             <div class="flex items-center gap-2 shrink-0">${actionBtn}</div>
                         </div>
                     `;
-                }).join('');
+                    }).join('');
 
-                // 6. Recent Applications Feed
-                const latestApps = apps
-                    .filter(a => !kw || a.fullName.toLowerCase().includes(kw) || a.position.toLowerCase().includes(kw) || a.code.toLowerCase().includes(kw))
-                    .slice(0, 4);
+                    // 6. Recent Applications Feed
+                    const latestApps = apps
+                        .filter(a => !kw || a.fullName.toLowerCase().includes(kw) || a.position.toLowerCase().includes(kw) || a.code.toLowerCase().includes(kw))
+                        .slice(0, 4);
 
-                document.getElementById('recent-apps-list').innerHTML = latestApps.map(app => {
-                    const st = STAGES_META.find(s => s.key === app.stage) || { label: app.stage === 'rejected' ? 'Từ chối' : 'Mới nộp', pillCls: 'bg-slate-100 text-slate-700 border-slate-200' };
-                    return `
+                    document.getElementById('recent-apps-list').innerHTML = latestApps.map(app => {
+                        const st = STAGES_META.find(s => s.key === app.stage) || { label: app.stage === 'rejected' ? 'Từ chối' : 'Mới nộp', pillCls: 'bg-slate-100 text-slate-700 border-slate-200' };
+                        return `
                         <div class="py-3 flex items-center justify-between gap-3">
                             <div class="flex items-center gap-3 min-w-0">
                                 <div class="w-9 h-9 rounded-xl ${app.avatarBg || 'bg-brand-600'} text-white font-bold text-xs flex items-center justify-center shrink-0">${getInitials(app.fullName)}</div>
@@ -712,12 +806,12 @@
                             </div>
                         </div>
                     `;
-                }).join('');
+                    }).join('');
 
-                // 7. Notifications Bell Content
-                document.getElementById('notif-badge').textContent = `${todayIvs.length + pendingReqs.length} mục`;
-                const notifItems = [
-                    ...todayIvs.slice(0, 2).map(iv => `
+                    // 7. Notifications Bell Content
+                    document.getElementById('notif-badge').textContent = `${todayIvs.length + pendingReqs.length} mục`;
+                    const notifItems = [
+                        ...todayIvs.slice(0, 2).map(iv => `
                         <div class="py-2.5 flex items-start gap-2.5">
                             <span class="w-2 h-2 rounded-full bg-emerald-500 mt-1.5 shrink-0"></span>
                             <div>
@@ -726,7 +820,7 @@
                             </div>
                         </div>
                     `),
-                    ...pendingReqs.slice(0, 2).map(r => `
+                        ...pendingReqs.slice(0, 2).map(r => `
                         <div class="py-2.5 flex items-start gap-2.5">
                             <span class="w-2 h-2 rounded-full bg-amber-500 mt-1.5 shrink-0"></span>
                             <div>
@@ -735,80 +829,81 @@
                             </div>
                         </div>
                     `)
-                ];
-                document.getElementById('notif-list').innerHTML = notifItems.length
-                    ? notifItems.join('')
-                    : '<div class="py-4 text-center text-slate-400">Không có thông báo mới.</div>';
+                    ];
+                    document.getElementById('notif-list').innerHTML = notifItems.length
+                        ? notifItems.join('')
+                        : '<div class="py-4 text-center text-slate-400">Không có thông báo mới.</div>';
 
-                if (window.lucide) lucide.createIcons();
-            }
-
-            document.addEventListener('DOMContentLoaded', () => {
-                IHRONE_SHELL.init({ activeMenu: 'dashboard' });
-                applyI18n();
-                renderDashboard();
-
-                // Quick search
-                const searchEl = document.getElementById('dash-search');
-                if (searchEl) {
-                    searchEl.addEventListener('input', (e) => {
-                        searchQuery = e.target.value || '';
-                        renderDashboard();
-                    });
+                    if (window.lucide) lucide.createIcons();
                 }
 
-                // 1-Click approve requisition from dashboard
-                document.getElementById('req-quick-list').addEventListener('click', (e) => {
-                    const btn = e.target.closest('[data-approve-req]');
-                    if (!btn) return;
-                    const id = Number(btn.getAttribute('data-approve-req'));
-                    const reqs = IHRONE_STORE.getRequisitions();
-                    const target = reqs.find(r => r.id === id);
-                    if (target) {
-                        target.approvalStatus = 'approved';
-                        target.isPublished = true;
-                        IHRONE_STORE.setRequisitions(reqs);
-                        renderDashboard();
-                        showToast(`Đã phê duyệt ${target.code} và xuất bản lên Cổng Careers!`);
+                document.addEventListener('DOMContentLoaded', () => {
+                    IHRONE_SHELL.init({ activeMenu: 'dashboard' });
+                    applyI18n();
+                    renderDashboard();
+
+                    // Quick search
+                    const searchEl = document.getElementById('dash-search');
+                    if (searchEl) {
+                        searchEl.addEventListener('input', (e) => {
+                            searchQuery = e.target.value || '';
+                            renderDashboard();
+                        });
                     }
-                });
 
-                // Language dropdown
-                const langBtn = document.getElementById('lang-toggle-btn');
-                const langDrop = document.getElementById('lang-dropdown');
-                if (langBtn && langDrop) {
-                    langBtn.addEventListener('click', (e) => {
-                        e.stopPropagation();
-                        langDrop.classList.toggle('hidden');
-                    });
-                    langDrop.addEventListener('click', (e) => {
-                        const btn = e.target.closest('[data-lang]');
+                    // 1-Click approve requisition from dashboard
+                    document.getElementById('req-quick-list').addEventListener('click', (e) => {
+                        const btn = e.target.closest('[data-approve-req]');
                         if (!btn) return;
-                        const lang = btn.getAttribute('data-lang');
-                        IHRONE_STORE.setLang(lang);
-                        applyI18n();
-                        IHRONE_SHELL.refresh();
-                        langDrop.classList.add('hidden');
-                        showToast(`Đã chuyển ngôn ngữ hiển thị sang ${lang}`);
+                        const id = Number(btn.getAttribute('data-approve-req'));
+                        const reqs = IHRONE_STORE.getRequisitions();
+                        const target = reqs.find(r => r.id === id);
+                        if (target) {
+                            target.approvalStatus = 'approved';
+                            target.isPublished = true;
+                            IHRONE_STORE.setRequisitions(reqs);
+                            renderDashboard();
+                            showToast(`Đã phê duyệt ${target.code} và xuất bản lên Cổng Careers!`);
+                        }
                     });
-                }
 
-                // Notification dropdown
-                const notifBtn = document.getElementById('notif-btn');
-                const notifDrop = document.getElementById('notif-dropdown');
-                if (notifBtn && notifDrop) {
-                    notifBtn.addEventListener('click', (e) => {
-                        e.stopPropagation();
-                        notifDrop.classList.toggle('hidden');
+                    // Language dropdown
+                    const langBtn = document.getElementById('lang-toggle-btn');
+                    const langDrop = document.getElementById('lang-dropdown');
+                    if (langBtn && langDrop) {
+                        langBtn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            langDrop.classList.toggle('hidden');
+                        });
+                        langDrop.addEventListener('click', (e) => {
+                            const btn = e.target.closest('[data-lang]');
+                            if (!btn) return;
+                            const lang = btn.getAttribute('data-lang');
+                            IHRONE_STORE.setLang(lang);
+                            applyI18n();
+                            IHRONE_SHELL.refresh();
+                            langDrop.classList.add('hidden');
+                            showToast(`Đã chuyển ngôn ngữ hiển thị sang ${lang}`);
+                        });
+                    }
+
+                    // Notification dropdown
+                    const notifBtn = document.getElementById('notif-btn');
+                    const notifDrop = document.getElementById('notif-dropdown');
+                    if (notifBtn && notifDrop) {
+                        notifBtn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            notifDrop.classList.toggle('hidden');
+                        });
+                    }
+
+                    document.addEventListener('click', () => {
+                        if (langDrop) langDrop.classList.add('hidden');
+                        if (notifDrop) notifDrop.classList.add('hidden');
                     });
-                }
-
-                document.addEventListener('click', () => {
-                    if (langDrop) langDrop.classList.add('hidden');
-                    if (notifDrop) notifDrop.classList.add('hidden');
                 });
-            });
-        })();
+            })();
     </script>
 </body>
+
 </html>
